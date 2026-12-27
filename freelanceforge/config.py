@@ -71,7 +71,8 @@ class Profile:
 class Settings:
     db_path: Path = Path(_env("FFORGE_DB", str(ROOT / "data" / "forge.db")))
     host: str = _env("FFORGE_HOST", "0.0.0.0")
-    port: int = int(_env("FFORGE_PORT", "12000") or 12000)
+    # PORT читается хостингами (Render/Fly); FFORGE_PORT — для локального запуска.
+    port: int = int(_env("FFORGE_PORT", _env("PORT", "12000")) or 12000)
 
     # LLM (OpenAI-совместимый). Пусто => офлайн-эвристики.
     llm_base_url: str = _env("LLM_BASE_URL", "")

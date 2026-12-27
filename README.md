@@ -27,7 +27,16 @@
 
 **Как всё устроено по шагам** — `docs/HOW_IT_WORKS.md` (что происходит после
 кнопки «В работу»). **Подключение OpenHands по IP, чат с агентом, Telegram** —
-`docs/OPENHANDS.md`.
+`docs/OPENHANDS.md`. **Приложение на телефоне и постоянная ссылка** —
+`docs/PHONE_APP.md`, `docs/DEPLOY_RENDER.md`.
+
+### Постоянная ссылка в один клик
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/r1aven15/freelanceforge)
+
+Бесплатно: Render подключится к репозиторию и даст адрес
+`https://freelanceforge.onrender.com`, который сам обновляется при каждом пуше.
+Пошагово — `docs/DEPLOY_RENDER.md`.
 
 ---
 
@@ -225,12 +234,13 @@ freelanceforge/      ядро: config, db, llm, ingestion, scoring, proposals,
 web/                 дашборд (index.html, app.js, styles.css) — включая чат
 prompts/             6 промтов пайплайна + мастер-промт
 skills/              50 скиллов (catalog.json + <name>/SKILL.md) + README
-docs/                HOW_IT_WORKS.md, OPENHANDS.md, TERMUX.md, PHONE_APP.md
+docs/                HOW_IT_WORKS.md, OPENHANDS.md, TERMUX.md, PHONE_APP.md, DEPLOY_RENDER.md
 scripts/             agent_worker.py — воркер чата по IP
 data/                SQLite и брифы проектов (создаётся в рантайме)
 run.py               точка входа CLI/сервера
 requirements.txt     полный набор; requirements-lite.txt — только для бота (Termux)
 Dockerfile, docker-compose.yml, Makefile, .env.example
+render.yaml          бесплатный деплой на Render (постоянная ссылка)
 ```
 
 ---

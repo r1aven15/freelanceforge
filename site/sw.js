@@ -1,11 +1,11 @@
 /* Офлайн-оболочка. Network-first: онлайн всегда свежие файлы, офлайн — кэш.
    Пути относительные — работает на GitHub Pages в подпапке. */
-const CACHE = "forge-static-v5";
+const CACHE = "forge-static-v6";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css?v=3",
-  "./app.js?v=5",
+  "./app.js?v=6",
   "./manifest.webmanifest",
   "./catalog.json",
   "./icon-192.png",

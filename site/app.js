@@ -290,6 +290,67 @@ function renderProposals() {
   </div>`).join("");
 }
 
+/* ---------------- лента (автосбор через GitHub Actions) ---------------- */
+let feed = { updated: null, items: [] };
+
+async function loadFeed(force) {
+  const meta = $("#feed-meta");
+  if (meta) meta.textContent = "Загрузка ленты…";
+  try {
+    const res = await fetch(`./jobs.json${force ? "?t=" + Date.now() : ""}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    feed.items = (data.items || []).map((it) => {
+      const d = scoreJob(it);
+      return { ...it, scoreDetail: d, score: d.score, verdict: d.verdict };
+    });
+    feed.updated = data.updated || null;
+    renderFeed();
+  } catch (e) {
+    if (meta) meta.textContent = "Лента не собрана. Запусти Actions → pages → Run workflow.";
+    const list = $("#feed-list");
+    if (list) list.innerHTML = `<div class="empty">Лента появится после первого запуска GitHub Actions (или подожди пару минут).</div>`;
+  }
+}
+
+function renderFeed() {
+  const meta = $("#feed-meta");
+  if (meta) {
+    const when = feed.updated ? new Date(feed.updated).toLocaleString() : "—";
+    meta.textContent = `Обновлено: ${when} · ${feed.items.length} заказов`;
+  }
+  const q = (($("#feed-search") && $("#feed-search").value) || "").toLowerCase();
+  const items = feed.items
+    .filter((it) => !q || (it.title + " " + it.description + " " + (it.tags || []).join(" ") + " " + it.source).toLowerCase().includes(q))
+    .sort((a, b) => b.score - a.score);
+  const list = $("#feed-list");
+  if (!list) return;
+  if (!items.length) {
+    list.innerHTML = `<div class="empty">Ничего не найдено.</div>`;
+    return;
+  }
+  list.innerHTML = items.map((it) => {
+    const chips = (it.tags || []).slice(0, 6).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
+    const inWork = state.jobs.some((j) => j.url && j.url === it.url);
+    return `<div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">${esc(it.title)}</div>
+          <div class="card-meta"><span class="badge">${esc(it.source)}</span>${it.budget ? " · " + esc(it.budget) : ""}</div>
+        </div>
+        <div class="score ${scoreClass(it.verdict)}">${it.score}<br><small>${verdictRu(it.verdict)}</small></div>
+      </div>
+      ${it.description ? `<div class="card-desc">${esc(it.description.slice(0, 320))}</div>` : ""}
+      ${chips ? `<div class="chips">${chips}</div>` : ""}
+      <div class="card-actions">
+        <button class="btn btn-accent btn-sm" data-act="take" data-id="${it.id}">${inWork ? "✓ В работе" : "➕ В работу"}</button>
+        <button class="btn btn-ghost btn-sm" data-act="agent" data-id="${it.id}">📋 Агенту</button>
+        <a class="btn btn-ghost btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener">Открыть</a>
+      </div>
+    </div>`;
+  }).join("");
+}
+
 const SOURCES = [
   { name: "Freelancehunt", url: "https://freelancehunt.com/projects", note: "RU/UA, много цифровых задач" },
   { name: "Kwork", url: "https://kwork.ru/projects", note: "RU, заказы на кворки" },
@@ -392,10 +453,24 @@ $("#proposals-list").addEventListener("click", (e) => {
   }
 });
 $("#skill-search").addEventListener("input", renderSkills);
+$("#btn-feed-refresh").onclick = () => loadFeed(true);
+$("#feed-search").addEventListener("input", renderFeed);
+$("#feed-list").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const it = feed.items.find((x) => x.id === b.dataset.id);
+  if (!it) return;
+  if (b.dataset.act === "take") {
+    if (state.jobs.some((j) => j.url === it.url)) { toast("Уже в работе"); return; }
+    const job = addJob({ title: it.title, budget: it.budget, description: it.description });
+    job.url = it.url; save();
+    renderFeed(); openAnalysis(job); showTab("jobs");
+  }
+  if (b.dataset.act === "agent") copyText(agentPrompt(it), "Задание скопировано — вставь в чат с агентом");
+});
 
 /* PWA */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=5").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=6").catch(() => {}));
 }
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -412,3 +487,4 @@ $("#btn-install").onclick = async () => {
 load();
 renderStats(); renderJobs(); renderProposals(); renderSources();
 loadCatalog();
+loadFeed();

@@ -17,6 +17,11 @@ function load() {
   try { state = JSON.parse(localStorage.getItem(LS_STATE)) || state; } catch (e) { /* ignore */ }
   state.jobs = state.jobs || [];
   state.proposals = state.proposals || [];
+  state.jobs.forEach((j) => {
+    j.scoreDetail = scoreJob(j);
+    j.score = j.scoreDetail.score;
+    j.verdict = j.scoreDetail.verdict;
+  });
 }
 function save() { localStorage.setItem(LS_STATE, JSON.stringify(state)); }
 
@@ -390,7 +395,7 @@ $("#skill-search").addEventListener("input", renderSkills);
 
 /* PWA */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=4").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=5").catch(() => {}));
 }
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {

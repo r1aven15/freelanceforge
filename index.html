@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>FreelanceForge — рабочее место фрилансера</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#19e3b1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">FreelanceForge</div>
+        <div class="brand-sub">рабочее место · без ключей и сервера</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" id="btn-install" hidden title="Установить на телефон">⬇ Установить</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats"></section>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="jobs">Заказы</button>
+      <button class="tab" data-tab="proposals">Отклики</button>
+      <button class="tab" data-tab="sources">Где искать</button>
+      <button class="tab" data-tab="skills">Скиллы</button>
+    </nav>
+
+    <!-- JOBS -->
+    <section class="panel view" id="view-jobs">
+      <div class="quick">
+        <textarea id="quick-text" class="search" style="width:100%;min-height:92px;resize:vertical"
+          placeholder="Вставь сюда реальный заказ с площадки (текст целиком)…"></textarea>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-accent" id="btn-analyze" type="button">➕ Добавить и проанализировать</button>
+          <span class="muted">анализ локальный, без ключей</span>
+        </div>
+      </div>
+      <form class="add-job" id="add-job-form">
+        <input name="title" placeholder="Заголовок (если вставляешь вручную)" required />
+        <input name="budget" placeholder="Бюджет (напр. 500 USD)" />
+        <input name="description" placeholder="Описание задачи…" class="grow" />
+        <button class="btn btn-accent" type="submit">+ Добавить</button>
+      </form>
+      <div class="cards" id="jobs-list"></div>
+    </section>
+
+    <!-- PROPOSALS -->
+    <section class="panel view hidden" id="view-proposals">
+      <div class="cards" id="proposals-list"></div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="panel view hidden" id="view-sources">
+      <p class="muted">Открой площадку, скопируй заказ и вставь на вкладке «Заказы» — приложение разберёт его и подготовит отклик.</p>
+      <div class="cards" id="sources-list"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="panel view hidden" id="view-skills">
+      <div class="toolbar">
+        <input id="skill-search" placeholder="Поиск по 50 скиллам…" class="search" />
+        <span class="muted" id="skills-count"></span>
+      </div>
+      <div class="skills-grid" id="skills-list"></div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Заголовок</h3>
+        <button class="btn btn-ghost btn-sm" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js?v=5"></script>
+</body>
+</html>

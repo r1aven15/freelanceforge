@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "name": "find-skills",
+    "repo": "vercel-labs/skills",
+    "category": "Поиск скиллов",
+    "description": "Находит готовый ИИ-навык под вашу задачу и показывает команду установки. Сначала запустите скилл, если ИИ-агент чего-то не умеет, а вы не знаете название нужного инструмента. Опишите задачу простыми словами — навык предложит подходящий инструмент и команду установки. Подходит для первого шага, когда вы еще не знаете название нужного расширения.",
+    "quick_start": "npx skills add https://github.com/vercel-labs/skills --skill find-skills",
+    "url": "https://github.com/vercel-labs/skills"
+  },
+  {
+    "id": 2,
+    "name": "grill-me",
+    "repo": "mattpocock/skills",
+    "category": "Планирование",
+    "description": "Задает точные вопросы и проверяет идею на слабые места. Полезен перед запуском проекта, когда нужно уточнить цель, требования и риски. Скилл пригодится до старта проекта: вы заранее увидите неясные требования, риски и лишние допущения. Так вы проверите замысел до того, как потратите время и деньги.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill grill-me",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 3,
+    "name": "grill-with-docs",
+    "repo": "mattpocock/skills",
+    "category": "Планирование",
+    "description": "Сверяет ваш план с документами и кодом проекта. Находит противоречия и пропуски до того, как ИИ-агент начнет работу. Передайте скиллу план и материалы проекта. Скилл покажет, где план расходится с фактами и чего в нем не хватает. Проверка особенно полезна перед длинной задачей с несколькими этапами.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill grill-with-docs",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 4,
+    "name": "improve-codebase-architecture",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Проверяет структуру программы и показывает, что мешает ее менять. Пригодится, если новые правки часто ломают старый код. ИИ-скилл найдет слишком связанные модули и хрупкие места. Это полезно перед крупной доработкой или рефакторингом. После разбора вы поймете, какие части стоит разделить или переписать.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill improve-codebase-architecture",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 5,
+    "name": "frontend-design",
+    "repo": "anthropics/skills",
+    "category": "Дизайн",
+    "description": "Создает сайты и интерфейсы с продуманным внешним видом. Подбирает цвета, шрифты и расположение блоков, а затем пишет готовый код. Навык не ограничивается версткой. Скилл продумывает цвета, шрифты, сетку и пишет готовый код страницы. Подходит для лендингов, кабинетов, форм и других продуктовых экранов.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill frontend-design",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 6,
+    "name": "tdd",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Пишет код через тесты: сначала проверка, потом решение. Полезен для важных функций, где ошибку нужно заметить сразу. Сначала ИИ-агент создает проверку, затем пишет решение. Так ошибка проявится сразу, а не после релиза. Метод помогает безопасно менять важные функции и быстрее замечать регрессии.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill tdd",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 7,
+    "name": "agent-browser",
+    "repo": "vercel-labs/agent-browser",
+    "category": "Браузер",
+    "description": "Управляет браузером: открывает страницы, нажимает кнопки и заполняет формы. скилл для ИИ собирает данные, проверяет сайты и повторяет рутинные действия. Заранее ограничьте доступные страницы и команды. Так браузерная автоматизация остается безопасной, а ИИ-агент проверяет пользовательские сценарии без постоянной ручной работы в интернете.",
+    "quick_start": "npx skills add https://github.com/vercel-labs/agent-browser --skill agent-browser",
+    "url": "https://github.com/vercel-labs/agent-browser"
+  },
+  {
+    "id": 8,
+    "name": "handoff",
+    "repo": "mattpocock/skills",
+    "category": "Работа агента",
+    "description": "Сохраняет результат, решения и следующие шаги после работы агента. Новый чат или другой агент сможет продолжить задачу без повторного разбора. Навык записывает решения, сделанные изменения и следующий шаг. Новый чат продолжит работу без повторного разбора. Это удобно при смене чата, модели или участника команды.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill handoff",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 9,
+    "name": "triage",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Разбирает новые ошибки и задачи, проверяет описание и предлагает следующий шаг. Полезен командам, которые ведут работу через GitHub Issues. Скилл проверяет описание задачи и предлагает понятный следующий шаг. Особенно удобен для команд с GitHub Issues. Команда быстрее поймет, что исправлять сейчас, а что можно отложить.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill triage",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 10,
+    "name": "prototype",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Быстро собирает небольшой рабочий прототип. Помогает проверить идею до того, как вы потратите время на полноценный продукт. С помощью скилла можно проверить ключевую механику до большой разработки. Не тратьте время на детали, пока идея не доказала пользу. На таком черновике проще собрать отзывы и решить, продолжать ли разработку.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill prototype",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 11,
+    "name": "vercel-react-best-practices",
+    "repo": "vercel-labs/agent-skills",
+    "category": "Разработка",
+    "description": "Проверяет React и Next. js по рекомендациям Vercel. Находит медленные компоненты и помогает ускорить загрузку сайта. Навык ищет тяжелые компоненты, лишние запросы и другие причины медленной загрузки. Подходит для аудита перед релизом. Рекомендации помогают сократить лишние загрузки и ускорить отклик интерфейса.",
+    "quick_start": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices",
+    "url": "https://github.com/vercel-labs/agent-skills"
+  },
+  {
+    "id": 12,
+    "name": "web-design-guidelines",
+    "repo": "vercel-labs/agent-skills",
+    "category": "Дизайн",
+    "description": "Проверяет сайт по правилам хорошего интерфейса. навык для ИИ ищет проблемы в тексте, кнопках, формах, мобильной версии и доступности. После проверки вы получите список конкретных правок и понятные способы исправления. Навык особенно полезен перед запуском или редизайном страницы, когда важно не пропустить неудобные элементы.",
+    "quick_start": "npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines",
+    "url": "https://github.com/vercel-labs/agent-skills"
+  },
+  {
+    "id": 13,
+    "name": "teach",
+    "repo": "mattpocock/skills",
+    "category": "Обучение",
+    "description": "Объясняет сложную тему по шагам и проверяет, что вы ее поняли. Пригодится для изучения кода, технологий и новых рабочих приемов. Укажите свой уровень и цель. Навык объяснит материал простыми словами и проверит понимание небольшими заданиями. Если нужен полный учебный маршрут, выберите бесплатные курсы по нейросетям.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill teach",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 14,
+    "name": "domain-modeling",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Описывает главные объекты продукта, их связи и правила. Скилл помогает команде договориться о терминах до разработки базы данных, API и бизнес-логики. Общая модель показывает, какие данные хранить и как части системы взаимодействуют. В результате разработчики обсуждают одну понятную структуру продукта.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill domain-modeling",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 15,
+    "name": "codebase-design",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Планирует структуру программы до написания кода. Помогает разделить проект на понятные части, которые легче менять и проверять. ИИ-навык разбивает программу на понятные части и задает границы между ними. Такой код легче менять и тестировать. Понятные границы между модулями упрощают изменения, тесты и поддержку.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill codebase-design",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 16,
+    "name": "diagnosing-bugs",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Ищет причину ошибки и проверяет каждую догадку. Полезен, когда быстрые исправления не помогают или проблема возвращается. Скилл воспроизводит проблему, собирает факты и проверяет версии одну за другой. Это лучше случайных правок вслепую. Навык полезен, когда быстрые исправления не работают или сбой возвращается.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill diagnosing-bugs",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 17,
+    "name": "implement",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Берет готовый план и превращает план в рабочий код. Выполняет шаги по порядку, проверяет результат и отмечает остаток работы. Навык идет по шагам, проверяет результат и отмечает остаток работы. Лучше всего работает с подробным и уже согласованным планом. Скилл подходит для задач, где требования уже согласованы и записаны.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill implement",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 18,
+    "name": "code-review",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Проверяет изменения в коде перед публикацией. Скилл находит ошибки, рискованные решения и фрагменты, которые трудно понять или поддерживать. Используйте навык перед слиянием ветки и выпуском новой версии. Так команда успеет исправить замечания, добавить тесты и снизить риск поломки основной сборки.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill code-review",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 19,
+    "name": "wayfinder",
+    "repo": "mattpocock/skills",
+    "category": "Планирование",
+    "description": "Делит большую работу на связанные задачи и хранит общий план. Нужен для проектов, которые не помещаются в один сеанс ИИ-агента. Скилл хранит общий маршрут работы и показывает связь между задачами. Подходит для проектов, которые не помещаются в один сеанс. Общий маршрут не даст потерять зависимости и важные промежуточные решения.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill wayfinder",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 20,
+    "name": "design-taste-frontend",
+    "repo": "leonxlnx/taste-skill",
+    "category": "Дизайн",
+    "description": "Помогает сделать интерфейс аккуратным и современным. Подсказывает, что изменить в цветах, отступах, шрифтах и композиции. ИИ-скилл предлагает конкретные правки для цветов, отступов, шрифтов и композиции. Скилл полезен, когда экран работает, но выглядит сыро. Подходит для работающего экрана, которому не хватает визуальной аккуратности.",
+    "quick_start": "npx skills add https://github.com/leonxlnx/taste-skill --skill design-taste-frontend",
+    "url": "https://github.com/leonxlnx/taste-skill"
+  },
+  {
+    "id": 21,
+    "name": "research",
+    "repo": "mattpocock/skills",
+    "category": "Исследование",
+    "description": "Изучает код, документы и историю проекта перед решением задачи. Собирает факты и отмечает, каких данных не хватает. Скилл читает код, документы и историю изменений до того, как предложить решение. Так ИИ-агент реже строит выводы на догадках. На выходе вы получите факты, пробелы в данных и список важных файлов.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill research",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 22,
+    "name": "to-spec",
+    "repo": "mattpocock/skills",
+    "category": "Планирование",
+    "description": "Превращает сырую идею в понятное техническое задание. Фиксирует цель, правила, ограничения и ожидаемый результат. На выходе вы получите цель, правила, ограничения и ожидаемый результат. Такой документ проще передать разработчику или другому ИИ-агенту. Документ можно сразу передать разработчику, заказчику или другому агенту.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill to-spec",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 23,
+    "name": "to-tickets",
+    "repo": "mattpocock/skills",
+    "category": "Планирование",
+    "description": "Делит техническое задание на небольшие задачи для команды. Для каждой задачи пишет цель и понятные условия готовности. Навык создает небольшие задачи с понятной целью и условиями готовности. Команда сможет брать их в работу без нового разбора. У каждой задачи будет цель, контекст и ясное условие готовности.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill to-tickets",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 24,
+    "name": "resolving-merge-conflicts",
+    "repo": "mattpocock/skills",
+    "category": "Разработка",
+    "description": "Помогает решить конфликт при объединении веток Git. Объясняет различия и подсказывает, какие изменения сохранить. Скилл сравнивает обе версии файла и объясняет последствия выбора. Решение остается за вами, поэтому важные изменения стоит проверить тестами. скилл для ИИ полезен при сложном слиянии, когда обе ветки содержат нужные изменения.",
+    "quick_start": "npx skills add https://github.com/mattpocock/skills --skill resolving-merge-conflicts",
+    "url": "https://github.com/mattpocock/skills"
+  },
+  {
+    "id": 25,
+    "name": "supabase-postgres-best-practices",
+    "repo": "supabase/agent-skills",
+    "category": "Базы данных",
+    "description": "Проверяет Postgres в Supabase по практическим правилам. Помогает ускорить запросы, добавить индексы и закрыть опасные права доступа. Навык проверяет запросы, индексы и права доступа. Сначала применяйте советы на тестовой базе и сохраняйте резервную копию. Так база останется быстрой и не откроет пользователям лишние данные.",
+    "quick_start": "npx skills add https://github.com/supabase/agent-skills --skill supabase-postgres-best-practices",
+    "url": "https://github.com/supabase/agent-skills"
+  },
+  {
+    "id": 26,
+    "name": "skill-creator",
+    "repo": "anthropics/skills",
+    "category": "Работа агента",
+    "description": "Помогает создать собственный скилл для ИИ-агента. Навык подсказывает структуру SKILL.md, точное описание, полезные примеры и нужные файлы. Для ориентира посмотрите, как устроен навык Humanizer и как подключить Humanizer. Скилл подойдет для повторяющихся задач, которые вы хотите стабильно доверять ИИ без ошибок.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill skill-creator",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 27,
+    "name": "brainstorming",
+    "repo": "obra/superpowers",
+    "category": "Идеи",
+    "description": "Помогает развить идею до начала работы. Задает вопросы, предлагает варианты и помогает выбрать решение без лишней спешки. Навык задает короткие вопросы, предлагает разные ходы и помогает выбрать проверяемую идею. Скилл особенно полезен до написания кода. Так легче сравнить варианты и выбрать идею, которую можно быстро проверить.",
+    "quick_start": "npx skills add https://github.com/obra/superpowers --skill brainstorming",
+    "url": "https://github.com/obra/superpowers"
+  },
+  {
+    "id": 28,
+    "name": "ui-ux-pro-max",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "Дизайн",
+    "description": "Подбирает стиль интерфейса, цвета, шрифты и готовые элементы. Полезен при создании сайта, приложения или нового экрана с нуля. навык для ИИ предлагает сочетания цветов, шрифтов и готовых элементов. Используйте навык, когда нужно быстро задать направление новому сайту или приложению. Подходит для нового сайта, приложения или отдельного продуктового экрана.",
+    "quick_start": "npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  {
+    "id": 29,
+    "name": "brandkit",
+    "repo": "leonxlnx/taste-skill",
+    "category": "Бренд",
+    "description": "Создает набор правил бренда: цвета, шрифты, стиль изображений и тон текста. Пригодится, чтобы сайт, презентации и посты выглядели одинаково. Навык собирает цвета, шрифты, стиль изображений и тон текста в один набор правил. Команда сможет выпускать материалы в едином стиле. Эти правила можно применять к сайту, презентациям, постам и рекламе.",
+    "quick_start": "npx skills add https://github.com/leonxlnx/taste-skill --skill brandkit",
+    "url": "https://github.com/leonxlnx/taste-skill"
+  },
+  {
+    "id": 30,
+    "name": "impeccable",
+    "repo": "pbakaus/impeccable",
+    "category": "Дизайн",
+    "description": "Проверяет интерфейс и предлагает точечные улучшения. Помогает убрать визуальный шум, выровнять детали и сделать экран понятнее. Скилл убирает визуальный шум, выравнивает детали и делает экран понятнее. Лучше применять скилл к уже работающему интерфейсу. Навык лучше использовать после того, как основная логика экрана уже работает.",
+    "quick_start": "npx skills add https://github.com/pbakaus/impeccable --skill impeccable",
+    "url": "https://github.com/pbakaus/impeccable"
+  },
+  {
+    "id": 31,
+    "name": "image-to-code",
+    "repo": "leonxlnx/taste-skill",
+    "category": "Разработка",
+    "description": "Превращает скриншот или макет в код интерфейса. Полезен, когда нужно быстро повторить выбранный дизайн в рабочем приложении. Передайте скиллу изображение нужного экрана. Навык восстановит структуру интерфейса и подготовит код, который затем стоит проверить на разных размерах. После генерации проверьте адаптивность, состояния элементов и точность деталей.",
+    "quick_start": "npx skills add https://github.com/leonxlnx/taste-skill --skill image-to-code",
+    "url": "https://github.com/leonxlnx/taste-skill"
+  },
+  {
+    "id": 32,
+    "name": "systematic-debugging",
+    "repo": "obra/superpowers",
+    "category": "Разработка",
+    "description": "Ищет ошибку по четкому плану: воспроизводит проблему, собирает факты и проверяет причину. Помогает не чинить код наугад. ИИ-навык сначала воспроизводит сбой, затем ищет причину и проверяет исправление. Такой порядок помогает не замаскировать проблему новой ошибкой. Скилл не маскирует симптом случайной правкой, а проверяет найденное объяснение.",
+    "quick_start": "npx skills add https://github.com/obra/superpowers --skill systematic-debugging",
+    "url": "https://github.com/obra/superpowers"
+  },
+  {
+    "id": 33,
+    "name": "writing-plans",
+    "repo": "obra/superpowers",
+    "category": "Планирование",
+    "description": "Пишет подробный план разработки перед изменением кода. Указывает файлы, шаги и проверки, чтобы ИИ-агент не потерял важные детали. Навык указывает файлы, шаги и проверки. Подробный план помогает агенту не потерять важные детали в длинной задаче. Так агент не пропустит зависимость, тест или важное изменение в соседнем файле.",
+    "quick_start": "npx skills add https://github.com/obra/superpowers --skill writing-plans",
+    "url": "https://github.com/obra/superpowers"
+  },
+  {
+    "id": 34,
+    "name": "pptx",
+    "repo": "anthropics/skills",
+    "category": "Документы",
+    "description": "Создает и редактирует презентации PowerPoint. Скилл подходит для отчетов, уроков, коммерческих предложений и выступлений. Укажите аудиторию, цель, число слайдов и желаемый стиль. Навык поможет построить структуру, написать короткие тезисы и оформить материал так, чтобы презентацию было удобно показывать на экране.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill pptx",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 35,
+    "name": "executing-plans",
+    "repo": "obra/superpowers",
+    "category": "Разработка",
+    "description": "Выполняет готовый план небольшими частями и проверяет результат после каждого этапа. Полезен для долгих задач с несколькими изменениями. Навык выполняет один блок плана за другим и проверяет каждый результат. Так проще заметить ошибку до следующего этапа. Этот подход снижает цену ошибки в длинных задачах с несколькими изменениями.",
+    "quick_start": "npx skills add https://github.com/obra/superpowers --skill executing-plans",
+    "url": "https://github.com/obra/superpowers"
+  },
+  {
+    "id": 36,
+    "name": "seo-audit",
+    "repo": "coreyhaines31/marketingskills",
+    "category": "Маркетинг",
+    "description": "Проверяет сайт для поисковых систем. ИИ-скилл находит ошибки в страницах, заголовках, внутренних ссылках, индексации и скорости загрузки. Статистика об ИИ и поиске поможет выбрать важные точки роста. В результате вы поймете, какие SEO-правки способны улучшить видимость сайта и привлечь поисковый трафик.",
+    "quick_start": "npx skills add https://github.com/coreyhaines31/marketingskills --skill seo-audit",
+    "url": "https://github.com/coreyhaines31/marketingskills"
+  },
+  {
+    "id": 37,
+    "name": "verification-before-completion",
+    "repo": "obra/superpowers",
+    "category": "Проверка",
+    "description": "Требует проверить результат перед заявлением о готовности. Запускает тесты и сверяет итог с задачей, чтобы ИИ-агент не выдал желаемое за сделанное. Навык запускает проверки и сверяет результат с условиями задачи. Скилл не дает агенту назвать работу готовой без доказательств. Навык требует тесты, команды или другие доказательства готового результата.",
+    "quick_start": "npx skills add https://github.com/obra/superpowers --skill verification-before-completion",
+    "url": "https://github.com/obra/superpowers"
+  },
+  {
+    "id": 38,
+    "name": "subagent-driven-development",
+    "repo": "obra/superpowers",
+    "category": "Работа агентов",
+    "description": "Делит большой план на отдельные задачи и поручает каждую новому агенту. Скилл проверяет требования и код после каждого этапа, а затем собирает общий результат. Навык подходит для четко разделенных частей проекта. Статистика ИИ-агентов поможет оценить сценарии внедрения, спрос и основные риски.",
+    "quick_start": "npx skills add https://github.com/obra/superpowers --skill subagent-driven-development",
+    "url": "https://github.com/obra/superpowers"
+  },
+  {
+    "id": 39,
+    "name": "copywriting",
+    "repo": "coreyhaines31/marketingskills",
+    "category": "Тексты",
+    "description": "Пишет продающий текст для сайта, письма или рекламы. Передайте скиллу аудиторию, продукт, пользу и нужный тон. Навык сформулирует оффер и призыв к действию, но факты лучше проверить вручную. Подборка промтов для ChatGPT даст идеи для рекламных объявлений, рассылок и посадочных страниц.",
+    "quick_start": "npx skills add https://github.com/coreyhaines31/marketingskills --skill copywriting",
+    "url": "https://github.com/coreyhaines31/marketingskills"
+  },
+  {
+    "id": 40,
+    "name": "pdf",
+    "repo": "anthropics/skills",
+    "category": "Документы",
+    "description": "Читает, создает и проверяет PDF-файлы. Полезен для отчетов, договоров, форм и документов, где важно сохранить точный вид страниц. Навык извлекает текст, создает страницы и проверяет итоговый вид файла. Скилл полезен для отчетов, договоров и заполняемых форм. Подходит для договоров, отчетов и форм, где важен точный вид страниц.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill pdf",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 41,
+    "name": "docx",
+    "repo": "anthropics/skills",
+    "category": "Документы",
+    "description": "Создает и редактирует документы Word. Пригодится для инструкций, отчетов, заявлений и материалов с таблицами и оформлением. Скилл работает со структурой, таблицами и оформлением Word. Подходит для инструкций, заявлений и документов, которые нужно отдать в привычном формате. Навык сохраняет структуру, таблицы и оформление деловых материалов.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill docx",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 42,
+    "name": "xlsx",
+    "repo": "anthropics/skills",
+    "category": "Таблицы",
+    "description": "Работает с файлами Excel: меняет данные, формулы, оформление и диаграммы. Нужен для расчетов, отчетов и списков. Навык меняет данные, формулы, стили и диаграммы Excel. Перед работой укажите листы, правила расчетов и вид итогового отчета. скилл для ИИ полезен для расчетов, отчетов, списков и регулярной аналитики.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill xlsx",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 43,
+    "name": "webapp-testing",
+    "repo": "anthropics/skills",
+    "category": "Проверка",
+    "description": "Открывает веб-приложение, нажимает кнопки, вводит данные и делает снимки экрана. Полезен, чтобы проверить пользовательский путь и найти ошибки перед публикацией. Скилл проходит пользовательский путь, нажимает кнопки и сохраняет снимки экрана. Так можно найти сбой до публикации сайта. Проверка показывает, где пользователь застревает и какой шаг ломается.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill webapp-testing",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 44,
+    "name": "mcp-builder",
+    "repo": "anthropics/skills",
+    "category": "Работа агента",
+    "description": "Помогает создать MCP-сервер, который дает ИИ-агенту новые инструменты. Нужен, чтобы подключить API, базу данных или внутренний сервис компании. Навык помогает описать инструменты, подключить API и подготовить понятный интерфейс для агента. Проверяйте права доступа и не передавайте лишние данные. Так агент сможет безопасно работать с базой данных или внутренней системой.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill mcp-builder",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 45,
+    "name": "web-artifacts-builder",
+    "repo": "anthropics/skills",
+    "category": "Разработка",
+    "description": "Собирает интерактивные веб-страницы и небольшие инструменты из нескольких блоков. Скилл подходит для калькуляторов, дашбордов, форм и демонстраций продукта. Например, навык поможет создать сайт с помощью Codex и быстро проверить идею. Готовый прототип можно открыть в браузере, показать пользователям и доработать после отзывов.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill web-artifacts-builder",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 46,
+    "name": "browser-use",
+    "repo": "browser-use/browser-use",
+    "category": "Браузер",
+    "description": "Дает ИИ-агенту доступ к браузеру и помогает выполнять задачи на сайтах. Полезен для поиска данных, заполнения форм и работы со страницами, где мало просто прочитать текст. навык для ИИ помогает агенту искать данные, заполнять формы и работать с интерактивными страницами. Для важных действий включайте подтверждение пользователя.",
+    "quick_start": "npx skills add https://github.com/browser-use/browser-use --skill browser-use",
+    "url": "https://github.com/browser-use/browser-use"
+  },
+  {
+    "id": 47,
+    "name": "theme-factory",
+    "repo": "anthropics/skills",
+    "category": "Дизайн",
+    "description": "Создает единую тему с цветами и шрифтами и применяет ее к материалу. Полезен, чтобы быстро оформить презентацию, документ или веб-страницу в одном стиле. Навык задает цвета и шрифты, а затем применяет их к презентации, документу или веб-странице. Это быстрее ручной настройки каждого элемента.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill theme-factory",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 48,
+    "name": "doc-coauthoring",
+    "repo": "anthropics/skills",
+    "category": "Документы",
+    "description": "Помогает написать документ вместе с пользователем. Скилл уточняет цель, предлагает структуру и улучшает черновик по вашим замечаниям. Навык подходит для инструкций, предложений, отчетов и планов. В процессе автор сохраняет контроль над смыслом, а агент помогает убрать повторы, пробелы и неясные формулировки.",
+    "quick_start": "npx skills add https://github.com/anthropics/skills --skill doc-coauthoring",
+    "url": "https://github.com/anthropics/skills"
+  },
+  {
+    "id": 49,
+    "name": "ponytail",
+    "repo": "dietrichgebert/ponytail",
+    "category": "Разработка",
+    "description": "Останавливает ИИ-агента, когда тот хочет написать лишний код или слишком усложнить решение. Полезен, чтобы проект оставался простым, понятным и дешевым в поддержке. Навык останавливает лишние абстракции и код «на будущее». Проект остается проще, понятнее и дешевле в поддержке. Так проект остается понятным, а будущие изменения обходятся дешевле.",
+    "quick_start": "npx skills add https://github.com/dietrichgebert/ponytail --skill ponytail",
+    "url": "https://github.com/dietrichgebert/ponytail"
+  },
+  {
+    "id": 50,
+    "name": "shadcn",
+    "repo": "shadcn-ui/ui",
+    "category": "Дизайн",
+    "description": "Помогает собирать интерфейс из компонентов shadcn/ui. Скилл быстро добавляет формы, меню, таблицы, карточки и диалоговые окна. Готовые элементы сохраняют единый вид и ускоряют верстку. После генерации проверьте состояния кнопок, адаптивность и доступность, затем настройте цвета и типографику под дизайн продукта.",
+    "quick_start": "npx skills add https://github.com/shadcn-ui/ui --skill shadcn",
+    "url": "https://github.com/shadcn-ui/ui"
+  }
+]

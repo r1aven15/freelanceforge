@@ -34,6 +34,15 @@ const KW = {
 const FLAGS = ["бесплатн", "тестовое", "портфолио", "доля в проект", "equity",
   "за отзыв", "без оплаты", "free test", "unpaid", "no budget", "бюджет обсуждается"];
 
+const BOUND = "[^a-zа-яё0-9]";
+function kwHit(text, k) {
+  if (k.length <= 3) {
+    return new RegExp(`(^|${BOUND})${k}(${BOUND}|$)`, "i").test(text);
+  }
+  return text.includes(k);
+}
+function anyHit(text, words) { return words.some((w) => kwHit(text, w)); }
+
 function parseBudget(s) {
   if (!s) return null;
   const m = String(s).match(/(\d[\d\s.,]*)/);
@@ -46,7 +55,7 @@ function scoreJob(job) {
   const text = `${job.title || ""} ${job.description || ""} ${job.budget || ""}`.toLowerCase();
   let pts = 50;
   const hits = [];
-  for (const [k, w] of Object.entries(KW)) if (text.includes(k)) { pts += w; hits.push(k); }
+  for (const [k, w] of Object.entries(KW)) if (kwHit(text, k)) { pts += w; hits.push(k); }
   pts = Math.min(pts, 95);
   const num = parseBudget(job.budget);
   if (num == null) pts -= 3;
@@ -64,35 +73,42 @@ function scoreJob(job) {
 function estimate(job) {
   const t = `${job.title || ""} ${job.description || ""}`.toLowerCase();
   const num = parseBudget(job.budget);
+  const isWeb = anyHit(t, ["лендинг", "landing", "сайт", "web", "website", "веб"]);
+  const isBot = anyHit(t, ["бот", "telegram", "телеграм", "bot", "whatsapp"]);
+  const isParse = anyHit(t, ["парсинг", "scraping", "автоматизац"]);
+  const isAI = anyHit(t, ["ai", "gpt", "ии", "llm", "chatgpt"]);
+  const isDesign = anyHit(t, ["дизайн", "design", "figma"]);
+  const isPres = anyHit(t, ["презентац", "presentation"]);
+
   let price;
   if (num) price = job.budget;
   else {
     let base = 80;
-    if (/лендинг|landing|сайт|web/.test(t)) base = 300;
-    if (/бот|telegram|bot/.test(t)) base = 200;
-    if (/парсинг|scraping|автоматизац/.test(t)) base = 150;
-    if (/ai|gpt|ии|llm/.test(t)) base = 400;
-    if (/дизайн|design|figma/.test(t)) base = 120;
-    if (/презентац|presentation/.test(t)) base = 80;
+    if (isWeb) base = 300;
+    if (isBot) base = 200;
+    if (isParse) base = 150;
+    if (isAI) base = 400;
+    if (isDesign) base = 120;
+    if (isPres) base = 80;
     price = `${base}–${base * 2} USD`;
   }
   let days = 5;
-  if (/срочно|asap/.test(t)) days = 2;
-  if (/ai|gpt|ии|llm|интеграц/.test(t)) days = Math.max(days, 10);
-  if (/лендинг|сайт|landing/.test(t)) days = Math.max(days, 7);
+  if (anyHit(t, ["срочно", "asap"])) days = 2;
+  if (isAI || anyHit(t, ["интеграц"])) days = Math.max(days, 10);
+  if (isWeb) days = Math.max(days, 7);
   const timeline = `${Math.max(2, days - 2)}–${days + 3} дней`;
 
   const risks = [...new Set(FLAGS.filter((f) => t.includes(f)))];
   if (!num) risks.push("бюджет не указан");
-  if (/срочно|asap/.test(t)) risks.push("сжатые сроки");
-  if (/дёшево|дешево|cheap/.test(t)) risks.push("просят дёшево");
+  if (anyHit(t, ["срочно", "asap"])) risks.push("сжатые сроки");
+  if (anyHit(t, ["дёшево", "дешево", "cheap"])) risks.push("просят дёшево");
 
   const q = [];
-  if (/дизайн|figma/.test(t)) q.push("Есть ли макет в Figma?");
-  if (/бот|telegram|whatsapp/.test(t)) q.push("Какая платформа и нужна ли оплата в боте?");
-  if (/парсинг|scraping/.test(t)) q.push("Какие сайты и как часто собирать данные?");
-  if (/ai|gpt|ии|llm/.test(t)) q.push("Есть ли база знаний и какой объём запросов?");
-  if (/excel|таблиц|sheets/.test(t)) q.push("Какие поля и формат выгрузки нужны?");
+  if (isDesign) q.push("Есть ли макет в Figma?");
+  if (isBot) q.push("Какая платформа и нужна ли оплата в боте?");
+  if (isParse) q.push("Какие сайты и как часто собирать данные?");
+  if (isAI) q.push("Есть ли база знаний и какой объём запросов?");
+  if (anyHit(t, ["excel", "таблиц", "sheets"])) q.push("Какие поля и формат выгрузки нужны?");
   q.push("Какие критерии готовности и дедлайн?");
   return { price, timeline, risks, questions: q.slice(0, 4) };
 }
@@ -374,7 +390,7 @@ $("#skill-search").addEventListener("input", renderSkills);
 
 /* PWA */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=3").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=4").catch(() => {}));
 }
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {

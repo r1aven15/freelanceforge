@@ -167,7 +167,8 @@ function renderJobs() {
       ${j.description ? `<div class="card-desc">${esc(j.description)}</div>` : ""}
       ${chips ? `<div class="chips">${chips}</div>` : ""}
       <div class="card-actions">
-        <button class="btn btn-accent btn-sm" data-act="prop" data-id="${j.id}">✍ Предложение</button>
+        <button class="btn btn-accent btn-sm" data-act="ai" data-id="${j.id}">🤖 ИИ-анализ</button>
+        <button class="btn btn-ghost btn-sm" data-act="prop" data-id="${j.id}">✍ Шаблон</button>
         <button class="btn btn-danger btn-sm" data-act="del" data-id="${j.id}">Удалить</button>
       </div>
     </div>`;
@@ -187,6 +188,7 @@ function renderProposals() {
     </div>
     <div class="proposal-body">${esc(p.body)}</div>
     <div class="card-actions">
+      <button class="btn btn-accent btn-sm" data-act="send" data-id="${p.id}">📤 Отправить клиенту</button>
       <button class="btn btn-ghost btn-sm" data-act="copy" data-id="${p.id}">Копировать</button>
       <button class="btn btn-danger btn-sm" data-act="pdel" data-id="${p.id}">Удалить</button>
     </div>
@@ -266,6 +268,72 @@ async function sendChat(text) {
   save(); renderChat();
 }
 
+/* ---------------- ИИ-анализ заказа и отправка клиенту ---------------- */
+async function llmOnce(system, user, maxTokens = 700) {
+  const cfg = getLLM();
+  if (!cfg.base || !cfg.key) throw new Error("нужен ключ в ⚙");
+  const base = cfg.base.replace(/\/+$/, "");
+  const res = await fetch(`${base}/chat/completions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${cfg.key}` },
+    body: JSON.stringify({
+      model: cfg.model || "meta-llama/llama-3.1-8b-instruct:free",
+      messages: [{ role: "system", content: system }, { role: "user", content: user }],
+      max_tokens: maxTokens,
+    }),
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const data = await res.json();
+  return ((data.choices && data.choices[0] && data.choices[0].message.content) || "").trim();
+}
+
+const ANALYZE_SYS = "Ты опытный фрилансер-исполнитель и переговорщик. Тебе дают сообщение клиента или заказ. Ответь строго по структуре:\n1) АНАЛИЗ: выполнимо ли, риски, что уточнить (3-5 пунктов).\n2) ОЦЕНКА: цена и срок.\n3) ---ОТВЕТ КЛИЕНТУ---\nГотовый ответ клиенту на его языке: вежливо, кратко, с планом из 3 шагов и одним уточняющим вопросом. Не выдумывай факты.";
+
+function clientPart(answer) {
+  const parts = String(answer).split(/---\s*ОТВЕТ КЛИЕНТУ\s*---/i);
+  return (parts[1] || answer).trim();
+}
+
+async function analyzeOrder(text) {
+  if (!text || !text.trim()) { toast("Вставь текст заказа"); return; }
+  const hint = $("#quick-hint");
+  if (hint) hint.textContent = "думаю…";
+  try {
+    const answer = await llmOnce(ANALYZE_SYS, text.trim());
+    openAnalysisModal(text.trim(), answer);
+  } catch (e) {
+    toast("Ошибка: " + e.message);
+    if (String(e.message).includes("ключ")) openSettings();
+  } finally {
+    if (hint) hint.textContent = "нужен бесплатный ключ в ⚙";
+  }
+}
+
+function openAnalysisModal(orderText, answer) {
+  openModal("Анализ и ответ клиенту",
+    `<div class="proposal-body">${esc(answer)}</div>`,
+    `<button class="btn btn-accent" id="an-send">📤 Отправить клиенту</button>
+     <button class="btn btn-ghost" id="an-save">💾 Сохранить заказ</button>`);
+  $("#an-send").onclick = () => shareText(clientPart(answer));
+  $("#an-save").onclick = () => {
+    addJob({ title: orderText.slice(0, 60), description: orderText });
+    state.proposals.unshift({ id: uid(), jobId: null, title: orderText.slice(0, 60),
+      price: "—", body: clientPart(answer), createdAt: nowISO() });
+    save(); renderProposals(); renderStats();
+    closeModal(); showTab("proposals");
+  };
+}
+
+async function shareText(text) {
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (e) { /* отмена */ }
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(text);
+    toast("Скопировано — вставь клиенту");
+  } else toast("Скопируй вручную");
+}
+
 /* ---------------- UI ---------------- */
 function showTab(name) {
   $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
@@ -312,13 +380,22 @@ $("#modal-close").onclick = closeModal;
 $("#tabs").addEventListener("click", (e) => {
   const t = e.target.closest(".tab"); if (t) showTab(t.dataset.tab);
 });
+$("#btn-analyze").onclick = () => analyzeOrder($("#quick-text").value);
 $("#jobs-list").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-act]"); if (!b) return;
   if (b.dataset.act === "prop") makeProposal(b.dataset.id);
+  if (b.dataset.act === "ai") {
+    const j = state.jobs.find((x) => x.id === b.dataset.id);
+    if (j) analyzeOrder(`${j.title}\n${j.description || ""}\nБюджет: ${j.budget || "—"}`);
+  }
   if (b.dataset.act === "del") deleteJob(b.dataset.id);
 });
 $("#proposals-list").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-act]"); if (!b) return;
+  if (b.dataset.act === "send") {
+    const p = state.proposals.find((x) => x.id === b.dataset.id);
+    if (p) shareText(p.body);
+  }
   if (b.dataset.act === "copy") {
     const p = state.proposals.find((x) => x.id === b.dataset.id);
     navigator.clipboard && navigator.clipboard.writeText(p.body);

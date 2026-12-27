@@ -45,6 +45,14 @@
 
     <!-- JOBS -->
     <section class="panel view" id="view-jobs">
+      <div class="quick">
+        <textarea id="quick-text" class="search" style="width:100%;min-height:92px;resize:vertical"
+          placeholder="Вставь сообщение клиента или опиши заказ — агент проанализирует и напишет ответ…"></textarea>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-accent" id="btn-analyze" type="button">🤖 Проанализировать и ответить</button>
+          <span class="muted" id="quick-hint">нужен бесплатный ключ в ⚙</span>
+        </div>
+      </div>
       <form class="add-job" id="add-job-form">
         <input name="title" placeholder="Новый заказ: заголовок" required />
         <input name="budget" placeholder="Бюджет (напр. 500 USD)" />

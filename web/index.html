@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreelanceForge — AI-студия для фриланса</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">FreelanceForge</div>
+        <div class="brand-sub">автономная AI-студия · self-hosted</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="llm-pill" class="pill pill-muted">LLM: проверка…</span>
+      <button class="btn btn-ghost" id="btn-seed" title="Добавить демо-заказы">Демо</button>
+      <button class="btn btn-ghost" id="btn-ingest" title="Собрать заказы из RSS">Собрать RSS</button>
+      <button class="btn btn-accent" id="btn-autopilot" title="Полный цикл">⚡ Автопилот</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats"></section>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="jobs">Заказы</button>
+      <button class="tab" data-tab="proposals">Предложения</button>
+      <button class="tab" data-tab="projects">Проекты</button>
+      <button class="tab" data-tab="skills">Скиллы</button>
+      <button class="tab" data-tab="events">Журнал</button>
+    </nav>
+
+    <!-- JOBS -->
+    <section class="panel view" id="view-jobs">
+      <form class="add-job" id="add-job-form">
+        <input name="title" placeholder="Новый заказ: заголовок" required />
+        <input name="budget" placeholder="Бюджет (напр. 500 USD)" />
+        <input name="description" placeholder="Описание задачи…" class="grow" />
+        <button class="btn btn-accent" type="submit">+ Добавить</button>
+      </form>
+      <div class="toolbar">
+        <span class="muted" id="jobs-hint">Сортировка по рейтингу</span>
+        <button class="btn btn-ghost btn-sm" id="btn-score-all">Оценить все новые</button>
+      </div>
+      <div class="cards" id="jobs-list"></div>
+    </section>
+
+    <!-- PROPOSALS -->
+    <section class="panel view hidden" id="view-proposals">
+      <div class="cards" id="proposals-list"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="panel view hidden" id="view-projects">
+      <div class="cards" id="projects-list"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="panel view hidden" id="view-skills">
+      <div class="toolbar">
+        <input id="skill-search" placeholder="Поиск по 50 скиллам…" class="search" />
+        <span class="muted" id="skills-count"></span>
+      </div>
+      <div class="skills-grid" id="skills-list"></div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="panel view hidden" id="view-events">
+      <div class="timeline" id="events-list"></div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Заголовок</h3>
+        <button class="btn btn-ghost btn-sm" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

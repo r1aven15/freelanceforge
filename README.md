@@ -30,13 +30,24 @@
 `docs/OPENHANDS.md`. **Приложение на телефоне и постоянная ссылка** —
 `docs/PHONE_APP.md`, `docs/DEPLOY_RENDER.md`.
 
-### Постоянная ссылка в один клик
+### Приложение на GitHub Pages (без сервера — самый простой путь)
+
+Готовое статическое приложение живёт прямо на GitHub:
+
+**https://r1aven15.github.io/freelanceforge/**
+
+Открой ссылку в Chrome на телефоне → меню → **«Установить приложение»**.
+Ни сервер, ни IP, ни VPN, ни Render не нужны: всё считается в браузере, данные
+хранятся в телефоне (localStorage). Умный чат включается бесплатным ключом (⚙).
+Исходник статической версии — папка `site/`.
+
+### Render (если нужен полноценный бэкенд)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/r1aven15/freelanceforge)
 
-Бесплатно: Render подключится к репозиторию и даст адрес
-`https://freelanceforge.onrender.com`, который сам обновляется при каждом пуше.
-Пошагово — `docs/DEPLOY_RENDER.md`.
+Render нужен только для «серверных» функций: RSS-сбор заказов, OpenHands,
+Telegram-бот. Для панели и чата хватает GitHub Pages выше. Пошагово —
+`docs/DEPLOY_RENDER.md`.
 
 ---
 
@@ -232,6 +243,7 @@ freelanceforge/      ядро: config, db, llm, ingestion, scoring, proposals,
                      delivery, agent_bridge (OpenHands), notify (Telegram),
                      telegram_bot (бот с телефона), api, cli, seeds
 web/                 дашборд (index.html, app.js, styles.css) — включая чат
+site/                статическая версия для GitHub Pages (без сервера, PWA)
 prompts/             6 промтов пайплайна + мастер-промт
 skills/              50 скиллов (catalog.json + <name>/SKILL.md) + README
 docs/                HOW_IT_WORKS.md, OPENHANDS.md, TERMUX.md, PHONE_APP.md, DEPLOY_RENDER.md

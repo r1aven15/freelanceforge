@@ -20,11 +20,12 @@ UA = ("Mozilla/5.0 (compatible; FreelanceForgeBot/1.0; "
       "+https://github.com/r1aven15/freelanceforge)")
 
 FEEDS = [
-    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "type": "rss"},
-    {"name": "We Work Remotely", "url": "https://weworkremotely.com/remote-jobs.rss", "type": "rss"},
-    {"name": "WWR Programming", "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss", "type": "rss"},
-    {"name": "RemoteOK", "url": "https://remoteok.com/api", "type": "remoteok"},
-    {"name": "Remotive", "url": "https://remotive.com/api/remote-jobs", "type": "remotive"},
+    {"name": "Freelancehunt", "url": "https://freelancehunt.com/projects.rss", "type": "rss", "limit": 50},
+    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "type": "rss", "limit": 25},
+    {"name": "We Work Remotely", "url": "https://weworkremotely.com/remote-jobs.rss", "type": "rss", "limit": 40},
+    {"name": "WWR Programming", "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss", "type": "rss", "limit": 20},
+    {"name": "RemoteOK", "url": "https://remoteok.com/api", "type": "remoteok", "limit": 40},
+    {"name": "Remotive", "url": "https://remotive.com/api/remote-jobs", "type": "remotive", "limit": 20},
 ]
 
 
@@ -46,8 +47,19 @@ def extract_budget(text):
     m = re.search(r"\(?\s*(?:Budget|Бюджет)\s*:?\s*([^),;\n]{1,40})", text, re.I)
     if m:
         return m.group(1).strip(" .;,")
-    m = re.search(r"([$€£₽]\s?\d[\d\s.,]*|\d[\d\s.,]*\s?(?:USD|EUR|GBP|RUB|руб|\$|€|£|₽))", text, re.I)
+    m = re.search(
+        r"([$€£₽₹]\s?\d[\d\s.,]*|\d[\d\s.,]*\s?(?:USD|EUR|GBP|RUB|UAH|KZT|BYN|INR|руб|грн|₸|\$|€|£|₽|₹))",
+        text, re.I)
     return m.group(1).strip() if m else ""
+
+
+def detect_lang(text):
+    t = text or ""
+    cyr = len(re.findall(r"[а-яё]", t, re.I))
+    lat = len(re.findall(r"[a-z]", t, re.I))
+    if cyr == 0 and lat == 0:
+        return "other"
+    return "ru" if cyr >= (cyr + lat) * 0.25 else "en"
 
 
 def parse_rss(raw, src):
@@ -67,7 +79,9 @@ def parse_rss(raw, src):
         tags = []
         mj = re.search(r"Jobs:\s*([^)]+)", desc)
         if mj:
-            tags = [t.strip() for t in mj.group(1).split(",") if t.strip()][:8]
+            tags = [t.strip() for t in mj.group(1).split(",") if t.strip()]
+        cats = [strip_html(c.text or "") for c in it.findall("category")]
+        tags = [t for t in cats + tags if t][:8]
         out.append({
             "title": title,
             "url": link,
@@ -132,6 +146,7 @@ def main():
         try:
             raw = get(src["url"])
             parsed = PARSERS[src["type"]](raw, src)
+            parsed = parsed[: src.get("limit", 100)]
             print(f"[{src['name']}] {len(parsed)} items")
             for it in parsed:
                 key = it["url"].split("?")[0]
@@ -139,6 +154,7 @@ def main():
                     continue
                 seen.add(key)
                 it["id"] = hashlib.sha1(it["url"].encode()).hexdigest()[:12]
+                it["lang"] = detect_lang(f"{it.get('title', '')} {it.get('description', '')}")
                 items.append(it)
         except Exception as e:  # noqa: BLE001
             errors += 1
@@ -148,7 +164,7 @@ def main():
         print("Ничего не собрано — оставляю прежний jobs.json")
         return 0
 
-    items = items[:150]
+    items = items[:220]
     payload = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(items),

@@ -45,7 +45,8 @@
 
 ### Лента реальных заказов (автосбор)
 Вкладка **«Лента»** обновляется сама раз в 2 часа силами GitHub Actions
-(`scripts/fetch_jobs.py`): Freelancer.com, We Work Remotely, RemoteOK, Remotive.
+(`scripts/fetch_jobs.py`): Freelancehunt, Freelancer.com, We Work Remotely,
+RemoteOK, Remotive. Фильтр **Все / Русские / English** — русские идут первыми.
 Жми **➕ В работу** — заказ попадёт в «Заказы» с анализом. Сервер не нужен.
 
 ## Как поставить приложение на телефон (2 минуты)

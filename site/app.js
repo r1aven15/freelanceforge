@@ -292,6 +292,17 @@ function renderProposals() {
 
 /* ---------------- лента (автосбор через GitHub Actions) ---------------- */
 let feed = { updated: null, items: [] };
+let feedLang = "all";
+
+function detectLang(text) {
+  const t = String(text || "");
+  const cyr = (t.match(/[а-яё]/gi) || []).length;
+  const lat = (t.match(/[a-z]/gi) || []).length;
+  if (!cyr && !lat) return "other";
+  return cyr >= (cyr + lat) * 0.25 ? "ru" : "en";
+}
+function langRank(l) { return l === "ru" ? 0 : l === "en" ? 1 : 2; }
+function langBadge(l) { return l === "ru" ? "RU" : l === "en" ? "EN" : "··"; }
 
 async function loadFeed(force) {
   const meta = $("#feed-meta");
@@ -302,7 +313,7 @@ async function loadFeed(force) {
     const data = await res.json();
     feed.items = (data.items || []).map((it) => {
       const d = scoreJob(it);
-      return { ...it, scoreDetail: d, score: d.score, verdict: d.verdict };
+      return { ...it, lang: it.lang || detectLang(`${it.title} ${it.description}`), scoreDetail: d, score: d.score, verdict: d.verdict };
     });
     feed.updated = data.updated || null;
     renderFeed();
@@ -315,14 +326,17 @@ async function loadFeed(force) {
 
 function renderFeed() {
   const meta = $("#feed-meta");
+  const ruN = feed.items.filter((x) => x.lang === "ru").length;
+  const enN = feed.items.filter((x) => x.lang === "en").length;
   if (meta) {
     const when = feed.updated ? new Date(feed.updated).toLocaleString() : "—";
-    meta.textContent = `Обновлено: ${when} · ${feed.items.length} заказов`;
+    meta.textContent = `Обновлено: ${when} · ${feed.items.length} заказов · RU ${ruN} / EN ${enN}`;
   }
   const q = (($("#feed-search") && $("#feed-search").value) || "").toLowerCase();
   const items = feed.items
+    .filter((it) => feedLang === "all" || it.lang === feedLang)
     .filter((it) => !q || (it.title + " " + it.description + " " + (it.tags || []).join(" ") + " " + it.source).toLowerCase().includes(q))
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) => langRank(a.lang) - langRank(b.lang) || b.score - a.score);
   const list = $("#feed-list");
   if (!list) return;
   if (!items.length) {
@@ -336,7 +350,7 @@ function renderFeed() {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(it.title)}</div>
-          <div class="card-meta"><span class="badge">${esc(it.source)}</span>${it.budget ? " · " + esc(it.budget) : ""}</div>
+          <div class="card-meta"><span class="badge">${esc(it.source)}</span> · <span class="badge">${langBadge(it.lang)}</span>${it.budget ? " · " + esc(it.budget) : ""}</div>
         </div>
         <div class="score ${scoreClass(it.verdict)}">${it.score}<br><small>${verdictRu(it.verdict)}</small></div>
       </div>
@@ -454,6 +468,16 @@ $("#proposals-list").addEventListener("click", (e) => {
 });
 $("#skill-search").addEventListener("input", renderSkills);
 $("#btn-feed-refresh").onclick = () => loadFeed(true);
+$("#feed-lang-filter").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-lang]"); if (!b) return;
+  feedLang = b.dataset.lang;
+  $$("#feed-lang-filter button").forEach((x) => {
+    const on = x.dataset.lang === feedLang;
+    x.classList.toggle("btn-accent", on);
+    x.classList.toggle("btn-ghost", !on);
+  });
+  renderFeed();
+});
 $("#feed-search").addEventListener("input", renderFeed);
 $("#feed-list").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-act]"); if (!b) return;
@@ -470,7 +494,7 @@ $("#feed-list").addEventListener("click", (e) => {
 
 /* PWA */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=6").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=7").catch(() => {}));
 }
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {

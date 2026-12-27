@@ -66,6 +66,11 @@
         <span class="muted" id="feed-meta">Загрузка ленты…</span>
         <button class="btn btn-ghost btn-sm" id="btn-feed-refresh">↻ Обновить</button>
       </div>
+      <div id="feed-lang-filter" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="btn btn-accent btn-sm" data-lang="all">Все</button>
+        <button class="btn btn-ghost btn-sm" data-lang="ru">🇷🇺 Русские</button>
+        <button class="btn btn-ghost btn-sm" data-lang="en">🇬🇧 English</button>
+      </div>
       <input id="feed-search" class="search" placeholder="Поиск по ленте…" style="width:100%;margin-bottom:10px" />
       <div class="cards" id="feed-list"></div>
     </section>
@@ -104,6 +109,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>

@@ -1,25 +1,844 @@
 {
-  "updated": "2026-12-27T11:53:58+00:00",
-  "count": 150,
+  "updated": "2026-12-27T12:03:58+00:00",
+  "count": 180,
   "items": [
     {
-      "title": "Verify Small Business Sales Leads",
-      "url": "https://www.freelancer.com/projects/lead-generation/Verify-Small-Business-Sales-Leads.html",
-      "description": "I need support identifying and verifying potential customers for our sales pipeline, with a focus on small businesses. The work involves researching suitable companies, confirming they match our target criteria, and providing accurate, usable lead information... (Budget: £20 - £250 GBP, Jobs: Business Development, Data Entry, Lead Generation, Leads, Market Research, Sales, Sales Management, Telemarketing)",
-      "budget": "£20 - £250 GBP",
-      "published": "Sun, 27 Dec 2026 06:36:31 -0500",
+      "title": "Проставить ссылки - 1000UAH",
+      "url": "https://freelancehunt.com/project/prostaviti-posilannya/1671041.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Доброго времени. Нужно разместить 20 качественных ссылок на сайте https://progilza.com.ua/ 10 ссылок dofollow и 10 nofollow.",
+      "budget": "1000UAH",
+      "published": "Sun, 27 Dec 2026 13:48:38 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Покупка ссылок"
+      ],
+      "id": "974772db691e",
+      "lang": "ru"
+    },
+    {
+      "title": "Разработка программы для теплового насоса на EVCO c-pro 3 kilo (UNI-PRO 3) под ключ",
+      "url": "https://freelancehunt.com/project/rozrobka-programi-dlya-teplovogo-nasosa-na/1671040.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужно взять за основу уже работающий контроллер и написать программу для EVCO c-pro 3 / UNI-PRO 3. Требования: полноценная программа под ключ. Не закрытая, чтобы любой программист при необходимости мог внести изменения. Договор о запрете передачи и перепродажи данной программы.",
+      "budget": "",
+      "published": "Sun, 27 Dec 2026 13:09:37 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "PHP"
+      ],
+      "id": "e9c9039619fe",
+      "lang": "ru"
+    },
+    {
+      "title": "Разработка плагина для AutoCAD (.NET API / Python) с голосовым ИИ-управлением для 3D-моделирования К - 12000UAH",
+      "url": "https://freelancehunt.com/project/razrabotka-plagina-dlya-autocad-net-api/1671037.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу разработчика плагинов AutoCAD (C# .NET API + Python) с опытом подключения ИИ (Whisper + OpenAI/Claude API) для создания голосового помощника конструктора КМД (Этап 1 — MVP).Задача на прототип: Кнопка на ленте AutoCAD (.dll) для запуска/паузы голосового режима. Распознавание речи с микрофона (Whisper)...",
+      "budget": "12000UAH",
+      "published": "Sun, 27 Dec 2026 12:50:17 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "C#",
+        "Python"
+      ],
+      "id": "b5175b68c2c2",
+      "lang": "ru"
+    },
+    {
+      "title": "Развитие сайта и привлечение трафика - 20000UAH",
+      "url": "https://freelancehunt.com/project/razvitie-sayta-privlechenie-trafika/1671036.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Интересует привлечение целевого трафика на сайт https://korean-cars.com/ Украина и Евросоюз русскоговорящие пользователи Занимаемся услугами доставки авто из Кореи в Европу и Украину Главная задача трафика - конвертация в заявки и лиды",
+      "budget": "20000UAH",
+      "published": "Sun, 27 Dec 2026 12:46:46 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Поисковое продвижение (SEO)",
+        "Продажи и генерация лидов"
+      ],
+      "id": "64c49ded8d4e",
+      "lang": "ru"
+    },
+    {
+      "title": "Мобильное приложение iOS и Android для действующего интернет-магазина",
+      "url": "https://freelancehunt.com/project/mobilnoe-prilozhenie-ios-android-dlya/1671035.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Есть действующий интернет-магазин. Нужно мобильное приложение для iOS и Android, которое работает на той же базе. Товары, цены и остатки управляются только с сайта, отдельно заполнять приложение не нужно. О САЙТЕ - CMS на CodeIgniter 3, PHP 8.3, MySQL - Около 1 400 товаров, языки UA и RU - Документированного...",
+      "budget": "",
+      "published": "Sun, 27 Dec 2026 12:42:57 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Гибридные мобильные приложения",
+        "Дизайн мобильных приложений"
+      ],
+      "id": "4202814291c6",
+      "lang": "ru"
+    },
+    {
+      "title": "Франшиза «Европа»",
+      "url": "https://freelancehunt.com/project/franshiza-evropa/1671033.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Онлайн-маркетолог: продвижение франшизы в ЕвропеУдалённая работа. Проект на этапе подготовки. Если его утвердят, возможно постоянное сотрудничество, ориентир — от 20 000 грн в месяц. Сейчас выбираю специалиста и подход.Франшиза в сфере услуг, премиум-сегмент, вход — от €500 000. Начинаем с Польши, далее...",
+      "budget": "20 000 грн",
+      "published": "Sun, 27 Dec 2026 12:40:43 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Маркетинговые исследования"
+      ],
+      "id": "3216233f7669",
+      "lang": "ru"
+    },
+    {
+      "title": "Rozetka → Kasta - 7000UAH",
+      "url": "https://freelancehunt.com/project/rozetka-kasta/1671031.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Перенести товары с Rozetka на Kasta, запустить автоматический процесс обмена данными между Rozetka и Kasta в связке с CRM через сторонние модули, подготовить структуру для подключения следующих маркетплейсов.",
+      "budget": "7000UAH",
+      "published": "Sun, 27 Dec 2026 12:36:58 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Интернет-магазины и e-commerce"
+      ],
+      "id": "59f323abab8a",
+      "lang": "ru"
+    },
+    {
+      "title": "Заменить 2 персонажей в аниме-видео",
+      "url": "https://freelancehunt.com/project/zaminiti-personazhiv-anime-video/1671030.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужно заменить двух персонажей в аниме-видео (около 26 секунд) на моих персонажей. Фото героев и видео предоставлю. Движения, мимику, фон и звук нужно оставить как в оригинале. Новые персонажи должны выглядеть одинаково во всех сценах и не «плыть». Сначала прошу показать пробный фрагмент длительностью...",
+      "budget": "",
+      "published": "Sun, 27 Dec 2026 12:35:17 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Анимация",
+        "Аудио и видео монтаж"
+      ],
+      "id": "bca5ab81cd2a",
+      "lang": "ru"
+    },
+    {
+      "title": "Разработка многопользовательской браузерной игры — Quiz Game - 500EUR",
+      "url": "https://freelancehunt.com/project/razrabotka-mnogopolzovatelskoy-brauzernoy-igryi-quiz/1671026.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу опытного Full-stack разработчика для создания современной браузерной игры с возможностью дальнейшего долгосрочного сотрудничества. Концепция игры: Игроки должны угадывать автомобили, аниме, персонажей и другие объекты по изображениям. Ответы необходимо вводить самостоятельно, без предложенных вариантов. Основные...",
+      "budget": "500EUR",
+      "published": "Sun, 27 Dec 2026 12:05:50 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Веб-программирование",
+        "Разработка игр"
+      ],
+      "id": "9c57723d211b",
+      "lang": "ru"
+    },
+    {
+      "title": "Разработка полноценного ИИ-консультанта для мессенджеров",
+      "url": "https://freelancehunt.com/project/rozrobka-povnotsinnogo-shi-konsultanta-dlya-mesendzheriv/1671022.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Интересует разработка полноценного ИИ-консультанта для работы в Instagram и мессенджерах (Telegram, Viber, WhatsApp) — не чат-бота, а именно консультанта, которого можно было бы обучать на основе существующих диалогов и будущих диалогов с клиентами. Он должен уметь анализировать товар по изображению,...",
+      "budget": "",
+      "published": "Sun, 27 Dec 2026 11:53:11 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Разработка ботов"
+      ],
+      "id": "082db8bd6d85",
+      "lang": "ru"
+    },
+    {
+      "title": "Создатель контента с помощью ИИ для бьюти-бизнеса — 20 Reels в месяц",
+      "url": "https://freelancehunt.com/project/content-creator-dlya-beauty-business/1671013.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу креативного AI Content Creator для долгосрочного сотрудничества с эстетической студией в Канаде. Нужно создавать около 20 рекламных Reels в месяц, комбинируя наши реальные фотографии и видео с генерацией с помощью ИИ. Интересуют трендовые вирусные видео, реалистичная анимация, нестандартные рекламные...",
+      "budget": "",
+      "published": "Sun, 27 Dec 2026 04:56:43 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "AI создание видео"
+      ],
+      "id": "ccca3c3bfde1",
+      "lang": "ru"
+    },
+    {
+      "title": "Необходимо вставить отсутствующий зуб в видео - 700UAH",
+      "url": "https://freelancehunt.com/project/neobhidno-vstaviti-vidsutniy-zub-video/1670999.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Необходимо вставить отсутствующий зуб в видео. И добавить песню вместо аудио, чтобы получилось романтичное видео для TikTok.",
+      "budget": "700UAH",
+      "published": "Sat, 26 Dec 2026 21:47:52 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Аудио и видео монтаж",
+        "Обработка видео"
+      ],
+      "id": "aab54e5cb1bb",
+      "lang": "ru"
+    },
+    {
+      "title": "Парсинг 159 товаров с Rozetka для последующей загрузки на Prom.ua",
+      "url": "https://freelancehunt.com/project/parsing-159-tovarov-rozetka-dlya/1670998.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу специалиста, который сможет спарсить около 159 товаров одного производителя из магазина конкурента на Rozetka. Мне необходимо получить готовый файл для массовой загрузки товаров на мой магазин Prom.ua. Что нужно собрать по каждому товару: Название товара. Фотографии товара. Полное описание. Цену. Артикул...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 21:39:07 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Парсинг данных"
+      ],
+      "id": "6b2dc8886ab0",
+      "lang": "ru"
+    },
+    {
+      "title": "Монтажёр эдитов из фильмов (After Effects / Premiere Pro), постоянная работа",
+      "url": "https://freelancehunt.com/project/montazher-editiv-iz-filmiv-after-effects/1670997.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищем 3 монтажёров с опытом именно в эдитах по фильмам и сериалам.Что нужно: Работа с кадрами: мы предоставляем примерный футаж (набор сцен), вы делаете монтаж, который держит в напряжении до конца Анимация появления и исчезновения субтитров Оверлеи, свечение, эффекты Ритмичная нарезка под музыку Улучшение...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 21:33:17 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Аудио и видео монтаж",
+        "Обработка видео"
+      ],
+      "id": "d53e57080e05",
+      "lang": "ru"
+    },
+    {
+      "title": "Корректировка существующего электротехнического проекта согласно обновлённой схеме",
+      "url": "https://freelancehunt.com/project/koriguvannya-isnuyuchogo-elektrotehnichnogo-proektu-zgidno/1670992.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Необходимо внести корректировки в существующий электротехнический проект на основании двух исходных материалов: 1. Предыдущий электротехнический проект в формате PDF. 2. Обновленная принципиальная схема электроснабжения, выполненная от руки. Что необходимо сделать: • Проанализировать предыдущий проект...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 20:37:21 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Инжиниринг",
+        "Чертежи и схемы"
+      ],
+      "id": "60e6b4e65385",
+      "lang": "ru"
+    },
+    {
+      "title": "Ищу PHP-разработчика (Laravel) для поддержки и доработки браузерной онлайн-игры",
+      "url": "https://freelancehunt.com/project/ischu-php-razrabotchika-laravel-dlya-podderzhki/1670989.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "О проекте «Вечность» (eternum-rpg.com) - браузерная многопользовательская ролевая игра. Игра работает, в неё играют живые игроки, контент регулярно обновляется. В игре есть пошаговые бои с монстрами и боссами, подземелья, мировые события, кланы, квесты и репутации. Ещё есть профессии и сбор ресурсов,...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 20:01:43 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "PHP",
+        "Разработка игр"
+      ],
+      "id": "0a9e3cbfcf75",
+      "lang": "ru"
+    },
+    {
+      "title": "Дизайн упаковки для печати: коробка + стик (порошок для собак) - 3000UAH",
+      "url": "https://freelancehunt.com/project/dizayn-upakovki-dlya-druku-korobka/1670987.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "О продукте Tiny Snout: новый британский бренд средств по уходу за зубами маленьких собак. Продукт: порошок в стиках, который добавляют в корм. В коробке 30 стиков. Что нужно сделать 1. Коробка: доработать дизайн и подготовить макет к печати (CMYK). 2. Стик: доработать дизайн и подготовить макет к печати...",
+      "budget": "3000UAH",
+      "published": "Sat, 26 Dec 2026 19:41:23 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Дизайн упаковки и этикетки",
+        "Полиграфический дизайн"
+      ],
+      "id": "698a8307a727",
+      "lang": "ru"
+    },
+    {
+      "title": "Звуковые эффекты (SFX) для игры, 133 коротких звука - 14000UAH",
+      "url": "https://freelancehunt.com/project/zvukovi-efekti-sfx-dlya-gri-133/1670983.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужны именно звуковые эффекты, не музыка и не озвучка Пошаговая тактическая игра в браузере. Нужны звуки умений, предметов, пушек, взрывов, существ и интерфейса в едином стиле. Почти все короткие, до 3 секунд. Для большинства есть референс в игре, но копировать его нельзя: нужны новые, юридически чистые...",
+      "budget": "14000UAH",
+      "published": "Sat, 26 Dec 2026 19:07:35 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Музыка",
+        "Обработка аудио"
+      ],
+      "id": "54fcf8a3c0ff",
+      "lang": "ru"
+    },
+    {
+      "title": "Закупка активированного угля — ищем прямого производителя (завод)",
+      "url": "https://freelancehunt.com/project/sourcing-wegla-aktywnego-poszukujemy-bezposredniego/1670981.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищем специалиста, который найдет и проверит производителей активированного угля в порошке, получит актуальные предложения и документы, а также предоставит нам прямые контакты фабрик. Референсный продукт: Активированный уголь Pure Chemical, 1 кг В предложении заявлены порошок, 100% активированного угля,...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 18:59:38 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Поиск и сбор информации"
+      ],
+      "id": "4cd7324a6378",
+      "lang": "ru"
+    },
+    {
+      "title": "Тестирование VPN на Android - 170EUR",
+      "url": "https://freelancehunt.com/project/testirovanie-vpn-na-android/1670976.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищем исполнителей для комплексного тестирования мобильного приложения VPN-сервиса на базе Android. Цель проекта Провести пользовательское и функциональное тестирование приложения, выявить ошибки, проблемы с подключением, нестабильную работу и недочёты интерфейса перед дальнейшим развитием продукта. Что...",
+      "budget": "170EUR",
+      "published": "Sat, 26 Dec 2026 18:08:14 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Копирайтинг",
+        "Написание статей"
+      ],
+      "id": "b18d60d9ec45",
+      "lang": "ru"
+    },
+    {
+      "title": "Требуется UI/UX-дизайнер для доработки сайта и обеспечения визуального единства - 1000USD",
+      "url": "https://freelancehunt.com/project/ui-ux-designer-needed-for-website-refinement/1670973.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Мы ищем внимательного к деталям UI/UX-дизайнера, который доработает несколько страниц нашего существующего сайта и повысит общее качество его визуального оформления. Сайт: appsocialfox.com Основное внимание мы уделяем: Единообразию типографики и размеров шрифта Интервалам, полям и внутренним отступам...",
+      "budget": "1000USD",
+      "published": "Sat, 26 Dec 2026 18:03:26 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Дизайн интерфейсов (UI/UX)",
+        "Дизайн сайтов"
+      ],
+      "id": "e45ca2860909",
+      "lang": "ru"
+    },
+    {
+      "title": "Техническое задание — комплексная модернизация LMAR админ понял/ и внедрение искусственного интеллек - 20000UAH",
+      "url": "https://freelancehunt.com/project/tehnicheskoe-zadanie-kompleksnaya-modernizatsiya-lmar/1670972.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Техническое задание — комплексная модернизация LMAR админ понял/ и внедрение искусственного интеллекта Проект: LMAR Платформа: PrestaShop 9 Основной сайт: lmar.trade Тестовая площадка: staging.lmar.shop Предлагаемый бюджет: 20 000 грн за полный согласованный функционал.1. Модернизация административной...",
+      "budget": "20 000 грн за полный согласованный функц",
+      "published": "Sat, 26 Dec 2026 17:59:41 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Веб-программирование"
+      ],
+      "id": "15ae91a565c3",
+      "lang": "ru"
+    },
+    {
+      "title": "Генерация картинок для товаров спортпита",
+      "url": "https://freelancehunt.com/project/generatsiya-kartinok-dlya-tovariv-sportpitu/1670969.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Есть фотографии спортивного питания от поставщиков. Нужно брать имеющиеся фото и загружать их в ИИ, чтобы в результате получались фотографии товара с разных сторон с одинаковым эффектом для каждого вкуса (прикрепил пример) Прикрепил фото каталога сайта, каким хотелось бы видеть результат Каждый товар...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 17:44:09 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "AI в дизайне"
+      ],
+      "id": "34dd865d9822",
+      "lang": "ru"
+    },
+    {
+      "title": "Ищу специалиста по Google Ads",
+      "url": "https://freelancehunt.com/project/ischu-spetsialista-po-google-ads/1670960.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Biezhanova Private Advisory (biezhanova.com) — международный юридический, налоговый и корпоративный консалтинг. Основная целевая аудитория — IT-компании, собственники международного бизнеса, предприниматели и инвесторы. Приоритетные направления продвижения Разработка, аудит и корректировка GDPR-документации,...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 16:09:31 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Контекстная реклама",
+        "Поисковое продвижение (SEO)"
+      ],
+      "id": "3bbc3aaedd8d",
+      "lang": "ru"
+    },
+    {
+      "title": "Ищу специалиста по CRM Uspacy для исправления ошибок, оптимизации интеграций и донастройки существую",
+      "url": "https://freelancehunt.com/project/ischu-spetsialista-po-crm-uspacy-dlya/1670958.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу специалиста по CRM Uspacy для исправления ошибок, оптимизации интеграций и донастройки существующей системы CRM Uspacy уже внедрена для трёх направлений юридического и бизнес-консалтинга: Solid Sorte Lda — doinportugal.pt Neofelis Law Group — neofelis.com.ua Biezhanova Private Advisory — biezhanova.com На...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 15:53:09 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Управление клиентами и CRM"
+      ],
+      "id": "6a4fe1927da7",
+      "lang": "ru"
+    },
+    {
+      "title": "Генерация лидов с помощью ИИ. B2B. Claude, n8n, apollo",
+      "url": "https://freelancehunt.com/project/lead-generation-with-ai-b2b-claude/1670957.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Здравствуйте. Нужно построить систему поиска потенциальных клиентов по определённым должностям. В LinkedIn и отдельно искать людей через Apollo (или аналоги) и связываться с ними. Основная целевая аудитория — property и facility managers, то есть те, кто управляет недвижимостью в США. Также будет определённый...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 15:39:48 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "AI-автоматизация бизнеса",
+        "Продажи и генерация лидов"
+      ],
+      "id": "c5c752d97622",
+      "lang": "ru"
+    },
+    {
+      "title": "Анимированная картинка",
+      "url": "https://freelancehunt.com/project/animovana-kartinka/1670955.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "На фото есть камин, нужно, чтобы в камине горел огонь, за венком шёл снег, а на ёлке мерцала гирлянда.",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 15:07:15 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Дизайн визиток"
+      ],
+      "id": "3cc735f2b341",
+      "lang": "ru"
+    },
+    {
+      "title": "Консультация по SEO / GEO-продвижению сайта (Local, США)",
+      "url": "https://freelancehunt.com/project/konsultatsiya-po-seo-geo-prosuvannya/1670953.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Здравствуйте. На сайте около 300 страниц контента. Англоязычный сайт — США. Сайт посвящён локальным услугам только в одном городе. Белая ниша. Сайту 15 лет. В последний раз контент редактировали или добавляли примерно 3–4 года назад. Тогда делали акцент на плотности ключевых слов и сравнивали конкурентов...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 14:21:04 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "SEO-аудит сайтов",
+        "Поисковое продвижение (SEO)"
+      ],
+      "id": "a332d07da2fe",
+      "lang": "ru"
+    },
+    {
+      "title": "Рассылка Reels в директ Instagram по определенным подписчикам 2 500 сообщений)",
+      "url": "https://freelancehunt.com/project/rassyilka-reels-direkt-instagram-po/1670936.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Что требуется сделать: Спарсить и отфильтровать подписчиков с нескольких аккаунтов (убрать ботов, коммерческие аккаунты, неактивные профили). Подготовить и рандомизировать текст с ссылкой/Reels. Запустить и провести рассылку исключительно с ваших технических аккаунтов (прокладок). Показать отчёт по итогам...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 11:44:39 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Парсинг данных",
+        "Продвижение в социальных сетях (SMM)"
+      ],
+      "id": "f5a5f3fcb017",
+      "lang": "ru"
+    },
+    {
+      "title": "Требуется копирайтер для написания статей.",
+      "url": "https://freelancehunt.com/project/potriben-kopirayter-dlya-napisannya-statey/1670932.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Копирайтер: простые информационные статьи на русском языкеНужны статьи для размещения на новостных сайтах. Темы нейтральные, например: – Техническая конопля в Украине: из чего делают ткань, биопластик и строительные материалы – Как коллекционируют семена: от старинных томатов до редких сортовОбъем: 2500...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 11:04:42 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Написание статей"
+      ],
+      "id": "3dedcc3da4e8",
+      "lang": "ru"
+    },
+    {
+      "title": "Настройка аккаунта TikTok для монетизации (регион США / Европа) и консультация по ведению аккаунта - 2000UAH",
+      "url": "https://freelancehunt.com/project/nalashtuvannya-akauntu-tiktok-pid-monetizatsiyu-region/1670930.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Описание задачи:Нужен специалист с опытом работы с зарубежным сегментом TikTok (бурж / США / Европа) для создания и технической настройки аккаунта для участия в программе монетизации (Creator Rewards Program).Что нужно сделать: Зарегистрировать «чистый» аккаунт TikTok с привязкой к нужному региону (США,...",
+      "budget": "2000UAH",
+      "published": "Sat, 26 Dec 2026 10:07:33 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Обучение",
+        "Поиск и сбор информации"
+      ],
+      "id": "38fdc5b8d916",
+      "lang": "ru"
+    },
+    {
+      "title": "Научный иллюстратор для обзорной статьи по химии (12+ иллюстраций)",
+      "url": "https://freelancehunt.com/project/scientific-illustrator-for-chemistry-review/1670922.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу креативного иллюстратора, который переработает и улучшит серию иллюстраций для научного обзорного исследования по зелёной химии и устойчивому развитию. В рукописи содержится более 12 иллюстраций разной степени сложности. Предварительные эскизы готовы, научные концепции уже сформулированы. Цель —...",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 01:43:24 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Векторная графика",
+        "Иллюстрации и рисунки"
+      ],
+      "id": "6d127f713c52",
+      "lang": "ru"
+    },
+    {
+      "title": "Создать вирусное аи видео в отличном качество",
+      "url": "https://freelancehunt.com/project/sozdat-virusnoe-ai-video-otlichnom/1670921.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужно создать вирусное аи видео, в отличном качестве чтобы все персонажи соответствовали фото которых мы предоставим, по трендовую музыка, шаблон предоставлю, на 15-20 секунд, желательно сделать несколько вариантов на выбор",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 00:37:16 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "AI создание видео"
+      ],
+      "id": "e441caae10b5",
+      "lang": "ru"
+    },
+    {
+      "title": "Ищу специалиста, который может нарисовать эскиз татуировки (рукав на руке).",
+      "url": "https://freelancehunt.com/project/shukayu-spetsialista-yakiy-mozhe-namalyuvati-eskiz/1670920.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу специалиста, который сможет нарисовать эскиз для татуировки (рукав на руке). На руке уже есть несколько татуировок, нужно добавить ещё что-нибудь и объединить всё в единое целое.",
+      "budget": "",
+      "published": "Sat, 26 Dec 2026 00:16:26 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Иллюстрации и рисунки"
+      ],
+      "id": "4f1d46e7f48a",
+      "lang": "ru"
+    },
+    {
+      "title": "Приостановка аккаунта Google Ads - 500USD",
+      "url": "https://freelancehunt.com/project/google-ads-account-suspension/1670917.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Всем привет, Мои аккаунты Google Ads постоянно отключают. Тип моего аккаунта — \"ежемесячное выставление счетов\". Я готов платить высокую ежемесячную плату тому, кто сможет решить эту проблему с блокировкой.",
+      "budget": "500USD",
+      "published": "Fri, 25 Dec 2026 23:44:57 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Контекстная реклама",
+        "Реклама в социальных медиа"
+      ],
+      "id": "88ad8223ba8a",
+      "lang": "ru"
+    },
+    {
+      "title": "Композитор главной темы для пиксельной фэнтезийной RPG - 60USD",
+      "url": "https://freelancehunt.com/project/composer-for-the-main-theme/1670914.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Привет! Я создаю Traveland — пиксельную фэнтезийную RPG для ПК. Герой получает остров, строит на нём деревню и отправляет жителей в экспедиции. Те, кто погибает, не возвращаются, поэтому к каждому из них привязываешься. Игра уютная, с долей сухого юмора, но сражения напряжённые. Уже есть играбельная...",
+      "budget": "60USD",
+      "published": "Fri, 25 Dec 2026 23:18:27 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Музыка"
+      ],
+      "id": "a4a999a976e9",
+      "lang": "ru"
+    },
+    {
+      "title": "Проект ремонта квартиры",
+      "url": "https://freelancehunt.com/project/proekt-remonta-kvartiryi/1670913.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Квартира находится в Польше. Квартира новая. Площадь43 м2. Нужен проект ремонта + план (график) ремонта по помещениям. План квартиры прилагается",
+      "budget": "",
+      "published": "Fri, 25 Dec 2026 22:49:40 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Дизайн интерьеров",
+        "Чертежи и схемы"
+      ],
+      "id": "92f7fce43e0c",
+      "lang": "ru"
+    },
+    {
+      "title": "Ищу опытного программиста для разработки приложения и сайта - 100USD",
+      "url": "https://freelancehunt.com/project/ischu-opyitnogo-programmista-dlya-razrabotki-prilozheniya/1670911.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу опытного программиста для разработки приложения RESTORAN BONUS. Нужно создать систему лояльности с интеграцией в терминал. Основные функции: Регистрация по номеру телефона. Индивидуальный QR-код клиента. Начисление 10% бонусов после оплаты. Оплата до 100% следующего счёта бонусами. Личный кабинет...",
+      "budget": "100USD",
+      "published": "Fri, 25 Dec 2026 21:06:37 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Веб-программирование",
+        "Гибридные мобильные приложения"
+      ],
+      "id": "ee183e04fca5",
+      "lang": "ru"
+    },
+    {
+      "title": "Разработка молодёжной интернет-платформы на WordPress",
+      "url": "https://freelancehunt.com/project/razrabotka-molodyozhnoy-internet-platformyi-na-wordpress/1670903.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Запрос предложения на разработку сайта Ищем специалиста для разработки современной интернет-платформы в рамках некоммерческого европейского молодёжного проекта. Наша цель — создать удобную, функциональную и привлекательную платформу с минимальными затратами и возможностью дальнейшего самостоятельного...",
+      "budget": "",
+      "published": "Fri, 25 Dec 2026 17:45:17 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "CMS",
+        "Веб-программирование"
+      ],
+      "id": "bb1bcb6d0354",
+      "lang": "ru"
+    },
+    {
+      "title": "Low-poly 3D-персонаж с ригом в sci-fi костюме",
+      "url": "https://freelancehunt.com/project/low-poly-3d-personazh-rigom-sci-fi/1670891.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужно создать 3D-модель мужского персонажа в sci-fi скафандре для игры. Риг должен быть совместим с имеющимися анимациями. Референсы (вид спереди и сбоку) и техническое задание во вложении. СТИЛЬ Low-poly с выраженными гранями, без фотореализма. ДЕТАЛИ - серо-чёрный костюм, ремни, пояс, наколенники,...",
+      "budget": "",
+      "published": "Fri, 25 Dec 2026 15:31:15 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "3D моделирование и визуализация"
+      ],
+      "id": "19771a394c3c",
+      "lang": "ru"
+    },
+    {
+      "title": "Правка в вебхуке SalesDrive — передача данных заявки во внешний сервис",
+      "url": "https://freelancehunt.com/project/pravka-salesdrive-webhook-peredacha/1670889.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужно разобраться, какое из трех существующих Событий (ссылок) является реальным, и по примеру рабочего Значения выпадающих списков — shipping_method или userId — добавить по тому же принципу Значение stockId — id склада и campaignId — Рекламная кампания Все это в Webhook на SalesDrive — передается...",
+      "budget": "",
+      "published": "Fri, 25 Dec 2026 15:17:17 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Веб-программирование"
+      ],
+      "id": "d34bc958f3b8",
+      "lang": "ru"
+    },
+    {
+      "title": "SMM-дизайнер / монтажёр Reels",
+      "url": "https://freelancehunt.com/project/smm-dizayner-montazher-reels/1670875.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищем специалиста для постоянного сотрудничества с января — создавать контент для образовательного / информационного проекта общественной организации. Снимать ничего самостоятельно не нужно: работаем либо с готовым видео от заказчика, либо собираем ролики из стоковых материалов и графики.Что нужно делать...",
+      "budget": "",
+      "published": "Fri, 25 Dec 2026 12:19:34 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Аудио и видео монтаж",
+        "Оформление страниц в социальных сетях"
+      ],
+      "id": "1feb4fe8e672",
+      "lang": "ru"
+    },
+    {
+      "title": "Таргетированная реклама и продвижение Facebook в США — покупка земельных участков",
+      "url": "https://freelancehunt.com/project/targetirovannaya-reklama-prodvizhenie-facebook/1670873.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Цель: привлечение собственников земельных участков, заинтересованных в продаже. Задачи: Разработка стратегии продвижения. Настройка и ведение таргетированной рекламы. Создание и публикация англоязычного контента. Аналитика и оптимизация рекламных кампаний.",
+      "budget": "",
+      "published": "Fri, 25 Dec 2026 12:00:04 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Продажи и генерация лидов",
+        "Продвижение в социальных сетях (SMM)"
+      ],
+      "id": "72d4cbc1c59d",
+      "lang": "ru"
+    },
+    {
+      "title": "Реклама в тикток, серые ниши - 24000UAH",
+      "url": "https://freelancehunt.com/project/reklama-tiktok-seryie-nishi/1670872.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужно проработать и вести рекламу в тикток для продажи вейпподов, комплектующих, расходников и жидкостей. Нужны креативы , настройка рекламы. Постоянный мониторинг , перезапуски при блоках.",
+      "budget": "24000UAH",
+      "published": "Fri, 25 Dec 2026 11:52:21 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Реклама в социальных медиа"
+      ],
+      "id": "a7644241f5df",
+      "lang": "ru"
+    },
+    {
+      "title": "Привлечение 5 грузовладельцев и 5 перевозчиков на транспортную биржу CARGOVIA",
+      "url": "https://freelancehunt.com/project/zaluchennya-vantazhovlasnikiv-pereviznikiv/1670860.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Мы развиваем украинскую транспортную биржу CARGOVIA и ищем ответственного специалиста по привлечению клиентов с перспективой долгосрочного сотрудничества. ПЕРВОЕ ЗАДАНИЕ Привлечь 10 новых активных пользователей по всей Украине. 5 ГРУЗОВЛАДЕЛЬЦЕВ • Производители продукции. • Сельскохозяйственные...",
+      "budget": "",
+      "published": "Fri, 25 Dec 2026 07:47:38 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Продажи и генерация лидов"
+      ],
+      "id": "b284d7371eef",
+      "lang": "ru"
+    },
+    {
+      "title": "YouTube - 5000UAH",
+      "url": "https://freelancehunt.com/project/youtube/1670854.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищу специалиста по YouTube, который умеет монтировать видео и знает популярные ниши, 1 качественное видео, которое точно понравится людям",
+      "budget": "5000UAH",
+      "published": "Fri, 25 Dec 2026 00:16:02 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Поисковое продвижение (SEO)",
+        "Реклама в социальных медиа"
+      ],
+      "id": "2585b23d9d34",
+      "lang": "ru"
+    },
+    {
+      "title": "ExoKey: EN UK RU Keyboard",
+      "url": "https://freelancehunt.com/project/exokey-keyboard/1670846.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Нужен SEO/SMM-специалист для продвижения ExoKey, клавиатуры с английской, украинской и русской раскладками. Сайт: https://exokey.topЗадачи на первый месяц: Аудит сайта и список исправлений по приоритету. Семантическое ядро на английском, украинском и русском. Оптимизация заголовков, описаний и текстов...",
+      "budget": "",
+      "published": "Thu, 24 Dec 2026 21:37:19 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Поисковое продвижение (SEO)",
+        "Продвижение в социальных сетях (SMM)"
+      ],
+      "id": "bf1de484ce21",
+      "lang": "ru"
+    },
+    {
+      "title": "Восстановление сайтов с Вэб-Архива",
+      "url": "https://freelancehunt.com/project/vosstanovlenie-saytov-veb-arhiva/1670845.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Кого ищем: Python-разработчика с опытом парсинга и восстановления сайтов из Wayback Machine. Знание WordPress и технического SEO обязательно.1. Задача Восстановить из веб-архивов сайт https://www.watchdog.org/ (новостной сайт, публиковался примерно с 2009 года). Пример архивной копии: https://web.archive.org/web/20190206011031/https://www.watchdog.org/ Главная...",
+      "budget": "",
+      "published": "Thu, 24 Dec 2026 21:25:52 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Python",
+        "Парсинг данных"
+      ],
+      "id": "cc2893f2d4a9",
+      "lang": "ru"
+    },
+    {
+      "title": "Запуск стабильной монетизации сетки городских Telegram-чатов (Киев, Харьков, Днепр)",
+      "url": "https://freelancehunt.com/project/zapusk-stabilnoy-monetizatsii-setki-gorodskih-telegram-chatov/1670840.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Всем здравствуйте. Из-за нехватки времени предлагаю ко вниманию проект: Нужно выстроить стабильный ежедневный доход с сетки живых городских Telegram-чатов. 30-50-70к подписчиков в каждом чате. Это работа Харьков, Киев и Днепр Интересует только вариант результата. Тесты за мой бюджет не интересует. Копеечная...",
+      "budget": "не интересует. Копеечная",
+      "published": "Thu, 24 Dec 2026 19:52:08 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Продажи и генерация лидов"
+      ],
+      "id": "02d7d5c7e524",
+      "lang": "ru"
+    },
+    {
+      "title": "SEO под ключ: создание сайтов и органический трафик, юридическая тематика",
+      "url": "https://freelancehunt.com/project/seo-pid-klyuch-stvorennya-saytiv/1670835.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+      "description": "Ищем SEO-специалиста или команду, которые комплексно возьмут на себя проект: от создания сайтов до стабильного потока людей из поиска. О проекте: юридическая компания, которая помогает людям вернуть деньги, потерянные из-за мошенников. Рынки: Узбекистан, Кыргызстан, Таджикистан. Главная цель: привлекать...",
+      "budget": "",
+      "published": "Thu, 24 Dec 2026 18:03:56 +0200",
+      "source": "Freelancehunt",
+      "tags": [
+        "Поисковое продвижение (SEO)"
+      ],
+      "id": "32f2051f735b",
+      "lang": "ru"
+    },
+    {
+      "title": "220 kV Substation Design Review Expert",
+      "url": "https://www.freelancer.com/projects/technical-writing/Substation-Design-Review-Expert.html",
+      "description": "Job Title: Remote Senior Electrical Engineer – 220 kV Substation & Transmission Line Design + Tender ReviewJob Description:We are looking for an experienced Electrical Engineer to provide remote design... (Budget: $8 - $15 USD, Jobs: AutoCAD, Electrical Engineering, Project Management, Risk Assessment, Technical Writing)",
+      "budget": "$8 - $15 USD",
+      "published": "Sun, 27 Dec 2026 06:57:02 -0500",
       "source": "Freelancer.com",
       "tags": [
-        "Business Development",
-        "Data Entry",
-        "Lead Generation",
-        "Leads",
-        "Market Research",
-        "Sales",
-        "Sales Management",
-        "Telemarketing"
+        "AutoCAD",
+        "Electrical Engineering",
+        "Project Management",
+        "Risk Assessment",
+        "Technical Writing",
+        "AutoCAD",
+        "Electrical Engineering",
+        "Project Management"
       ],
-      "id": "de4f1499ab51"
+      "id": "e12f3c7ae67a",
+      "lang": "en"
+    },
+    {
+      "title": "Naskah drama",
+      "url": "https://www.freelancer.com/projects/data-entry/Naskah-drama.html",
+      "description": "Saya membutuhkan penerjemahan dokumen atau artikel dari Bahasa Inggris ke Bahasa Indonesia. Hasil terjemahan harus akurat, natural, mudah dipahami, serta tetap mempertahankan makna dan konteks dari teks... (Budget: $2 - $8 USD, Jobs: Data Entry, Editing, English Translation, Indonesian Translator, Language Tutoring, Proofreading, Thai Translator, Translation)",
+      "budget": "$2 - $8 USD",
+      "published": "Sun, 27 Dec 2026 06:52:46 -0500",
+      "source": "Freelancer.com",
+      "tags": [
+        "Data Entry",
+        "Editing",
+        "English Translation",
+        "Indonesian Translator",
+        "Language Tutoring",
+        "Proofreading",
+        "Thai Translator",
+        "Translation"
+      ],
+      "id": "33bff9e52484",
+      "lang": "en"
+    },
+    {
+      "title": "WordPress Health Blog Content",
+      "url": "https://www.freelancer.com/projects/wordpress/WordPress-Health-Blog-Content.html",
+      "description": "I need a WordPress blog focused on sharing news, advice, and educational content around health, lifestyle, and personal growth. The main requirement is creating helpful how-to articles and practical tips that are clear, engaging, and easy for readers to apply... (Budget: $250 - $750 USD, Jobs: Article Writing, Blog, Blog Writing, Content Writing, Creative Writing, Ghostwriting, SEO Writing, WordPress)",
+      "budget": "$250 - $750 USD",
+      "published": "Sun, 27 Dec 2026 06:50:01 -0500",
+      "source": "Freelancer.com",
+      "tags": [
+        "Article Writing",
+        "Blog",
+        "Blog Writing",
+        "Content Writing",
+        "Creative Writing",
+        "Ghostwriting",
+        "SEO Writing",
+        "WordPress"
+      ],
+      "id": "2e8dfdf72d38",
+      "lang": "en"
+    },
+    {
+      "title": "Bangla Gaming Video Editor Needed",
+      "url": "https://www.freelancer.com/projects/youtube/Bangla-Gaming-Video-Editor-Needed.html",
+      "description": "I need full gameplay videos with commentary edited for YouTube. The edits should be fast-paced and engaging, using well-timed memes, sound effects, zooms, and cuts that match the gameplay and commentary... (Budget: ₹12500 - ₹37500 INR, Jobs: Sound Design, Video Ads, Video Editing, Video Post-editing, Video Production, Video Services, Videography, YouTube)",
+      "budget": "₹12500 - ₹37500 INR",
+      "published": "Sun, 27 Dec 2026 06:49:43 -0500",
+      "source": "Freelancer.com",
+      "tags": [
+        "Sound Design",
+        "Video Ads",
+        "Video Editing",
+        "Video Post-editing",
+        "Video Production",
+        "Video Services",
+        "Videography",
+        "YouTube"
+      ],
+      "id": "7d9111ceb049",
+      "lang": "en"
+    },
+    {
+      "title": "Business Contact Research and Organization",
+      "url": "https://www.freelancer.com/projects/data-annotation/Business-Contact-Research-Organization.html",
+      "description": "I need business contacts researched and organized into a clear, accurate contact list. Please gather reliable information and structure the records in a format that is easy to review and use. (Budget: ₹750 - ₹1250 INR, Jobs: Data Annotation, Data Cleansing, Data Collection, Data Entry, Data Management, Excel, Research, Web Search)",
+      "budget": "₹750 - ₹1250 INR",
+      "published": "Sun, 27 Dec 2026 06:48:22 -0500",
+      "source": "Freelancer.com",
+      "tags": [
+        "Data Annotation",
+        "Data Cleansing",
+        "Data Collection",
+        "Data Entry",
+        "Data Management",
+        "Excel",
+        "Research",
+        "Web Search"
+      ],
+      "id": "7c9eb89d18e0",
+      "lang": "en"
+    },
+    {
+      "title": "Premium Franchise Commercial Production",
+      "url": "https://www.freelancer.com/projects/voice-over/Premium-Franchise-Commercial-Production.html",
+      "description": "I need a highly creative, premium 45–60 second commercial for OPA! IT’S GREEK, our authentic Greek fast-casual franchise concept. The video will be used to attract entrepreneurs and investors seeking a new business opportunity in Austria and Germany... (Budget: €30 - €250 EUR, Jobs: Animation, Cinematography, Commercials, Creative Writing, Video Editing, Video Services, Voice Over, Voice Talent)",
+      "budget": "€30 - €250 EUR",
+      "published": "Sun, 27 Dec 2026 06:44:21 -0500",
+      "source": "Freelancer.com",
+      "tags": [
+        "Animation",
+        "Cinematography",
+        "Commercials",
+        "Creative Writing",
+        "Video Editing",
+        "Video Services",
+        "Voice Over",
+        "Voice Talent"
+      ],
+      "id": "d5c6e73a4abc",
+      "lang": "en"
+    },
+    {
+      "title": "Auto Parts Business Website",
+      "url": "https://www.freelancer.com/projects/web-design/Auto-Parts-Business-Website.html",
+      "description": "I need a professional website that presents my auto parts business and clearly explains what we offer. The site should include an introduction to the business and make it easy for visitors to understand our services and contact us... (Budget: $30 - $250 USD, Jobs: Graphic Design, HTML, Mobile App Development, PHP, Web Design, Web Development, Website Design, Website Development)",
+      "budget": "$30 - $250 USD",
+      "published": "Sun, 27 Dec 2026 06:44:19 -0500",
+      "source": "Freelancer.com",
+      "tags": [
+        "Graphic Design",
+        "HTML",
+        "Mobile App Development",
+        "PHP",
+        "Web Design",
+        "Web Development",
+        "Website Design",
+        "Website Development"
+      ],
+      "id": "13b32b735309",
+      "lang": "en"
+    },
+    {
+      "title": "Hostinger Website Builder Fixes, GTM Tracking & PPC Landing Pages (UK Trade Site)",
+      "url": "https://www.freelancer.com/projects/web-development/Hostinger-Website-Builder-Fixes-GTM.html",
+      "description": "We need an experienced web developer familiar with Hostinger Website Builder, Google Tag Manager (GTM), and PPC landing page conversion optimisation to fix several urgent issues on our live 25-page UK service website and build new PPC landing pages ahead of a Google Ads launch... (Budget: $250 - $750 USD, Jobs: Conversion Rate Optimization, Google Ads, HTML, PHP, PPC Marketing, Web Development, Website Design)",
+      "budget": "$250 - $750 USD",
+      "published": "Sun, 27 Dec 2026 06:43:49 -0500",
+      "source": "Freelancer.com",
+      "tags": [
+        "Conversion Rate Optimization",
+        "Google Ads",
+        "HTML",
+        "PHP",
+        "PPC Marketing",
+        "Web Development",
+        "Website Design",
+        "Conversion Rate Optimization"
+      ],
+      "id": "fe9f56a60410",
+      "lang": "en"
     },
     {
       "title": "Automate Zoom Recording Downloads",
@@ -38,7 +857,8 @@
         "Scripting",
         "Software Architecture"
       ],
-      "id": "4cfd5294d999"
+      "id": "4cfd5294d999",
+      "lang": "en"
     },
     {
       "title": "Ready-to-Install SMM Panel Script",
@@ -57,7 +877,8 @@
         "Web Development",
         "Website Design"
       ],
-      "id": "017db01896fc"
+      "id": "017db01896fc",
+      "lang": "en"
     },
     {
       "title": "Custom Full White Gold Grills",
@@ -76,26 +897,8 @@
         "Jewellery",
         "Product Design"
       ],
-      "id": "a75a849887c3"
-    },
-    {
-      "title": "Cold Callers for Appointment Booking",
-      "url": "https://www.freelancer.com/projects/cold-calling/Cold-Callers-for-Appointment-Booking.html",
-      "description": "I need experienced cold callers to contact business owners and decision-makers and book appointments with potential customers the leads and the exact ICP profile are something that we would personally share... (Budget: $250 - $750 USD, Jobs: Account Management, Appointment Setting, Business Development, Cold Calling, Customer Service, Data Entry, Lead Generation, Leads, Sales, Telemarketing)",
-      "budget": "$250 - $750 USD",
-      "published": "Sun, 27 Dec 2026 06:32:46 -0500",
-      "source": "Freelancer.com",
-      "tags": [
-        "Account Management",
-        "Appointment Setting",
-        "Business Development",
-        "Cold Calling",
-        "Customer Service",
-        "Data Entry",
-        "Lead Generation",
-        "Leads"
-      ],
-      "id": "3de3150bf22c"
+      "id": "a75a849887c3",
+      "lang": "en"
     },
     {
       "title": "Modern 3-4 Bedroom House Design",
@@ -114,7 +917,8 @@
         "Revit",
         "SketchUp"
       ],
-      "id": "a822c5fa4738"
+      "id": "a822c5fa4738",
+      "lang": "en"
     },
     {
       "title": "Dual Business Social Media Campaign",
@@ -133,7 +937,8 @@
         "Social Media Management",
         "Social Media Marketing"
       ],
-      "id": "d80966de8b18"
+      "id": "d80966de8b18",
+      "lang": "en"
     },
     {
       "title": "Cybersecurity Research Engineer - SAST Detection Engine, Vulnerability Rules & Security Benchmarking",
@@ -152,7 +957,8 @@
         "Ruby on Rails",
         "Testing / QA"
       ],
-      "id": "a41028bcca63"
+      "id": "a41028bcca63",
+      "lang": "en"
     },
     {
       "title": "Minimalist Women's Pyjama Set Design",
@@ -171,7 +977,8 @@
         "Sewing",
         "Textile Design"
       ],
-      "id": "94d55d352c62"
+      "id": "94d55d352c62",
+      "lang": "en"
     },
     {
       "title": "Freelance Wedding Photography Client Acquisition Specialist -- 2",
@@ -184,9 +991,14 @@
         "Business Development",
         "Lead Generation",
         "Photography",
+        "Sales",
+        "Business Development",
+        "Lead Generation",
+        "Photography",
         "Sales"
       ],
-      "id": "63c28c9c6762"
+      "id": "63c28c9c6762",
+      "lang": "en"
     },
     {
       "title": "Market Research, B2B Customer Acquisition & UK Innovator Founder Business Plan for a SaaS Startup",
@@ -205,7 +1017,8 @@
         "Lead Generation",
         "Market Research"
       ],
-      "id": "fc42cc029504"
+      "id": "fc42cc029504",
+      "lang": "en"
     },
     {
       "title": "Terjemahan Teks ke Indonesia",
@@ -224,7 +1037,8 @@
         "Proofreading",
         "Translation"
       ],
-      "id": "f9af4df5631e"
+      "id": "f9af4df5631e",
+      "lang": "en"
     },
     {
       "title": "Content Writing for Maksihsuda",
@@ -240,9 +1054,11 @@
         "Copywriting",
         "Ghostwriting",
         "Proofreading",
-        "Translation"
+        "Translation",
+        "Article Writing"
       ],
-      "id": "b393084ad902"
+      "id": "b393084ad902",
+      "lang": "en"
     },
     {
       "title": "EmailOctopus España – configuración y prueba",
@@ -255,122 +1071,14 @@
         "Email Campaign",
         "Email Developer",
         "Email Handling",
+        "Email Marketing",
+        "Email Campaign",
+        "Email Developer",
+        "Email Handling",
         "Email Marketing"
       ],
-      "id": "d48d03357843"
-    },
-    {
-      "title": "JioMart Sales Promotion Articles",
-      "url": "https://www.freelancer.com/projects/marketing/JioMart-Sales-Promotion-Articles.html",
-      "description": "I need engaging promotional articles for JioMart designed to increase product sales among families completing their regular household shopping. The content should promote products across: - Groceries... (Budget: ₹1500 - ₹12500 INR, Jobs: Advertising, Article Writing, Blog Writing, Content Writing, Copywriting, Ghostwriting, Marketing, SEO Writing)",
-      "budget": "₹1500 - ₹12500 INR",
-      "published": "Sun, 27 Dec 2026 06:01:32 -0500",
-      "source": "Freelancer.com",
-      "tags": [
-        "Advertising",
-        "Article Writing",
-        "Blog Writing",
-        "Content Writing",
-        "Copywriting",
-        "Ghostwriting",
-        "Marketing",
-        "SEO Writing"
-      ],
-      "id": "77ecab5c672c"
-    },
-    {
-      "title": "Find Design Freelance Work",
-      "url": "https://www.freelancer.com/projects/graphic-design/Find-Design-Freelance-Work.html",
-      "description": "I need help finding suitable online freelance jobs in design and video editing. My main goal is to earn extra income, so I am looking for realistic opportunities that match my skills and can be applied for promptly... (Budget: $15 - $25 USD, Jobs: Adobe Creative Cloud, Adobe Illustrator, Adobe Photoshop, Adobe Premiere Pro, Design, Freelance, Graphic Design)",
-      "budget": "$15 - $25 USD",
-      "published": "Sun, 27 Dec 2026 06:01:29 -0500",
-      "source": "Freelancer.com",
-      "tags": [
-        "Adobe Creative Cloud",
-        "Adobe Illustrator",
-        "Adobe Photoshop",
-        "Adobe Premiere Pro",
-        "Design",
-        "Freelance",
-        "Graphic Design"
-      ],
-      "id": "66cf3f62044b"
-    },
-    {
-      "title": "Promote GitHub repo and LinkedIn Posts",
-      "url": "https://www.freelancer.com/projects/content-marketing/Promote-GitHub-repo-LinkedIn-Posts.html",
-      "description": "I need to promote my GitHub repository and LinkedIn posts to help my template, guide, or learning resource reach more people and businesses who may use it. The focus should be on increasing visibility, attracting genuine users, and encouraging relevant contributors... (Budget: $30 - $250 USD, Jobs: Brand Management, Content Creation, Content Marketing, Digital Marketing, Facebook Marketing, GitHub, Influencer Marketing, Internet Marketing, Social Media Marketing, Twitter)",
-      "budget": "$30 - $250 USD",
-      "published": "Sun, 27 Dec 2026 06:01:10 -0500",
-      "source": "Freelancer.com",
-      "tags": [
-        "Brand Management",
-        "Content Creation",
-        "Content Marketing",
-        "Digital Marketing",
-        "Facebook Marketing",
-        "GitHub",
-        "Influencer Marketing",
-        "Internet Marketing"
-      ],
-      "id": "608f76af8a7b"
-    },
-    {
-      "title": "Design a Pharmaceutical Catalog",
-      "url": "https://www.freelancer.com/projects/catalog-design/Design-Pharmaceutical-Catalog.html",
-      "description": "I need a pharmaceutical catalog designed to showcase our products to customers. The catalog should include: - Product Types: Prescription medicines, over-the-counter medicines, vitamins, and supplements... (Budget: ₹600 - ₹25000 INR, Jobs: Adobe Creative Suite, Adobe InDesign, Brochure Design, Catalog Design, Corporate Identity, Covers & Packaging, Graphic Design, Product Design)",
-      "budget": "₹600 - ₹25000 INR",
-      "published": "Sun, 27 Dec 2026 05:59:39 -0500",
-      "source": "Freelancer.com",
-      "tags": [
-        "Adobe Creative Suite",
-        "Adobe InDesign",
-        "Brochure Design",
-        "Catalog Design",
-        "Corporate Identity",
-        "Covers & Packaging",
-        "Graphic Design",
-        "Product Design"
-      ],
-      "id": "ef4416c43bf7"
-    },
-    {
-      "title": "AI Automation for Education Operations",
-      "url": "https://www.freelancer.com/projects/ai-automation/Automation-for-Education-Operations.html",
-      "description": "Title: AI and Automation Expert (WhatsApp, Website, Operations) for an Education Services Business, Hourly or Per Task About us We run a home tuition agency in Delhi NCR and are moving to a managed model where parents get class updates, plans and reports, and tutors get fixed payouts... (Budget: ₹100 - ₹500 INR, Jobs: AI Automation, AI Development, AI Strategy, Google Sheets, HTML, PHP, SEO, Website Design)",
-      "budget": "₹100 - ₹500 INR",
-      "published": "Sun, 27 Dec 2026 05:56:58 -0500",
-      "source": "Freelancer.com",
-      "tags": [
-        "AI Automation",
-        "AI Development",
-        "AI Strategy",
-        "Google Sheets",
-        "HTML",
-        "PHP",
-        "SEO",
-        "Website Design"
-      ],
-      "id": "83954fb9222a"
-    },
-    {
-      "title": "Type Phone-Photo Notes",
-      "url": "https://www.freelancer.com/projects/content-writing/Type-Phone-Photo-Notes.html",
-      "description": "I need handwritten notes from photos taken with a phone typed into a digital document. Please preserve the original wording while applying clean, simple formatting for readability. The final document should... (Budget: ₹12500 - ₹37500 INR, Jobs: Content Writing, Data Entry, Editing, Google Docs, Microsoft Word, Proofreading, Transcription, Typing)",
-      "budget": "₹12500 - ₹37500 INR",
-      "published": "Sun, 27 Dec 2026 05:52:42 -0500",
-      "source": "Freelancer.com",
-      "tags": [
-        "Content Writing",
-        "Data Entry",
-        "Editing",
-        "Google Docs",
-        "Microsoft Word",
-        "Proofreading",
-        "Transcription",
-        "Typing"
-      ],
-      "id": "979e9759dc49"
+      "id": "d48d03357843",
+      "lang": "en"
     },
     {
       "title": "Lemon.io: Senior React Full-stack Developer",
@@ -379,8 +1087,11 @@
       "budget": "",
       "published": "Tue, 22 Dec 2026 18:58:07 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "dcb2b7512a85"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "dcb2b7512a85",
+      "lang": "en"
     },
     {
       "title": "NetworkTigers, Inc.: Senior PHP Developer, AI-assisted (part-time contract)",
@@ -389,8 +1100,11 @@
       "budget": "",
       "published": "Tue, 22 Dec 2026 04:09:26 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "fb4eaffa37dc"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "fb4eaffa37dc",
+      "lang": "en"
     },
     {
       "title": "garden3d: Motion Designer",
@@ -399,8 +1113,11 @@
       "budget": "$60",
       "published": "Sun, 20 Dec 2026 16:23:58 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "0bbda23b76ee"
+      "tags": [
+        "Design"
+      ],
+      "id": "0bbda23b76ee",
+      "lang": "en"
     },
     {
       "title": "Code4AI: Python Coding AI Trainer",
@@ -409,8 +1126,11 @@
       "budget": "$55",
       "published": "Sat, 19 Dec 2026 19:09:12 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "4a5211b0ca52"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "4a5211b0ca52",
+      "lang": "en"
     },
     {
       "title": "Grouse Software Labs Inc: Part Time: Growth & Marketing Manager",
@@ -419,8 +1139,11 @@
       "budget": "$40",
       "published": "Sat, 19 Dec 2026 01:17:40 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "a2cf119c9ed1"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "a2cf119c9ed1",
+      "lang": "en"
     },
     {
       "title": "Oasis Marketing Solutions: Healthcare Sales Specialist",
@@ -429,8 +1152,11 @@
       "budget": "",
       "published": "Tue, 15 Dec 2026 16:00:29 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "c02489db98c1"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "c02489db98c1",
+      "lang": "en"
     },
     {
       "title": "Contra: Copy Writer",
@@ -439,8 +1165,11 @@
       "budget": "",
       "published": "Tue, 01 Dec 2026 23:45:59 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "42fd51c64d70"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "42fd51c64d70",
+      "lang": "en"
     },
     {
       "title": "Contra: Content writer",
@@ -449,8 +1178,11 @@
       "budget": "",
       "published": "Tue, 01 Dec 2026 23:44:56 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "072e22676e17"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "072e22676e17",
+      "lang": "en"
     },
     {
       "title": "Native Camp: Online English Teacher",
@@ -459,8 +1191,11 @@
       "budget": "",
       "published": "Thu, 29 Oct 2026 14:41:01 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "27372731a7f0"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "27372731a7f0",
+      "lang": "en"
     },
     {
       "title": "Flag Theory: Customer Onboarding Specialist for Company Incorporations (Full Time)",
@@ -469,8 +1204,11 @@
       "budget": "",
       "published": "Wed, 28 Oct 2026 15:26:29 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "b79635a2ce64"
+      "tags": [
+        "Customer Support"
+      ],
+      "id": "b79635a2ce64",
+      "lang": "en"
     },
     {
       "title": "Tailscale: Head of Communications",
@@ -479,8 +1217,11 @@
       "budget": "$254,600",
       "published": "Mon, 26 Oct 2026 20:09:42 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "7cf38503c2bb"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "7cf38503c2bb",
+      "lang": "en"
     },
     {
       "title": "TRM Labs: Senior / Staff Threat Intelligence Analyst, Hacks",
@@ -489,8 +1230,11 @@
       "budget": "$220",
       "published": "Wed, 21 Oct 2026 18:51:52 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "b4e5572bdd61"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "b4e5572bdd61",
+      "lang": "en"
     },
     {
       "title": "Toptal: Enterprise Sales Development Representative",
@@ -499,8 +1243,11 @@
       "budget": "",
       "published": "Wed, 30 Sep 2026 15:20:47 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "ccc3e941b937"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "ccc3e941b937",
+      "lang": "en"
     },
     {
       "title": "NoGigiddy: Entry-Level Account Manager",
@@ -509,8 +1256,11 @@
       "budget": "$20",
       "published": "Wed, 20 May 2026 10:55:57 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "dbc75b57fc6f"
+      "tags": [
+        "Customer Support"
+      ],
+      "id": "dbc75b57fc6f",
+      "lang": "en"
     },
     {
       "title": "Your Resource Group LLC: Remote Inside Sales",
@@ -519,8 +1269,11 @@
       "budget": "$500",
       "published": "Wed, 06 May 2026 18:04:24 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "525ba0ae6c8a"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "525ba0ae6c8a",
+      "lang": "en"
     },
     {
       "title": "Credit Wellness LLC: Inside Sales - Account Executive",
@@ -529,8 +1282,11 @@
       "budget": "$500",
       "published": "Mon, 13 Apr 2026 14:03:37 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "50d703bbbe93"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "50d703bbbe93",
+      "lang": "en"
     },
     {
       "title": "NoGigiddy: Remote Data Entry Clerk",
@@ -539,8 +1295,11 @@
       "budget": "$18",
       "published": "Tue, 11 Nov 2025 00:58:24 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "a117fc45a2e4"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "a117fc45a2e4",
+      "lang": "en"
     },
     {
       "title": "A.Team: Senior Independent AI Engineer / Architect",
@@ -549,8 +1308,11 @@
       "budget": "$200",
       "published": "Sun, 16 Jun 2024 18:08:52 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "3d438b66ca68"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "3d438b66ca68",
+      "lang": "en"
     },
     {
       "title": "A.Team: Senior Independent Software Developer ($90-$170/hr)",
@@ -559,8 +1321,11 @@
       "budget": "$108",
       "published": "Sun, 16 Jun 2024 17:30:51 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "42b345905c4d"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "42b345905c4d",
+      "lang": "en"
     },
     {
       "title": "Storetasker: Senior Shopify Developer (Remote + Flexible)",
@@ -569,8 +1334,11 @@
       "budget": "$100",
       "published": "Mon, 13 May 2024 03:14:30 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "355a4325c395"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "355a4325c395",
+      "lang": "en"
     },
     {
       "title": "DataAnnotation.tech: FT/PT Remote AI Prompt Engineering & Evaluation - Will Train",
@@ -579,8 +1347,11 @@
       "budget": "$15",
       "published": "Wed, 21 Jun 2023 14:22:59 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "39b913bfc58c"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "39b913bfc58c",
+      "lang": "en"
     },
     {
       "title": "Chief Rebel: Sales Development Representative (SDR) – Fintech",
@@ -589,8 +1360,11 @@
       "budget": "$1,500",
       "published": "Thu, 24 Dec 2026 14:00:16 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "9e38202f9a1a"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "9e38202f9a1a",
+      "lang": "en"
     },
     {
       "title": "Awe Inspired: Full-Time Video Editor (Remote, Overseas)",
@@ -599,8 +1373,11 @@
       "budget": "",
       "published": "Tue, 22 Dec 2026 22:59:13 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "fdb9a457e49b"
+      "tags": [
+        "Design"
+      ],
+      "id": "fdb9a457e49b",
+      "lang": "en"
     },
     {
       "title": "MailerLite: Senior Technical Recruiter",
@@ -609,8 +1386,11 @@
       "budget": "of $1000: A $1000 special gift to celebr",
       "published": "Mon, 21 Dec 2026 19:44:37 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "1e9b78e1ceef"
+      "tags": [
+        "All Other Remote"
+      ],
+      "id": "1e9b78e1ceef",
+      "lang": "en"
     },
     {
       "title": "garden3d: Head of Marketing & Communications",
@@ -619,8 +1399,11 @@
       "budget": "s against results they can show. Data-Dr",
       "published": "Thu, 17 Dec 2026 16:06:01 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "96bf5e576415"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "96bf5e576415",
+      "lang": "en"
     },
     {
       "title": "Lunavia: AI Drama Creative Strategist - $3K-$10K/mo Base + % of Ad Spend + Uncapped Bonuses",
@@ -629,8 +1412,11 @@
       "budget": "$1",
       "published": "Thu, 17 Dec 2026 14:02:13 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "e417a34c8ccd"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "e417a34c8ccd",
+      "lang": "en"
     },
     {
       "title": "Working Solutions: Intuit TurboTax, Customer Support Representative (US-REMOTE)",
@@ -639,8 +1425,11 @@
       "budget": "$0.30",
       "published": "Thu, 17 Dec 2026 00:32:23 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "015854afcb24"
+      "tags": [
+        "Customer Support"
+      ],
+      "id": "015854afcb24",
+      "lang": "en"
     },
     {
       "title": "Collaboration.Ai : Senior Software Engineer",
@@ -649,8 +1438,11 @@
       "budget": "",
       "published": "Wed, 16 Dec 2026 18:35:56 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "fe02d4567019"
+      "tags": [
+        "Back-End Programming"
+      ],
+      "id": "fe02d4567019",
+      "lang": "en"
     },
     {
       "title": "Acera: Remote Market Mentor (Training)",
@@ -659,8 +1451,11 @@
       "budget": "$44,000",
       "published": "Wed, 16 Dec 2026 09:40:00 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "3125bc45e944"
+      "tags": [
+        "Management and Finance"
+      ],
+      "id": "3125bc45e944",
+      "lang": "en"
     },
     {
       "title": "C4Media Inc.: Enterprise Account Executive",
@@ -669,8 +1464,11 @@
       "budget": "for professional growth every year and i",
       "published": "Tue, 15 Dec 2026 18:56:41 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "44ae97cb79ed"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "44ae97cb79ed",
+      "lang": "en"
     },
     {
       "title": "FansAPI: Technical Support Engineer (Laravel/PHP)",
@@ -679,8 +1477,11 @@
       "budget": "48,000 USD",
       "published": "Tue, 15 Dec 2026 12:16:51 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "ab822fa5b108"
+      "tags": [
+        "Customer Support"
+      ],
+      "id": "ab822fa5b108",
+      "lang": "en"
     },
     {
       "title": "Flag Theory: Junior Client Accounting Manager",
@@ -689,8 +1490,11 @@
       "budget": "",
       "published": "Sun, 13 Dec 2026 15:51:28 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "3a9cc8a12ee9"
+      "tags": [
+        "Management and Finance"
+      ],
+      "id": "3a9cc8a12ee9",
+      "lang": "en"
     },
     {
       "title": "Maverick Trading: Remote Stock & Options Trader: Firm-Funded Account + Coaching (Profit Share)",
@@ -699,8 +1503,11 @@
       "budget": "",
       "published": "Tue, 08 Dec 2026 21:12:32 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "b5675da904fa"
+      "tags": [
+        "Management and Finance"
+      ],
+      "id": "b5675da904fa",
+      "lang": "en"
     },
     {
       "title": "Maverick Currencies: Remote Forex & Crypto Trader: Firm Capital + 1:1 Coaching (Profit Share)",
@@ -709,8 +1516,11 @@
       "budget": "",
       "published": "Tue, 08 Dec 2026 21:09:52 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "a9fe547422e2"
+      "tags": [
+        "Management and Finance"
+      ],
+      "id": "a9fe547422e2",
+      "lang": "en"
     },
     {
       "title": "Lemon.io: Senior .NET Developer",
@@ -719,8 +1529,11 @@
       "budget": "",
       "published": "Fri, 04 Dec 2026 12:49:47 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "8cd8dca0cb9a"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "8cd8dca0cb9a",
+      "lang": "en"
     },
     {
       "title": "Meowtel: Community Specialist (Support & Social Media) - Remote",
@@ -729,8 +1542,11 @@
       "budget": "$480",
       "published": "Tue, 01 Dec 2026 19:47:17 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "02173e77f5f1"
+      "tags": [
+        "Customer Support"
+      ],
+      "id": "02173e77f5f1",
+      "lang": "en"
     },
     {
       "title": "Appleseed: (Senior) Behavioral Researcher & Strategist",
@@ -739,8 +1555,11 @@
       "budget": "$20,000",
       "published": "Wed, 25 Nov 2026 14:17:29 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "779a852c05c1"
+      "tags": [
+        "Sales and Marketing"
+      ],
+      "id": "779a852c05c1",
+      "lang": "en"
     },
     {
       "title": "Expensify: Customer Success Manager",
@@ -749,8 +1568,11 @@
       "budget": "$20,000",
       "published": "Wed, 18 Nov 2026 21:56:22 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "cb285b890018"
+      "tags": [
+        "Customer Support"
+      ],
+      "id": "cb285b890018",
+      "lang": "en"
     },
     {
       "title": "Sanctuary Computer: Head of Technology",
@@ -759,8 +1581,11 @@
       "budget": "$110",
       "published": "Mon, 16 Nov 2026 15:09:29 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "7b7254e122d9"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "7b7254e122d9",
+      "lang": "en"
     },
     {
       "title": "Turtles: Customer Happiness Advocate (Remote - Canada)",
@@ -769,598 +1594,11 @@
       "budget": "any Business Book is yours to read! Team",
       "published": "Tue, 03 Nov 2026 18:34:08 +0000",
       "source": "We Work Remotely",
-      "tags": [],
-      "id": "ba2fc54f3ca4"
-    },
-    {
-      "title": "Ignition, Inc.: MSP Mac Help Desk Guru (work from home)",
-      "url": "https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: ignitionit.com URL: https://ignitionit.com Fully Remote · Work from home · Full-time (Eastern or Pacific time zones) · Apple-first TL;DR ignitionit.com is a seasoned, Apple-first MSP — in business for almost 30 years — and we're hiring a Help Desk Technician to be the friendly, capable first voice our clients reach when something isn't working. This position is a remote, work-from-home, full-time role. We've written this as a junior-to-mid-level job description because that's where most great people start on our team. But if you're more seasoned — comfortable in identity, MDM, or",
-      "budget": "$50,000",
-      "published": "Tue, 27 Oct 2026 03:42:29 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "57378ab9777b"
-    },
-    {
-      "title": "Cata-Kor: Graphic Designer",
-      "url": "https://weworkremotely.com/remote-jobs/cata-kor-graphic-designer?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: Miami, FL URL: https://catakor.com/ A leading supplement brand in its category in the U.S. market is expanding its creative team and looking for a talented Graphic Designer with a strong eye for modern, polished, and high-converting e-commerce design. Please note: we are only considering candidates who are currently based in the United States. The ideal candidate has strong visual taste, understands the U.S. e-commerce and retail aesthetic, and can create high-quality, realistic product visuals across multiple digital and print formats. What you’ll be doing - Creating main produc",
-      "budget": "",
-      "published": "Wed, 21 Oct 2026 12:51:00 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "6415b54aaa32"
-    },
-    {
-      "title": "Reframe Space Inc.: Full-Cycle Sales & Success Manager",
-      "url": "https://weworkremotely.com/remote-jobs/reframe-space-inc-full-cycle-sales-success-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-sales-and-marketing-jobs",
-      "description": "Headquarters: California URL: http://www.reframespace.com Location: Flexible (must be able to work from a local coworking space) Travel: Occasional travel to the U.S. required About Us: We are a fast-growing startup in the fastest-growing segment of the office furniture space, innovating solutions to resolve the culture clash between open office environments and video conferencing areas. Profitable within six months, we are rapidly expanding our team and looking for an experienced sales professional who wants to be part of a company growing in sales and market share—not just relying on investo",
-      "budget": "",
-      "published": "Mon, 19 Oct 2026 23:56:15 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "226d47b39e98"
-    },
-    {
-      "title": "Seat Geek: Senior UX Designer",
-      "url": "https://weworkremotely.com/remote-jobs/seat-geek-senior-ux-designer?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: Remote URL: https://seatgeek.com/ What you’ll do Deeply understand the needs, motivations, and behaviors of fans, sellers, teams, and artists Set direction by creating clear and impactful strategies while also sweating the details through execution and launch Balance speed and quality with a focus on driving impact through both optimizations and 0-1 product development Demonstrate outstanding design skills and a passion for experimentation, data, and systems thinking Collaboratively improve our component systems to ensure consistent, high quality experiences What you have 4+ year",
-      "budget": "$25",
-      "published": "Wed, 30 Sep 2026 15:13:43 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "71d6fea0bbe0"
-    },
-    {
-      "title": "Yooli: FULL TIME: Software Engineer Position - React and Rest",
-      "url": "https://weworkremotely.com/remote-jobs/yooli-full-time-software-engineer-position-react-and-rest-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: Australia URL: http://yooli.co Job description We are seeking a highly skilled Senior Software Engineer to join our team and contribute to the transformative tech evolution in healthcare. This critical role involves developing, integrating, and optimising our backend and database systems. You will work closely with our Chief Engineer and CTO to build and refine our software solutions, ensuring they remain at the cutting edge of innovation. Your Role: Develop and maintain robust backend services using NestJS and Node.js , ensuring top-tier performance and security. Design and mana",
-      "budget": "",
-      "published": "Wed, 05 Aug 2026 05:52:46 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "fcde9988b372"
-    },
-    {
-      "title": "Heritage Behavioral Health Center: RCM Specialist I",
-      "url": "https://weworkremotely.com/remote-jobs/heritage-behavioral-health-center-rcm-specialist-i?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
-      "description": "Headquarters: Decatur, Illinois Job Description Job Description Now Hiring Heritage Behavioral Health Center • Decatur, IL Revenue Cycle Management Specialist I Full-Time | Remote | Monday–Friday, Standard Business Hours Work Setting Remote Position Type Full-Time | FLSA Non-Exempt Schedule Monday–Friday, standard business hours Reports To Revenue Cycle Manager Accountable To Senior Director of Revenue Cycle Management About Heritage Behavioral Health Center We are a mission-driven Certified Community Behavioral Health Clinic located in Decatur, Illinois, dedicated to improving mental health a",
-      "budget": "",
-      "published": "Sat, 26 Dec 2026 13:06:36 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "0116cf70402c"
-    },
-    {
-      "title": "Priority Technology Holdings, LLC: Sr Underwriter",
-      "url": "https://weworkremotely.com/remote-jobs/priority-technology-holdings-llc-sr-underwriter?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
-      "description": "Headquarters: Alpharetta, Georgia Job Description Job Description Job title: Senior Underwriter Reports to: Manager, Underwriting Department: Business Resource Group Location: Remote Grade: 16 About Priority Commerce: Priority Commerce is a leading financial technology company on a mission to deliver a personalized, easy-to-adopt financial toolset that accelerates cash flow and optimizes working capital for businesses. Our vision is to eliminate the barriers to unlocking revenue - empowering businesses to grow faster and operate smarter. We achieve this through the Priority Commerce Engine, an",
-      "budget": "",
-      "published": "Sat, 26 Dec 2026 13:03:51 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "f9410ef0a075"
-    },
-    {
-      "title": "Focused HR Solutions: A725-PeopleSoft Developer (100% Remote, EST Hours) - Job ID: 7588",
-      "url": "https://weworkremotely.com/remote-jobs/focused-hr-solutions-a725-peoplesoft-developer-100-remote-est-hours-job-id-7588?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: Atlanta, Georgia Job Description Job Description PeopleSoft Developer (100% Remote, EST Hours) – Job ID: 7588Location: 100% Remote (Must work EST time zone hours) Client Location: Clemson, SC Duration: Up to 12 months, with potential for extension. Our direct client is seeking a skilled PeopleSoft Developer to join their team for a fully remote opportunity. This role supports critical systems for a dynamic organization and requires expertise in PeopleSoft development and strong analytical skills. This job is w2 only no sub vendors are allowed. We can't work on a corp-to-corp basi",
-      "budget": "$5.00",
-      "published": "Sat, 26 Dec 2026 13:01:49 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "e65e0589b84a"
-    },
-    {
-      "title": "Superior Choice Credit Union: Commercial Credit Analyst",
-      "url": "https://weworkremotely.com/remote-jobs/superior-choice-credit-union-commercial-credit-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
-      "description": "Headquarters: Superior, Wisconsin Job Description Job Description Join Our Team as a Commercial Credit Analyst! Superior Choice Credit Union Are you a numbers-driven problem solver who enjoys digging into financial details and turning data into meaningful insights? Do you take pride in accuracy, organization, and supporting smart lending decisions? If so, we’d love to meet you! At Superior Choice Credit Union , our Credit Analysts are more than financial reviewers. They are trusted partners, risk assessors, and key contributors who help support responsible commercial lending decisions for our ",
-      "budget": "",
-      "published": "Sat, 26 Dec 2026 13:01:34 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "64b38e09022a"
-    },
-    {
-      "title": "Focused HR Solutions: 8-11-.NET Developer",
-      "url": "https://weworkremotely.com/remote-jobs/focused-hr-solutions-8-11-net-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: Denver, Colorado Job Description Job Description Remote - US Only, must be a Colorado resident to Apply. Our direct client has an opening for a .NET Developer 62689 This position is up to 6 months with the option of extension, and the client is in Denver, CO 2+ years of hands-on programming experience in application development. Education/Training: Undergraduate degree from an accredited college or university in information technology, computer science, or a related field. (Substitution of relevant experience for education is a possibility, at the hiring manager's discretion.) MI",
-      "budget": "",
-      "published": "Sat, 26 Dec 2026 13:00:53 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "2b227f978a28"
-    },
-    {
-      "title": "Acrisure Mortgage LLC: Mortgage Underwriter - Future Opportunities",
-      "url": "https://weworkremotely.com/remote-jobs/acrisure-mortgage-llc-mortgage-underwriter-future-opportunities?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
-      "description": "Headquarters: Orlando, Florida Job Description Job Description Acrisure Mortgage, a leading residential mortgage lender, is seeking experienced Underwriters for potential future opportunities within our organization. While we may not have an immediate opening, we are always interested in connecting with talented underwriting professionals who have a strong background in residential mortgage underwriting and a proven track record of supporting builder partnerships. Candidates who meet the qualifications below are encouraged to apply and submit their information for consideration as future remot",
-      "budget": "",
-      "published": "Sat, 26 Dec 2026 13:00:37 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "09c92fa2add6"
-    },
-    {
-      "title": "ACCOUNTING & ADVISORY SERVICES PA: SEASONAL TAX PREPARER (PRIOR EXPERIENCE REQUIRED)",
-      "url": "https://weworkremotely.com/remote-jobs/accounting-advisory-services-pa-seasonal-tax-preparer-prior-experience-required?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
-      "description": "Headquarters: Overland Park, Kansas Job Description Job Description Approximate duration January 15 – April 15 and\\or extended tax season June 15 - October 15 Experienced business and\\or individual tax return preparer Knowledge of TCJA and OBBB provisions Potential to work remote We use CCH cloud solutions - Access Tax, Document, and other productivity tools Vicinity of 435 and Antioch (near Corporate Woods) Company Description Accounting & Advisory Services, P.A. is a boutique CPA firm providing businesses and individuals with accounting and consulting services. We have clients across a broad",
-      "budget": "",
-      "published": "Thu, 24 Dec 2026 02:00:49 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "1fb0bf2b185f"
-    },
-    {
-      "title": "Acrisure Mortgage LLC: Non-QM Underwriter",
-      "url": "https://weworkremotely.com/remote-jobs/acrisure-mortgage-llc-non-qm-underwriter?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs",
-      "description": "Headquarters: Orlando, Florida Job Description Job Description Acrisure Mortgage is looking for an experienced Non-QM Underwriter to join our growing team. We are seeking a detail-oriented mortgage professional with strong credit analysis skills and extensive experience underwriting complex Non-QM loan products. If you thrive in a fast-paced production environment and are passionate about making sound credit decisions while delivering exceptional service, we'd love to hear from you! What You'll Do Independently review and underwrite Non-QM mortgage loan applications. Evaluate borrower credit, ",
-      "budget": "",
-      "published": "Sat, 12 Dec 2026 10:00:56 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "f69a9ba5f588"
-    },
-    {
-      "title": "TeamCivX: Design Coordinator (Temporary / Seasonal - Remote)",
-      "url": "https://weworkremotely.com/remote-jobs/teamcivx-design-coordinator-temporary-seasonal-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: Orinda, California, United States URL: https://www.teamcivx.com Timeline: Hours will fluctuate throughout 2026, especially busy in April, May, September and October Reports to: Director of Creative Operations About TeamCivX TeamCivX is California’s leader in election strategy and communications for public agencies. We create and execute informational communication strategies for public agencies We help develop revenue measures for the ballot to meet the needs of our clients and the communities they serve We run privately-funded political campaigns to win voter approval for taxes,",
-      "budget": "",
-      "published": "Sun, 27 Dec 2026 09:00:29 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "de3247774650"
-    },
-    {
-      "title": "Red Hat: Sales Account Manager 2",
-      "url": "https://weworkremotely.com/remote-jobs/red-hat-sales-account-manager-2?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: Remote US NC About the job: The Red Hat Sales team is looking for a Commercial Account Executive to join us in North Carolina. You will be responsible for new account development & expanding existing accounts within an established territory. The individual will be responsible for both renewal business and net new growth within the territory, and will represent Red Hat's entire portfolio. What you will do: Sell the complete Red Hat’s portfolio of solutions within assigned accounts Promote the Red Hat’s value proposition to prospective customers within a highly competitive market M",
-      "budget": "$150,910.00",
-      "published": "Sat, 26 Dec 2026 14:20:22 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "88a17d5e0935"
-    },
-    {
-      "title": "Stellar: Remote - Customer Success Manager",
-      "url": "https://weworkremotely.com/remote-jobs/stellar-remote-customer-success-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
-      "description": "Headquarters: United States URL: http://www.MyStellar.com Position Overview Stellar Home Maintenance is seeking a proactive and customer-oriented Customer Success Manager to oversee client relationships, improve service satisfaction, and support long-term customer retention. This role serves as a primary point of contact for customers, ensuring service requests are handled efficiently and that clients receive consistent communication throughout their experience. The ideal candidate has strong relationship-building skills, excellent communication abilities, and experience coordinating customer ",
-      "budget": "",
-      "published": "Sat, 26 Dec 2026 01:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "5a1df9bf680d"
-    },
-    {
-      "title": "CrowdStrike: CrowdStrike Next-Gen SIEM Associate Consultant (Remote)",
-      "url": "https://weworkremotely.com/remote-jobs/crowdstrike-crowdstrike-next-gen-siem-associate-consultant-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: USA - Remote As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasn’t changed — we’re here to stop breaches, and we’ve redefined modern security with the world’s most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're pro",
-      "budget": "$70,000",
-      "published": "Fri, 25 Dec 2026 11:00:22 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "34c1fc0060c6"
-    },
-    {
-      "title": "Reddit: Machine Learning Platform Engineer",
-      "url": "https://weworkremotely.com/remote-jobs/reddit-machine-learning-platform-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: Remote - United States Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit www.redditinc.com . Who We Are: The Machine Learning Platform team at Reddit is a high-impact team that owns the infrastructure ",
-      "budget": "$185,800",
-      "published": "Fri, 25 Dec 2026 10:40:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "c6a77c4e10d1"
-    },
-    {
-      "title": "Reddit: Senior Machine Learning Platform Engineer",
-      "url": "https://weworkremotely.com/remote-jobs/reddit-senior-machine-learning-platform-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: Remote - United States Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit www.redditinc.com . Who We Are: The Machine Learning Platform team at Reddit is a high-impact team that owns the infrastructure ",
-      "budget": "$216,700",
-      "published": "Fri, 25 Dec 2026 10:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "e4a3b701d915"
-    },
-    {
-      "title": "Ping Identity: Technical Trainer",
-      "url": "https://weworkremotely.com/remote-jobs/ping-identity-technical-trainer?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: USA - Remote About Ping Identity: At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And it's not just something we provide our customers. It's something that inspires our company. People don't come here to join a culture that's built on digital freedom. They come to cultivate it. Our intelligent, cloud identity platform lets people shop, work, bank, and interact wherever and however they want. Without friction. Without fear. While protecting digital identities is at the core of our ",
-      "budget": "$86,180",
-      "published": "Fri, 25 Dec 2026 09:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "1b0abc136880"
-    },
-    {
-      "title": "Prestige Veteran Medical Consulting: Client Relations Support Coordinator (CRSC) - Temp-to-Permanent",
-      "url": "https://weworkremotely.com/remote-jobs/prestige-veteran-medical-consulting-client-relations-support-coordinator-crsc-temp-to-permanent?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
-      "description": "Headquarters: URL: https://prestigeveteranmctx.com/ This is a remote position. Client Relations Support Coordinator (CRSC): Temp-to-Permanent Prestige Veteran Medical Consulting Remote: Texas residents only Department: Client Relations Reports to: Client Relations Supervisor Employment: Temp-to-permanent, part-time (exactly 32 paid hours weekly), hourly, non-exempt Pay: $15.50–$17.00 per hour , paid bi-weekly Please read before applying This is a role for independent, experienced remote workers. It is not an entry-level work-from-home position. You must already be comfortable managing your own",
-      "budget": "$15.50",
-      "published": "Fri, 25 Dec 2026 08:00:24 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "43a104445949"
-    },
-    {
-      "title": "Comfrt: Senior Designer – Denim",
-      "url": "https://weworkremotely.com/remote-jobs/comfrt-senior-designer-denim?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: United States URL: https://comfrt.com About Us: Comfrt is one of the fastest-growing direct-to-consumer brands, dedicated to blending mental wellness, inclusivity, and elevated comfort into every piece we create. Our mission goes beyond clothing — we strive to build a community where everyone feels supported and seen. About the Role: We are seeking a highly creative, entrepreneurial, and commercially minded Senior Designer, Denim to lead the design and development of our growing denim category. This individual will be instrumental in establishing Comfrt’s denim identity, reimagin",
-      "budget": "$105,000",
-      "published": "Fri, 25 Dec 2026 00:40:20 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "e4f27c030227"
-    },
-    {
-      "title": "NVIDIA: Senior Production Engineer, Object Store - DGX Cloud",
-      "url": "https://weworkremotely.com/remote-jobs/nvidia-senior-production-engineer-object-store-dgx-cloud?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: US, CA, Santa Clara NVIDIA has been transforming computer graphics, PC gaming, and accelerated computing for more than 25 years. It’s a unique legacy of innovation that’s fueled by great technology—and amazing people. Today, we’re tapping into the unlimited potential of AI to define the next era of computing. An era in which our GPU acts as the brains of computers, robots, and self-driving cars that can understand the world. Doing what’s never been done before takes vision, innovation, and the world’s best talent. As an NVIDIAN, you’ll be immersed in an inclusive, supportive envi",
-      "budget": "s with DGX Cloud platform teams to decid",
-      "published": "Thu, 24 Dec 2026 17:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "ae6441aa5aed"
-    },
-    {
-      "title": "NVIDIA: Senior Distributed Software Engineer, Golang - DGX Cloud",
-      "url": "https://weworkremotely.com/remote-jobs/nvidia-senior-distributed-software-engineer-golang-dgx-cloud?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: US, CA, Santa Clara NVIDIA is seeking a Senior Software Engineer to help us develop distributed storage services for AI/ML. In this role you will work closely with the broader NVIDIA team to design and build a reliable, scalable, and efficient storage-as-a-service tailored to AI applications that can be deployed anywhere and scale without limitations. This service supports the whole NVIDIA critical business from graphics drivers to autonomous vehicles to deep learning frameworks. To achieve this goal, we are looking for an engineer with a deep understanding of distributed systems",
-      "budget": "187,500 USD",
-      "published": "Thu, 24 Dec 2026 17:00:22 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "0ec50d216a70"
-    },
-    {
-      "title": "NVIDIA: Senior Systems Engineer -- Agentic AI",
-      "url": "https://weworkremotely.com/remote-jobs/nvidia-senior-systems-engineer-agentic-ai?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: US, TX, Austin Today, NVIDIA is tapping into the unlimited potential of AI to define the next era of computing. An era in which GPUs serve as the brains of computers, robots, and self-driving cars that can understand and interact with the world. Doing what’s never been done before takes vision, innovation, and the world’s best talent. NVIDIA is hiring a Senior Software Architect in the Agent Harness & Runtime Engineering team to build foundational systems for the next generation of agentic AI. Our team works at the intersection of AI and systems engineering, tackling challenges a",
-      "budget": "232,500 USD",
-      "published": "Thu, 24 Dec 2026 16:40:22 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "fc359af6595e"
-    },
-    {
-      "title": "CrowdStrike: Incident Response Senior Consultant",
-      "url": "https://weworkremotely.com/remote-jobs/crowdstrike-incident-response-senior-consultant?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
-      "description": "Headquarters: Singapore - Remote As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasn’t changed — we’re here to stop breaches, and we’ve redefined modern security with the world’s most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We'",
-      "budget": "",
-      "published": "Thu, 24 Dec 2026 16:20:22 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "e95e9de336ee"
-    },
-    {
-      "title": "Syneos Health: Sr Regulatory Associate",
-      "url": "https://weworkremotely.com/remote-jobs/syneos-health-sr-regulatory-associate?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
-      "description": "Headquarters: IND-Remote Sr Regulatory Associate Syneos Health® is a leading fully-integrated life sciences services organization built to accelerate customer success. We partner with innovators at every point across the drug development and commercialization continuum, helping them navigate complexity, anticipate change and accelerate progress. Our Clinical Solutions team members act with a drug development mindset, applying their years of experience and deep expertise to truly understand customer needs and represent those in the solutions we shape. Whether you join us in a Functional Service",
-      "budget": "s",
-      "published": "Thu, 24 Dec 2026 14:40:22 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "ca2394169b1e"
-    },
-    {
-      "title": "CDW: Client Executive - Phoenix, AZ",
-      "url": "https://weworkremotely.com/remote-jobs/cdw-client-executive-phoenix-az?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: Tempe - AZ Job Description The Client Executive is responsible for driving strategic growth through the delivery of high-value solutions and services, with a core focus on generating product gross profit (GP) and expanding services revenue within a defined portfolio. This role requires a highly technical professional with a consultative selling approach, capable of orchestrating and managing large-scale programs across complex enterprise environments. As a trusted advisor to executive stakeholders, you will promote products and services to support complex AI-driven transformation",
-      "budget": "$ 50,000",
-      "published": "Wed, 23 Dec 2026 22:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "42adbf1e13a3"
-    },
-    {
-      "title": "Model N: Sr. Product Manager",
-      "url": "https://weworkremotely.com/remote-jobs/model-n-sr-product-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: Remote, US Build What Matters at Model N At Model N, we help life sciences companies solve complex revenue challenges so they can operate smarter and bring important innovations to market faster. We are looking for people who like practical problem solving, cross-functional work, and seeing the impact of what they build. If you are energized by turning messy customer revenue problems into products teams can rely on every day, this could be a great fit. About the Role We are looking for a Sr. Product Manager to join our Product Management team. In this role, you will own a product",
-      "budget": "$ 122,000",
-      "published": "Wed, 23 Dec 2026 22:00:30 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "62f482fe2edf"
-    },
-    {
-      "title": "Fiserv: CashFlow Central Program Manager",
-      "url": "https://weworkremotely.com/remote-jobs/fiserv-cashflow-central-program-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: Remote, South Carolina Calling all innovators – find your future at Fiserv. We’re Fiserv, a global leader in Fintech and payments, and we move money and information in a way that moves the world. We connect financial institutions, corporations, merchants, and consumers to one another millions of times a day – quickly, reliably, and securely. Any time you swipe your credit card, pay through a mobile app, or withdraw money from the bank, we’re involved. If you want to make an impact on a global scale, come make a difference at Fiserv. Job Title CashFlow Central Program Manager Fise",
-      "budget": "",
-      "published": "Wed, 23 Dec 2026 21:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "d32a1acc7bd6"
-    },
-    {
-      "title": "Veeva Systems: Technical Product Manager (AI) - PromoMats - Commercial Content",
-      "url": "https://weworkremotely.com/remote-jobs/veeva-systems-technical-product-manager-ai-promomats-commercial-content?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: Massachusetts - Boston Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. At the heart of Veeva are our values: Do the Right Thing, Customer Success, Employee Success, and Speed. We're not just any public company – we made history in 2021 by becoming a public benefit corporation (PBC), legally bound to balancing the interests of customers, e",
-      "budget": "$3",
-      "published": "Wed, 23 Dec 2026 19:40:26 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "5e8ee9e1a57e"
-    },
-    {
-      "title": "Fiserv: Technical Consultant",
-      "url": "https://weworkremotely.com/remote-jobs/fiserv-technical-consultant?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: Remote, Taiwan Calling all innovators – find your future at Fiserv. We’re Fiserv, a global leader in Fintech and payments, and we move money and information in a way that moves the world. We connect financial institutions, corporations, merchants, and consumers to one another millions of times a day – quickly, reliably, and securely. Any time you swipe your credit card, pay through a mobile app, or withdraw money from the bank, we’re involved. If you want to make an impact on a global scale, come make a difference at Fiserv. Job Title Technical Consultant Calling all innovators -",
-      "budget": "",
-      "published": "Wed, 23 Dec 2026 18:40:22 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "fecaac93350f"
-    },
-    {
-      "title": "Snowflake: Principal Program Manager - Migrations",
-      "url": "https://weworkremotely.com/remote-jobs/snowflake-principal-program-manager-migrations?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: CA-Ontario-Toronto At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful",
-      "budget": "",
-      "published": "Wed, 23 Dec 2026 13:00:53 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "74a6ab67051c"
-    },
-    {
-      "title": "ClickHouse: Staff Product Manager, Compliance",
-      "url": "https://weworkremotely.com/remote-jobs/clickhouse-staff-product-manager-compliance?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: United States We’re on a mission to transform how companies use data. Come be a part of our journey! This role sits at the intersection of product management, security engineering, compliance, legal, and cloud infrastructure. You will drive hands-on execution and technical delivery for regulated cloud offerings, certifications, sovereign cloud deployments, and specialized regional offerings that enable customers to operate ClickHouse in highly restricted environments. Requirement: US Person nationality required, Citizen preferred, due to government compliance and security constra",
-      "budget": "$500",
-      "published": "Wed, 23 Dec 2026 12:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "574f5e2d7f7b"
-    },
-    {
-      "title": "GitLab: Staff Product Designer, AI Automations and Events",
-      "url": "https://weworkremotely.com/remote-jobs/gitlab-staff-product-designer-ai-automations-and-events?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: Remote, Israel; Remote, Poland; Remote, United Kingdom GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected",
-      "budget": "",
-      "published": "Wed, 23 Dec 2026 10:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "20f759e93487"
-    },
-    {
-      "title": "GitLab: Staff Product Designer, AI Models",
-      "url": "https://weworkremotely.com/remote-jobs/gitlab-staff-product-designer-ai-models?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: Remote, Israel; Remote, Poland; Remote, United Kingdom GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected",
-      "budget": "",
-      "published": "Wed, 23 Dec 2026 10:00:23 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "61f0745f874d"
-    },
-    {
-      "title": "Thomson Reuters: Tax Advisory AI Solutions Specialist",
-      "url": "https://weworkremotely.com/remote-jobs/thomson-reuters-tax-advisory-ai-solutions-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: United States of America, Eagan, Minnesota Tax Advisory AI Solutions Specialist Job Description: Our mission is to transform the tax advisory profession and support our customers' success year-round, equipping them to be strategic business partners to their clients. We are seeking a passionate tax professional who is excited about staying at the forefront of both tax developments and shaping the future of tax advisory technology. As an AI Solutions Specialist, you will apply your tax advisory experience and expertise in a new way - to design and refine the prompts, workflows, and",
-      "budget": "$119,700",
-      "published": "Tue, 22 Dec 2026 23:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "f62861f380df"
-    },
-    {
-      "title": "Red Hat: AI Sales Specialist - Telco & Cable",
-      "url": "https://weworkremotely.com/remote-jobs/red-hat-ai-sales-specialist-telco-cable?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: Atlanta - MSO The Sales Specialist is responsible for leading and managing the most complex net new/strategic sales opportunities, often involving multiple stakeholders and significant revenue potential. This role may lead other professional staff and mentors colleagues. The Sales Specialist exercises independent judgment and business acumen to resolve highly complex issues impacting critical projects and key business processes, serving as a key contributor to overall sales strategy and exceeding ambitious revenue targets. Note: This role may come into contact with confidential o",
-      "budget": "$247,780.00",
-      "published": "Tue, 22 Dec 2026 20:00:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "9e73f987b649"
-    },
-    {
-      "title": "CrowdStrike: Digital Product Manager - Site UX (Remote)",
-      "url": "https://weworkremotely.com/remote-jobs/crowdstrike-digital-product-manager-site-ux-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: USA - Remote As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasn’t changed — we’re here to stop breaches, and we’ve redefined modern security with the world’s most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're pro",
-      "budget": "$86,000",
-      "published": "Tue, 22 Dec 2026 19:20:21 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "65eea9823da9"
-    },
-    {
-      "title": "Reddit: Staff Machine Learning Engineer, Ads",
-      "url": "https://weworkremotely.com/remote-jobs/reddit-staff-machine-learning-engineer-ads?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
-      "description": "Headquarters: Remote - United States Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit www.redditinc.com . Reddit is home to communities built around shared interests, passions and conversations. Our Ads ML teams us",
-      "budget": "$230,000",
-      "published": "Tue, 22 Dec 2026 12:00:09 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "8d7ffa883821"
-    },
-    {
-      "title": "Wilson Language Training: Professional Learning Instructional Designer, Spanish Literacy Curriculum (Contractor Position)",
-      "url": "https://weworkremotely.com/remote-jobs/wilson-language-training-professional-learning-instructional-designer-spanish-literacy-curriculum-contractor-position?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
-      "description": "Headquarters: United States URL: http://www.wilsonlanguage.com Here at Wilson Language Training, we are committed to working together for our mission to achieve literacy for all. We believe literacy is a fundamental right and should be attainable for all people. We strive to reflect this belief in our work. The success of our team members is no less paramount. We’re dedicated to ensuring that every Wilson employee experiences truly satisfying professional development while feeling inspired to bring their authentic selves to work. Wilson Language training is growing and is looking to hire Profe",
-      "budget": "$80",
-      "published": "Tue, 22 Dec 2026 08:40:08 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "c5454061bff7"
-    },
-    {
-      "title": "GitLab: Intermediate Backend Engineer, Pipeline Authoring",
-      "url": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer-pipeline-authoring?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Remote, Poland GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily work",
-      "budget": "",
-      "published": "Sun, 13 Dec 2026 18:30:48 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "d5905f613baa"
-    },
-    {
-      "title": "GitLab: Intermediate Backend Engineer, Abuse Engineering",
-      "url": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer-abuse-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Remote, Canada GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily work",
-      "budget": "",
-      "published": "Sun, 13 Dec 2026 18:30:48 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "ec87df884043"
-    },
-    {
-      "title": "Okta: Staff Software Engineer (TS/SCI)",
-      "url": "https://weworkremotely.com/remote-jobs/okta-staff-software-engineer-ts-sci?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Maryland Remote Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are looking for builders and owners who operate with speed and urgency and execute with excellence. This is an opportunity to do career-defining work. We're all in on this mission. If you are too, let's talk. Staff Software Engineer (Federal) Secure Every Iden",
-      "budget": "$152,000",
-      "published": "Sat, 12 Dec 2026 18:33:18 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "52195d4d6f7a"
-    },
-    {
-      "title": "GitLab: Intermediate Backend Engineer",
-      "url": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Remote, Poland GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily work",
-      "budget": "",
-      "published": "Sat, 12 Dec 2026 18:32:08 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "843b8acbf547"
-    },
-    {
-      "title": "Databricks: Lakebase Associate Director, Public Sector",
-      "url": "https://weworkremotely.com/remote-jobs/databricks-lakebase-associate-director-public-sector?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Remote - Washington D.C. While candidates in the listed location(s) are encouraged for this role, candidates in other locations will be considered. Databricks is seeking a Lakebase Associate Director to help customers modernize their operational data foundation with Databricks Lakebase, our fully-managed Postgres offering for intelligent applications. This high-impact role sits within the Lakebase Go-To-Market team and partners closely with Core Account Executives within our Public Sector vertical to drive adoption of Lakebase with platform, application, and data teams. Lakebase ",
-      "budget": "$292,500",
-      "published": "Sat, 12 Dec 2026 18:31:09 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "42009df623f9"
-    },
-    {
-      "title": "Coinbase: Screening Manager",
-      "url": "https://weworkremotely.com/remote-jobs/coinbase-screening-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Remote - USA Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place for complacency. It’s a place to be pushed past your perceived limits and do the best work of your career. If you’re ready to build the future of finance with a championship team who refuse to settle for “good en",
-      "budget": "$162,010",
-      "published": "Fri, 11 Dec 2026 18:34:25 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "c588b4a49938"
-    },
-    {
-      "title": "Bybit: Lifecycle CRM Lead EU",
-      "url": "https://weworkremotely.com/remote-jobs/bybit-lifecycle-crm-lead-eu?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Europe - Remote About Us Established in 2018, Bybit is one of the world’s leading cryptocurrency exchanges and digital financial platforms, serving over 90 million users across more than 200 countries and regions. Powered by world-class technology and a user-first mindset, Bybit delivers a seamless ecosystem across trading, payments, wealth management, custody, institutional services, and Web3 — connecting users to the future of digital finance. Our core values define how we build. We listen, care and improve to create products and experiences that put users first. Backed by a gl",
-      "budget": "",
-      "published": "Fri, 11 Dec 2026 18:34:12 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "4be8631f5bc1"
-    },
-    {
-      "title": "Okta: Senior Software Engineer, Core Service Interfaces",
-      "url": "https://weworkremotely.com/remote-jobs/okta-senior-software-engineer-core-service-interfaces?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Canada Remote Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are looking for builders and owners who operate with speed and urgency and execute with excellence. This is an opportunity to do career-defining work. We're all in on this mission. If you are too, let's talk. The Core Service Interfaces Team The Core Service Int",
-      "budget": "$140,000",
-      "published": "Fri, 11 Dec 2026 18:33:31 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "276bdfc55d9b"
-    },
-    {
-      "title": "Bybit: Senior Creative Specialist",
-      "url": "https://weworkremotely.com/remote-jobs/bybit-senior-creative-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Europe - Remote About Us Established in 2018, Bybit is one of the world’s leading cryptocurrency exchanges and digital financial platforms, serving over 90 million users across more than 200 countries and regions. Powered by world-class technology and a user-first mindset, Bybit delivers a seamless ecosystem across trading, payments, wealth management, custody, institutional services, and Web3 — connecting users to the future of digital finance. Our core values define how we build. We listen, care and improve to create products and experiences that put users first. Backed by a gl",
-      "budget": "",
-      "published": "Thu, 10 Dec 2026 18:33:42 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "454a580d3c0a"
-    },
-    {
-      "title": "Dropbox: Senior Backend Product Software Engineer",
-      "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-backend-product-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Remote - Poland Role Description As a Product Engineer at Dropbox, you will play a pivotal role in shaping the future of collaboration and file sharing. Your responsibilities will revolve around developing and enhancing our suite of Dropbox Products to deliver exceptional user experiences. You will work closely with cross-functional teams, turning innovative ideas into robust, scalable, and user-friendly features. This year, Dropbox is on a mission to expedite the creation and implementation of AI-enable products by providing a comprehensive AI technology stack that facilitates s",
-      "budget": "",
-      "published": "Thu, 10 Dec 2026 18:32:28 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "176a4bf4c196"
-    },
-    {
-      "title": "OKX: VIP Lead, Northeast Asia",
-      "url": "https://weworkremotely.com/remote-jobs/okx-vip-lead-northeast-asia?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Northeast Asia (Remote) Who We Are At OKX, we believe that the future will be reshaped by crypto, and ultimately contribute to every individual's freedom. OKX is a leading crypto exchange, and the developer of OKX Wallet, giving millions access to crypto trading and decentralized crypto applications (dApps). OKX is also a trusted brand by hundreds of large institutions seeking access to crypto markets. We are safe and reliable, backed by our Proof of Reserves. Across our multiple offices globally, we are united by our core principles: We Before Me , Do the Right Thing , and Get T",
-      "budget": "",
-      "published": "Thu, 10 Dec 2026 18:31:24 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "e098cebc7757"
-    },
-    {
-      "title": "JetBrains: Technical Program Manager - Business Systems",
-      "url": "https://weworkremotely.com/remote-jobs/jetbrains-technical-program-manager-business-systems?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "description": "Headquarters: Berlin, Germany; Limassol, Cyprus; Madrid, Spain; Munich, Germany; Paphos, Cyprus; Prague, Czech Republic; Remote, Germany; Warsaw, Poland; Yerevan, Armenia About JetBrains We create intelligent software development tools for developers and teams. More than 15 million users, over 300,000 companies, and 88 of the Fortune Global Top 100 rely on our products to solve real, complex problems. Our mission is simple: make development teams more productive and AI adoptable at scale. You look at a repetitive, manual back-office workflow and immediately think, “This shouldn’t be so hard.” ",
-      "budget": "",
-      "published": "Wed, 09 Dec 2026 18:33:43 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "31abd0f3d2df"
-    },
-    {
-      "title": "GitLab: Engineering Manager, Switchboard",
-      "url": "https://weworkremotely.com/remote-jobs/gitlab-engineering-manager-switchboard?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Remote, United Kingdom GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their da",
-      "budget": "",
-      "published": "Wed, 09 Dec 2026 18:32:18 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "32b0b51095f0"
-    },
-    {
-      "title": "OKX: Assistant VIP Relationship Manager - Western Europe",
-      "url": "https://weworkremotely.com/remote-jobs/okx-assistant-vip-relationship-manager-western-europe?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Netherlands (Remote) Who We Are At OKX, we believe that the future will be reshaped by crypto, and ultimately contribute to every individual's freedom. OKX is a leading crypto exchange, and the developer of OKX Wallet, giving millions access to crypto trading and decentralized crypto applications (dApps). OKX is also a trusted brand by hundreds of large institutions seeking access to crypto markets. We are safe and reliable, backed by our Proof of Reserves. Across our multiple offices globally, we are united by our core principles: We Before Me , Do the Right Thing , and Get Thin",
-      "budget": "",
-      "published": "Tue, 08 Dec 2026 18:31:28 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "45afe6fba0d3"
-    },
-    {
-      "title": "OKX: VIP Relationship Manager, Northeast Asia",
-      "url": "https://weworkremotely.com/remote-jobs/okx-vip-relationship-manager-northeast-asia?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Northeast Asia (Remote) Who We Are At OKX, we believe that the future will be reshaped by crypto, and ultimately contribute to every individual's freedom. OKX is a leading crypto exchange, and the developer of OKX Wallet, giving millions access to crypto trading and decentralized crypto applications (dApps). OKX is also a trusted brand by hundreds of large institutions seeking access to crypto markets. We are safe and reliable, backed by our Proof of Reserves. Across our multiple offices globally, we are united by our core principles: We Before Me , Do the Right Thing , and Get T",
-      "budget": "",
-      "published": "Mon, 07 Dec 2026 18:34:31 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "b62ff841f028"
-    },
-    {
-      "title": "OKX: Institution Growth & Business Management Manager",
-      "url": "https://weworkremotely.com/remote-jobs/okx-institution-growth-business-management-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Remote Roles - APAC Who We Are At OKX, we believe that the future will be reshaped by crypto, and ultimately contribute to every individual's freedom. OKX is a leading crypto exchange, and the developer of OKX Wallet, giving millions access to crypto trading and decentralized crypto applications (dApps). OKX is also a trusted brand by hundreds of large institutions seeking access to crypto markets. We are safe and reliable, backed by our Proof of Reserves. Across our multiple offices globally, we are united by our core principles: We Before Me , Do the Right Thing , and Get Thing",
-      "budget": "",
-      "published": "Mon, 07 Dec 2026 18:34:26 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "ba68bf7ce57d"
-    },
-    {
-      "title": "Reddit: Senior Frontend Software Engineer, Consumer Engineering",
-      "url": "https://weworkremotely.com/remote-jobs/reddit-senior-frontend-software-engineer-consumer-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Remote - United States Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit www.redditinc.com . The Reddit Consumer Engineering organization builds and scales the products that Redditors use directly to d",
-      "budget": "$190,800",
-      "published": "Mon, 07 Dec 2026 06:03:41 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "7e9c4430b49f"
-    },
-    {
-      "title": "Reddit: Front End Software Engineer, Consumer Engineering",
-      "url": "https://weworkremotely.com/remote-jobs/reddit-front-end-software-engineer-consumer-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
-      "description": "Headquarters: Remote - United States Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit www.redditinc.com . The Reddit Consumer Engineering organization builds and scales the products that Redditors use directly to d",
-      "budget": "$164,200",
-      "published": "Fri, 04 Dec 2026 18:31:55 +0000",
-      "source": "We Work Remotely",
-      "tags": [],
-      "id": "1e1f1b202921"
+      "tags": [
+        "Customer Support"
+      ],
+      "id": "ba2fc54f3ca4",
+      "lang": "en"
     },
     {
       "title": "Airbnb: Staff Data Scientist - Martech Platform (ML/Algos)",
@@ -1369,8 +1607,11 @@
       "budget": "s",
       "published": "Sun, 29 Nov 2026 06:02:58 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "a93b365d24ed"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "a93b365d24ed",
+      "lang": "en"
     },
     {
       "title": "Databricks: Solutions Architect - Banking and Capital Markets (FINS)",
@@ -1379,8 +1620,11 @@
       "budget": "$180,000",
       "published": "Sun, 29 Nov 2026 06:02:32 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "f64c9aba6fbc"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "f64c9aba6fbc",
+      "lang": "en"
     },
     {
       "title": "Twilio: Machine Learning Engineer (L3)",
@@ -1389,8 +1633,11 @@
       "budget": "",
       "published": "Sun, 29 Nov 2026 06:02:32 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "bb5f73f50851"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "bb5f73f50851",
+      "lang": "en"
     },
     {
       "title": "Rubrik Job Board: Services Engineering Leader, Professional Services",
@@ -1399,8 +1646,11 @@
       "budget": "$164,600",
       "published": "Sun, 29 Nov 2026 06:02:32 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "9cdd17642afc"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "9cdd17642afc",
+      "lang": "en"
     },
     {
       "title": "OKX: Senior AI Creative Innovator (Paid Ads)",
@@ -1409,8 +1659,11 @@
       "budget": "",
       "published": "Sun, 29 Nov 2026 06:01:44 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "78b8887bfe43"
+      "tags": [
+        "Front-End Programming"
+      ],
+      "id": "78b8887bfe43",
+      "lang": "en"
     },
     {
       "title": "Nagarro: Principal Consultant - SAP Service Delivery Manager",
@@ -1419,8 +1672,11 @@
       "budget": "",
       "published": "Sat, 28 Nov 2026 21:00:48 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "8511540e2196"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "8511540e2196",
+      "lang": "en"
     },
     {
       "title": "Stripe: Events Lead, Product & Financial Services",
@@ -1429,8 +1685,11 @@
       "budget": "s",
       "published": "Sat, 28 Nov 2026 18:32:02 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "92bf259ebed0"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "92bf259ebed0",
+      "lang": "en"
     },
     {
       "title": "HR à la carte: Senior Word Press / WooCommerce Engineer",
@@ -1439,8 +1698,11 @@
       "budget": "$100,000",
       "published": "Sat, 28 Nov 2026 08:40:49 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "e1030d818fb0"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "e1030d818fb0",
+      "lang": "en"
     },
     {
       "title": "Bitwarden: Senior Site Reliability Engineer - FedRAMP",
@@ -1449,8 +1711,11 @@
       "budget": "$140,000",
       "published": "Sat, 28 Nov 2026 06:02:53 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "365fa3958ebd"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "365fa3958ebd",
+      "lang": "en"
     },
     {
       "title": "Oportun: Staff Technical Program Manager (R14286)",
@@ -1459,8 +1724,11 @@
       "budget": "ing capabilities",
       "published": "Sat, 28 Nov 2026 06:02:40 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "a2a3fd9fdca1"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "a2a3fd9fdca1",
+      "lang": "en"
     },
     {
       "title": "Pinterest: Software Engineer II, EPD Ads",
@@ -1469,8 +1737,11 @@
       "budget": "$123,696",
       "published": "Sat, 28 Nov 2026 06:01:53 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "a58956b35f4e"
+      "tags": [
+        "Back-End Programming"
+      ],
+      "id": "a58956b35f4e",
+      "lang": "en"
     },
     {
       "title": "Celonis: Senior Value Engineer - Public Sector",
@@ -1479,8 +1750,11 @@
       "budget": "",
       "published": "Sat, 28 Nov 2026 06:01:15 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "d7059a2c6fd2"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "d7059a2c6fd2",
+      "lang": "en"
     },
     {
       "title": "Smartsheet: Software Engineer II, AI Experience (Remote Eligible)",
@@ -1489,8 +1763,11 @@
       "budget": "$125,000",
       "published": "Sat, 28 Nov 2026 06:00:59 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "e710283ce0c1"
+      "tags": [
+        "Front-End Programming"
+      ],
+      "id": "e710283ce0c1",
+      "lang": "en"
     },
     {
       "title": "OKX: MLRO, Indonesia",
@@ -1499,8 +1776,11 @@
       "budget": "requirements. Establish and maintain a c",
       "published": "Sat, 28 Nov 2026 06:00:59 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "e8a82db18733"
+      "tags": [
+        "Front-End Programming"
+      ],
+      "id": "e8a82db18733",
+      "lang": "en"
     },
     {
       "title": "OKX: Institutional Relationship Management",
@@ -1509,8 +1789,11 @@
       "budget": "",
       "published": "Sat, 28 Nov 2026 06:00:46 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "481265f77871"
+      "tags": [
+        "Front-End Programming"
+      ],
+      "id": "481265f77871",
+      "lang": "en"
     },
     {
       "title": "BeyondTrust: Sr Director, Engineering",
@@ -1519,8 +1802,11 @@
       "budget": "ownership Excellent written and verbal c",
       "published": "Fri, 27 Nov 2026 18:32:32 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "e476a17232f5"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "e476a17232f5",
+      "lang": "en"
     },
     {
       "title": "OKX: Head of Tax Information Reporting",
@@ -1529,8 +1815,11 @@
       "budget": "",
       "published": "Fri, 27 Nov 2026 18:32:08 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "b2e7aa05ce0b"
+      "tags": [
+        "Front-End Programming"
+      ],
+      "id": "b2e7aa05ce0b",
+      "lang": "en"
     },
     {
       "title": "OKX: Head of Tax Information Reporting",
@@ -1539,8 +1828,11 @@
       "budget": "",
       "published": "Fri, 27 Nov 2026 18:31:59 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "cbcc7e96edf3"
+      "tags": [
+        "Front-End Programming"
+      ],
+      "id": "cbcc7e96edf3",
+      "lang": "en"
     },
     {
       "title": "Maven Clinic: Senior Client Success Manager",
@@ -1549,58 +1841,11 @@
       "budget": "$425",
       "published": "Fri, 27 Nov 2026 18:31:59 +0000",
       "source": "WWR Programming",
-      "tags": [],
-      "id": "3ea228d404df"
-    },
-    {
-      "title": "Oscilar: VP of Engineering",
-      "url": "https://weworkremotely.com/remote-jobs/oscilar-vp-of-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: Remote Vice President of Engineering Shape the future of trust in the age of AI At Oscilar, we're building the most advanced AI Risk Decisioning™ Platform. Banks, fintechs, and digitally native organizations rely on us to manage their fraud, credit, and compliance risk with the power of AI. If you're passionate about solving complex problems and making the internet safer for everyone, this is your place . Why join us: Mission-driven teams: Work alongside industry veterans from Meta, Uber, Citi, and Confluent, all united by a shared goal to make the digital world safer. Ownership ",
-      "budget": "",
-      "published": "Fri, 27 Nov 2026 15:44:08 +0000",
-      "source": "WWR Programming",
-      "tags": [],
-      "id": "a4d33e8dbe62"
-    },
-    {
-      "title": "Tilt: Senior iOS Engineer",
-      "url": "https://weworkremotely.com/remote-jobs/tilt-senior-ios-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: Remote - US Join the Tilt team At Tilt, we see a side of people that traditional lenders miss. Our mobile-first products and machine learning-powered credit models look beyond credit scores, using over 250 real-time financial signals to recognize real potential. With millions of customers worldwide , we're not just changing how people access financial products — we're creating a new credit system that backs the working, whatever they're working toward. The Opportunity: Senior Mobile Engineer (iOS focus) The Cash Advance team owns Tilt’s flagship product, which helps users cover t",
-      "budget": "",
-      "published": "Fri, 27 Nov 2026 14:20:38 +0000",
-      "source": "WWR Programming",
-      "tags": [],
-      "id": "8a1f7d6fe893"
-    },
-    {
-      "title": "DuckDuckGo: Senior Product Partnerships Manager (Remote within USA or Canada)",
-      "url": "https://weworkremotely.com/remote-jobs/duckduckgo-senior-product-partnerships-manager-remote-within-usa-or-canada?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: USA (Remote) Who We Are Hi, we're DuckDuckGo, the online protection company and remote-first team of 400+ on a mission to raise the standard of trust online. Founded in 2008 and profitable since 2014, our annual revenue is in the hundreds of millions USD and millions use our browser on Mac , Windows , iOS , and Android , our search engine , and the DuckDuckGo subscription . We also offer private, useful, and optional AI, including Duck.ai , which lets you chat privately with ChatGPT, Claude, and other AIs, all in one place. Our culture of trust, inclusivity, and empowered project",
-      "budget": "$214,767",
-      "published": "Fri, 27 Nov 2026 13:20:42 +0000",
-      "source": "WWR Programming",
-      "tags": [],
-      "id": "15ec50c34240"
-    },
-    {
-      "title": "Oscilar: Engineering Manager - AI Agents (Agent Platform, LLMs, Evals)",
-      "url": "https://weworkremotely.com/remote-jobs/oscilar-engineering-manager-ai-agents-agent-platform-llms-evals?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: Remote Engineering Manager - AI Agents (Agent Platform, LLMs, Evals) Shape the future of trust in the age of AI At Oscilar, we're building the most advanced AI Risk Decisioning™ Platform. Banks, fintechs, and digitally native organizations rely on us to manage their fraud, credit, and compliance risk with the power of AI. If you're passionate about solving complex problems and making the internet safer for everyone, this is your place . Why join us: Mission-driven teams: Work alongside industry veterans from Meta, Uber, Citi, and Confluent, all united by a shared goal to make the",
-      "budget": "",
-      "published": "Fri, 27 Nov 2026 12:40:39 +0000",
-      "source": "WWR Programming",
-      "tags": [],
-      "id": "280b13234be3"
-    },
-    {
-      "title": "Vultr: Principal Engineer, Network Security",
-      "url": "https://weworkremotely.com/remote-jobs/vultr-principal-engineer-network-security?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "description": "Headquarters: Remote - United States Who We Are Vultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enterprises and AI innovators around the world. With 33 global cloud data center locations, Vultr is trusted by hundreds of thousands of active customers across 185 countries for its flexible, scalable, global Cloud Compute, Cloud GPU, Bare Metal, and Cloud Storage solutions. In December 2024 Vultr announced an equity financing at a $3.5 billion valuation. Founded by David Aninowsky and self-funded for over a decade, Vultr has g",
-      "budget": "$3.5",
-      "published": "Fri, 27 Nov 2026 12:00:39 +0000",
-      "source": "WWR Programming",
-      "tags": [],
-      "id": "da9a48a94dcb"
+      "tags": [
+        "Full-Stack Programming"
+      ],
+      "id": "3ea228d404df",
+      "lang": "en"
     },
     {
       "title": "Director, Federal PPS & Partner Delivery (Remote)",
@@ -1612,7 +1857,8 @@
       "tags": [
         "devops"
       ],
-      "id": "69c40bcc5287"
+      "id": "69c40bcc5287",
+      "lang": "en"
     },
     {
       "title": "Professional Services Associate Project Manager (Remote)",
@@ -1624,7 +1870,8 @@
       "tags": [
         "devops"
       ],
-      "id": "986fffe09cca"
+      "id": "986fffe09cca",
+      "lang": "en"
     },
     {
       "title": "Professional Services Technical Operations Engineer- Agentic AI (Remote)",
@@ -1636,7 +1883,8 @@
       "tags": [
         "devops"
       ],
-      "id": "22a5aeded265"
+      "id": "22a5aeded265",
+      "lang": "en"
     },
     {
       "title": "Senior Marketing Orchestration Manager",
@@ -1648,7 +1896,8 @@
       "tags": [
         "devops"
       ],
-      "id": "7d83cbc4def0"
+      "id": "7d83cbc4def0",
+      "lang": "en"
     },
     {
       "title": "Staff Machine Learning Scientist (R14406)",
@@ -1660,7 +1909,8 @@
       "tags": [
         "product"
       ],
-      "id": "da50f684fbb5"
+      "id": "da50f684fbb5",
+      "lang": "en"
     },
     {
       "title": "Full Stack Software Engineer",
@@ -1679,7 +1929,8 @@
         "docker",
         "technical"
       ],
-      "id": "305898d1bdd8"
+      "id": "305898d1bdd8",
+      "lang": "en"
     },
     {
       "title": "Program Manager, Customer Data & AI Enablement",
@@ -1691,7 +1942,638 @@
       "tags": [
         "devops"
       ],
-      "id": "fb0dddbc0254"
+      "id": "fb0dddbc0254",
+      "lang": "en"
+    },
+    {
+      "title": "CDA II",
+      "url": "https://remoteOK.com/remote-jobs/remote-cda-ii-syneos-health-1139528",
+      "description": "CDA II Syneos HealthÂ® is a leading fully-integrated life sciences services organization built to accelerate customer success. We partner with innovators at every point across the drug development and commercialization continuum, helping them navigate complexity, anticipate change and accelerate progress. Â Our Clinical Solutions team members act with a drug development mindset, applying their years of experience and deep expertise to truly understand customer needs and represent those in the solutions we shape. Â Whether you join us in a Functional Service Provider partnership or a Full-Servi",
+      "budget": "",
+      "published": "2026-12-25T14:40:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "customer support"
+      ],
+      "id": "09bb5d5f76eb",
+      "lang": "en"
+    },
+    {
+      "title": "Platform Professional Services Architect (Remote, MEX)",
+      "url": "https://remoteOK.com/remote-jobs/remote-platform-professional-services-architect-remote-mex-crowdstrike-1139527",
+      "description": "As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a ",
+      "budget": "",
+      "published": "2026-12-25T02:40:23+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "devops"
+      ],
+      "id": "f1c46688f43e",
+      "lang": "en"
+    },
+    {
+      "title": "Subcontractor Manager - Incident Response Services (Remote)",
+      "url": "https://remoteOK.com/remote-jobs/remote-subcontractor-manager-incident-response-services-remote-crowdstrike-1139525",
+      "description": "As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a ",
+      "budget": "",
+      "published": "2026-12-25T02:00:23+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "devops"
+      ],
+      "id": "f650b02729ce",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Product Strategist (Freelance | Mat Leave)",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-product-strategist-freelance-mat-leave-current-1139523",
+      "description": "ABOUT THE ROLE Current is looking for a Senior Product Strategist to develop digital product strategies that connect client business objectives, audience needs, and technology capabilities. Working closely with product designers, producers, and technology leads, you'll help define and execute strategic visions for our clients. We're looking for a curious, collaborative, and hands-on strategist who can independently develop actionable recommendations, own strategic deliverables, and confidently communicate with clients and internal teams. WHAT YOU'LL DO Lead the development and implementation o",
+      "budget": "",
+      "published": "2026-12-25T01:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "other"
+      ],
+      "id": "ac60d57e8285",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Revenue Analytics Analyst",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-revenue-analytics-analyst-gitlab-1139522",
+      "description": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, in",
+      "budget": "",
+      "published": "2026-12-25T01:00:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "product"
+      ],
+      "id": "cdaf3e6ec903",
+      "lang": "en"
+    },
+    {
+      "title": "Engineering Manager, Trigger and Catalogue",
+      "url": "https://remoteOK.com/remote-jobs/remote-engineering-manager-trigger-and-catalogue-gitlab-1139521",
+      "description": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, in",
+      "budget": "",
+      "published": "2026-12-25T00:40:20+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "programming"
+      ],
+      "id": "19befbaf110e",
+      "lang": "en"
+    },
+    {
+      "title": "New Business Account Executive - DACH",
+      "url": "https://remoteOK.com/remote-jobs/remote-new-business-account-executive-dach-gitlab-1139520",
+      "description": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster. The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, in",
+      "budget": "",
+      "published": "2026-12-25T00:20:20+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "sales"
+      ],
+      "id": "be098e8a967a",
+      "lang": "en"
+    },
+    {
+      "title": "Director, Account Management - Digital Partnerships & Fintech",
+      "url": "https://remoteOK.com/remote-jobs/remote-director-account-management-digital-partnerships-fintech-mastercard-1139518",
+      "description": "About Mastercard Mastercard is a trusted partner for the worldâs economies. Across payments, we build, power and secure solutions that move valueâfrom money and data to insights and digital assets, at scale. Â ThroughÂ our global network, technology and standards, and together with our partners, we connect andÂ empower people, businesses and governments across 200+ countries and territories to participate with confidence, unlock opportunity, and realize their potential.Â Because realizing potential is priceless. Title and Summary Director, Account Management - Digital Partnerships & Fintec",
+      "budget": "",
+      "published": "2026-12-24T16:00:22+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "product"
+      ],
+      "id": "949ec29cf062",
+      "lang": "en"
+    },
+    {
+      "title": "Principal Biostatistician - Biomarker - Anywhere in Europe",
+      "url": "https://remoteOK.com/remote-jobs/remote-principal-biostatistician-biomarker-anywhere-in-europe-syneos-health-1139514",
+      "description": "Principal Biostatistician - Biomarker - Anywhere in Europe Syneos HealthÂ® is a leading fully-integrated life sciences services organization built to accelerate customer success. We partner with innovators at every point across the drug development and commercialization continuum, helping them navigate complexity, anticipate change and accelerate progress. Â Our Clinical Solutions team members act with a drug development mindset, applying their years of experience and deep expertise to truly understand customer needs and represent those in the solutions we shape. Â Whether you join us in a Fun",
+      "budget": "",
+      "published": "2026-12-24T14:40:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "customer support"
+      ],
+      "id": "8009e153475c",
+      "lang": "en"
+    },
+    {
+      "title": "Director - Sportsbook CRM",
+      "url": "https://remoteOK.com/remote-jobs/remote-director-sportsbook-crm-hard-rock-digital-1139512",
+      "description": "What are we building? Hard Rock Digital is a fiercely focused team working to become the best online sportsbook, casino, and social gaming company in the world. We're building a deeply curious team with a passion for learning, operating, and building new products and technologies for millions of consumers. We're customer-obsessed â we care about each customer interaction, experience, behavior, and insight, and strive to ensure we're always acting authentically. Rooted in the kindred spirits of Hard Rock and the Seminole Tribe of Florida, Hard Rock Digital taps a brand known the world over as",
+      "budget": "",
+      "published": "2026-12-24T13:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "marketing"
+      ],
+      "id": "fd7b61f25c9a",
+      "lang": "en"
+    },
+    {
+      "title": "Manager - Conversion Rate Optimization",
+      "url": "https://remoteOK.com/remote-jobs/remote-manager-conversion-rate-optimization-hard-rock-digital-1139511",
+      "description": "What are we building? Hard Rock Digital is a fiercely focused team working to become the best online sportsbook, casino, and social gaming company in the world. We're building a deeply curious team with a passion for learning, operating, and building new products and technologies for millions of consumers. We're customer-obsessed â we care about each customer interaction, experience, behavior, and insight, and strive to ensure we're always acting authentically. Rooted in the kindred spirits of Hard Rock and the Seminole Tribe of Florida, Hard Rock Digital taps a brand known the world over as",
+      "budget": "",
+      "published": "2026-12-24T13:00:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "marketing"
+      ],
+      "id": "51179d448b40",
+      "lang": "en"
+    },
+    {
+      "title": "Manager - Casino Brand Marketing",
+      "url": "https://remoteOK.com/remote-jobs/remote-manager-casino-brand-marketing-hard-rock-digital-1139510",
+      "description": "What are we building? Hard Rock Digital is a fiercely focused team working to become the best online sportsbook, casino, and social gaming company in the world. We're building a deeply curious team with a passion for learning, operating, and building new products and technologies for millions of consumers. We're customer-obsessed â we care about each customer interaction, experience, behavior, and insight, and strive to ensure we're always acting authentically. Rooted in the kindred spirits of Hard Rock and the Seminole Tribe of Florida, Hard Rock Digital taps a brand known the world over as",
+      "budget": "",
+      "published": "2026-12-24T12:40:20+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "marketing"
+      ],
+      "id": "b8905f0d4b48",
+      "lang": "en"
+    },
+    {
+      "title": "Program Manager, Shop Builder",
+      "url": "https://remoteOK.com/remote-jobs/remote-program-manager-shop-builder-xsolla-1139509",
+      "description": "Weâre hiring a Program Manager to own delivery planning and cross-team coordination across Shop Builder and every team that depends on it. Shop Builder is Xsollaâs platform for building web shops and pages, and every product at Xsolla builds with it. The team is senior and spread across a 16-hour timezone range, and it will carry several large cross-team initiatives at once. You will keep the plan, the dependencies and the communication in one place, so leadership can make decisions with current information. You will report to the Head of Shop Builder, work daily with the Product Owners, a",
+      "budget": "$40000-70000",
+      "published": "2026-12-24T10:40:20+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "product"
+      ],
+      "id": "24a296d7f821",
+      "lang": "en"
+    },
+    {
+      "title": "AI/ML Engineer",
+      "url": "https://remoteOK.com/remote-jobs/remote-ai-ml-engineer-solvative-1139508",
+      "description": "AI/ML Engineer Company: Solvative Experience: 2â3 Years Employment Type: Full-Time Location: India-Remote About Solvative Solvative is looking for a hands-on AI/ML Engineer with 2â3 years of experience in developing and implementing production-grade AI/ML solutions. The ideal candidate should have strong fundamentals in Machine Learning, predictive analytics, and classification algorithms, along with practical experience building reliable, scalable AI systems. We are specifically looking for candidates who have implemented real-world AI solutions in production environments, beyond basic LL",
+      "budget": "",
+      "published": "2026-12-24T08:20:20+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "programming"
+      ],
+      "id": "c69f3716dc76",
+      "lang": "en"
+    },
+    {
+      "title": "CUDA Python Technical Product Manager",
+      "url": "https://remoteOK.com/remote-jobs/remote-cuda-python-technical-product-manager-nvidia-1139507",
+      "description": "Are you passionate as we are about distributing software and build system in production environments? CUDA Distribution makes NVIDIAâs CUDA Toolkit, libraries, and developer tools available across operating systems, CPU architectures, and package ecosystems! The work we focus on spans release strategy, packaging standards, and partner enablement, with a focus on making CUDA easier to install, validate, and adopt! As a Technical Product Manager for CUDA Distribution, you will work closely with internal engineering teams, the open-source community, and external developers to define and priorit",
+      "budget": "",
+      "published": "2026-12-24T06:20:22+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "product"
+      ],
+      "id": "8fddaad48eee",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Incident Response Technical Program Manager",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-incident-response-technical-program-manager-nvidia-1139506",
+      "description": "NVIDIA's Vulnerability Operations (VulnOps) team is searching for a passionate and innovative Principal Technical Program Manager to advance our product incident response program. In this role, you will manage security incidents and vulnerability remediation across NVIDIA's broad product range. You will collaborate with top engineering teams and engage with groundbreaking technology driving the future of computing. If you are motivated by the challenge of upholding the highest security standards, this role suits you! What you'll be doing: Own product security incidents from receipt through rem",
+      "budget": "",
+      "published": "2026-12-24T06:00:22+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "devops"
+      ],
+      "id": "87c640555c10",
+      "lang": "en"
+    },
+    {
+      "title": "Associate General Counsel, Global Trade",
+      "url": "https://remoteOK.com/remote-jobs/remote-associate-general-counsel-global-trade-nvidia-1139505",
+      "description": "NVIDIA has been transforming computer graphics, PC gaming, and accelerated computing for more than 25 years. Itâs a unique legacy of innovation thatâs fueled by great technologyâand amazing people. Today, weâre tapping into the unlimited potential of AI to define the next era of computing. An era in which our GPU acts as the brains of computers, robots, and self-driving cars that can understand the world. Doing whatâs never been done before takes vision, innovation, and the worldâs best talent. As an NVIDIAN, youâll be immersed in an inclusive, supportive environment where everyo",
+      "budget": "",
+      "published": "2026-12-24T05:40:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "other"
+      ],
+      "id": "e3c0522277fe",
+      "lang": "en"
+    },
+    {
+      "title": "Security Advisor II, Falcon Complete (Remote)",
+      "url": "https://remoteOK.com/remote-jobs/remote-security-advisor-ii-falcon-complete-remote-crowdstrike-1139504",
+      "description": "As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a ",
+      "budget": "",
+      "published": "2026-12-24T05:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "devops"
+      ],
+      "id": "c1fecbaa6970",
+      "lang": "en"
+    },
+    {
+      "title": "Sr. Intel Public Relations Specialist (Remote)",
+      "url": "https://remoteOK.com/remote-jobs/remote-sr-intel-public-relations-specialist-remote-crowdstrike-1139502",
+      "description": "As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a ",
+      "budget": "",
+      "published": "2026-12-24T04:40:22+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "devops"
+      ],
+      "id": "549dcc0b01df",
+      "lang": "en"
+    },
+    {
+      "title": "Order Operations Analyst",
+      "url": "https://remoteOK.com/remote-jobs/remote-order-operations-analyst-juniper-square-1139501",
+      "description": "About Juniper Square Private markets are one of the largest, most complex, and most underserved corners of global finance. Our mission at Juniper Square is to unlock their full potential. Weâre the Operations Partner trusted by 2,300+ GPs, unifying technology, data, and fund administration services into a single platform that helps GPs move faster, make better decisions, and scale with precision. With $300B+ under administration and 700,000+ LPs on platform, weâve built the scale to match our ambition. And with JunieAI, our purpose-built AI platform, weâre reimagining how private markets",
+      "budget": "",
+      "published": "2026-12-24T04:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "other"
+      ],
+      "id": "1bd063f2af74",
+      "lang": "en"
+    },
+    {
+      "title": "Customer Reliability Engineer",
+      "url": "https://remoteOK.com/remote-jobs/remote-customer-reliability-engineer-vultr-1139500",
+      "description": "Who We Are Vultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enterprises and AI innovators around the world. With 33 global cloud data center locations, Vultr is trusted by hundreds of thousands of active customers across 185 countries for its flexible, scalable, global Cloud Compute, Cloud GPU, Bare Metal, and Cloud Storage solutions. In December 2024 Vultr announced an equity financing at a $3.5 billion valuation. Founded by David Aninowsky and self-funded for over a decade, Vultr has grown to become the worldâs largest ",
+      "budget": "",
+      "published": "2026-12-24T04:00:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "programming"
+      ],
+      "id": "f71d768e7513",
+      "lang": "en"
+    },
+    {
+      "title": "Outdoor Data Operations Contractor",
+      "url": "https://remoteOK.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499",
+      "description": "About AllTrailsÂ AllTrails is the app for exploring the outdoors. We help people spend more time outside by connecting them to their next adventure. AllTrails is home to the worldâs largest outdoor community, with members and trails around the globe, and supports inclusive access to nature. Every day, we solve incredibly hard problems to get more people outside, for their wellbeing and the collective care of the natural world. Join us! Â Â About the role AllTrails is looking for a U.S.-based Outdoor Data Operations Contractor to help build the nextÂ generation of high-value outdoor data. Thi",
+      "budget": "$41600-52000",
+      "published": "2026-12-24T03:40:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "other"
+      ],
+      "id": "e56aae20a46c",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Customer Reliability Engineer",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-customer-reliability-engineer-vultr-1139498",
+      "description": "Who We Are Vultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enterprises and AI innovators around the world. With 33 global cloud data center locations, Vultr is trusted by hundreds of thousands of active customers across 185 countries for its flexible, scalable, global Cloud Compute, Cloud GPU, Bare Metal, and Cloud Storage solutions. In December 2024 Vultr announced an equity financing at a $3.5 billion valuation. Founded by David Aninowsky and self-funded for over a decade, Vultr has grown to become the worldâs largest ",
+      "budget": "",
+      "published": "2026-12-24T03:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "programming"
+      ],
+      "id": "b8a3462369a3",
+      "lang": "en"
+    },
+    {
+      "title": "Resident Network Engineer",
+      "url": "https://remoteOK.com/remote-jobs/remote-resident-network-engineer-vultr-1139497",
+      "description": "Who We Are Vultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enterprises and AI innovators around the world. With 33 global cloud data center locations, Vultr is trusted by hundreds of thousands of active customers across 185 countries for its flexible, scalable, global Cloud Compute, Cloud GPU, Bare Metal, and Cloud Storage solutions. In December 2024 Vultr announced an equity financing at a $3.5 billion valuation. Founded by David Aninowsky and self-funded for over a decade, Vultr has grown to become the worldâs largest ",
+      "budget": "",
+      "published": "2026-12-24T03:00:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "programming"
+      ],
+      "id": "ec8b5a3ae4a7",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Account Executive",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-account-executive-mixpanel-1139495",
+      "description": "About Mixpanel Mixpanel gives product teams verified evidence on what customers do, why, and what to do next. Teams at more than 29,000 companies use it to decide what to build, ship big bets as experiments and measure whether a release was worth it, all from one set of numbers every team can check. Learn more at mixpanel.com . About the Sales Team The Sales team brings Mixpanel to companies that arenât customers yet. We open new relationships, run the deals, and win the customers that grow Mixpanel across North America. We work side by side with Sales Engineering, Marketing, and our Custome",
+      "budget": "",
+      "published": "2026-12-24T02:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "sales"
+      ],
+      "id": "52602d5bfcf7",
+      "lang": "en"
+    },
+    {
+      "title": "Account Executive",
+      "url": "https://remoteOK.com/remote-jobs/remote-account-executive-mixpanel-1139494",
+      "description": "About Mixpanel Mixpanel gives product teams verified evidence on what customers do, why, and what to do next. Teams at more than 29,000 companies use it to decide what to build, ship big bets as experiments and measure whether a release was worth it, all from one set of numbers every team can check. Learn more at mixpanel.com . About the Sales Team The Sales team brings Mixpanel to companies that arenât customers yet. We open new relationships, run the deals, and win the customers that grow Mixpanel across North America. We work side by side with Sales Engineering, Marketing, and our Custome",
+      "budget": "",
+      "published": "2026-12-24T02:00:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "sales"
+      ],
+      "id": "d0078d1c1714",
+      "lang": "en"
+    },
+    {
+      "title": "Head of Product Marketing",
+      "url": "https://remoteOK.com/remote-jobs/remote-head-of-product-marketing-lattice-1139492",
+      "description": "This is Marketing at Lattice We're looking for a Head of Product Marketing to accelerate Lattice's upmarket growth and establish Pace, our new AI-native business performance platform. You're an exceptional storyteller, commercially minded strategist, and hands-on leader with experience across enterprise and product-led growth motions. You'll lead and develop our product marketing team, reporting to the Chief Marketing & Strategy Officer. What You Will Do Positioning and storytelling: Own positioning, messaging, and competitive differentiation across Lattice and Pace. Turn complex capabilities ",
+      "budget": "",
+      "published": "2026-12-24T01:20:20+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "marketing"
+      ],
+      "id": "27a7616e4f05",
+      "lang": "en"
+    },
+    {
+      "title": "Creative Director",
+      "url": "https://remoteOK.com/remote-jobs/remote-creative-director-lattice-1139491",
+      "description": "This is Marketing at Lattice We're looking for a Creative Director to shape Lattice's creative vision and expression as we redefine business performance for a world of people and AI. You'll bring our strategy to life through distinctive brand identities, compelling storytelling, and exceptional creative experiences. You're equal parts creative visionary, storyteller, and hands-on builder, with a strong point of view and the ability to turn ambitious ideas into impactful work. Reporting to the Chief Marketing & Strategy Officer, you'll lead a lean creative team and reimagine how a modern creati",
+      "budget": "",
+      "published": "2026-12-24T01:00:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "marketing"
+      ],
+      "id": "46ed93358bb2",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Security Engineer",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-security-engineer-think-ahead-1139489",
+      "description": "AHEAD builds platforms for digital business. By weaving together advances in cloud infrastructure, automation and analytics, and software delivery, we help enterprises deliver on the promise of digital transformation. Â AtÂ AHEAD, we prioritize creating a culture of belonging,Â where all perspectives and voices are represented, valued, respected, and heard. We create spaces to empower everyone to speak up, make change, and drive the culture at AHEAD.Â Â We are an equal opportunity employer,Â andÂ do not discriminateÂ based onÂ an individual's race, national origin, color, gender, gender identi",
+      "budget": "$135000-165000",
+      "published": "2026-12-24T00:20:20+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "devops"
+      ],
+      "id": "e2fe58968b91",
+      "lang": "en"
+    },
+    {
+      "title": "Solution Architect - US",
+      "url": "https://remoteOK.com/remote-jobs/remote-solution-architect-us-stardog-1139488",
+      "description": "Stardog, the leading Enterprise Knowledge Graph platform, turns data into knowledge to power more effective digital transformations. Industry leaders including Bosch, NASA, and Raytheon use Stardog to create a flexible data layer that can support countless applications. One ofÂ Fast Company 's prestigious Most Innovative Companies , Stardog is a fast-growing venture-backed company with a globally distributed team. We are looking for an experienced, customer-facing Solution Architect to join our growing team. In this role, you will be responsible for delivering technology solutions that align w",
+      "budget": "$150000-170000",
+      "published": "2026-12-24T00:00:28+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "customer support"
+      ],
+      "id": "522178644356",
+      "lang": "en"
+    },
+    {
+      "title": "Order Management Specialist",
+      "url": "https://remoteOK.com/remote-jobs/remote-order-management-specialist-cdw-1139487",
+      "description": "The Oder Management Specialist utilizes experience, applied to knowledge of standard practices and procedures, to balance a range of operational and vendor obligations that support and complement cloud subscription sales to business, government, education and healthcare clients. The individual in this role maintains a high level of accuracy, uses existing procedures to solve problems and collaborates with team members to foster an environment of continuous improvement of team and self. What youâll do Partners and collaborates with CDW Sales and/or other departments to ensure operational area",
+      "budget": "",
+      "published": "2026-12-23T22:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "other"
+      ],
+      "id": "4d2b8fa47241",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Linux Security Engineer",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-linux-security-engineer-ebay-1139484",
+      "description": "At eBay, we're more than a global ecommerce leader â weâre changing the way the world shops and sells. Our platform empowers millions of buyers and sellers in more than 190 markets around the world. Weâre committed to pushing boundaries and leaving our mark as we reinvent the future of ecommerce for enthusiasts. Our customers are our compass, authenticity thrives, bold ideas are welcome, and everyone can bring their unique selves to work â every day. We're in this together, sustaining the future of our customers, our company, and our planet. Join a team of passionate thinkers, innovato",
+      "budget": "",
+      "published": "2026-12-23T21:20:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "devops"
+      ],
+      "id": "73beed3cf0ec",
+      "lang": "en"
+    },
+    {
+      "title": "Senior Employee Relations Partner",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-employee-relations-partner-guidewire-1139483",
+      "description": "Summary The Global People Relations team at Guidewire is seeking a senior Employee Relations practitioner to support our business and colleagues across AMER with critical employee lifecycle interventions. The key aim of Guidewire's Global Employee Relations team is to promote a safe, fair and trusted environment - where colleagues can thrive in order to do their best work. As a Senior ER Partner, you will play a central role in ensuring that Guidewireâs Employee Relations processes are delivered with fairness, consistency, and care. Youâll balance both proactive and reactive work - guiding",
+      "budget": "",
+      "published": "2026-12-23T21:00:21+00:00",
+      "source": "RemoteOK",
+      "tags": [
+        "other"
+      ],
+      "id": "eb05274bde02",
+      "lang": "en"
+    },
+    {
+      "title": "Senior React Full-stack Developer",
+      "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138",
+      "description": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 companies have hired engineers through us. What you get Competitive rate, based on your seniority and skills We find the projects. No client hunting or rate negotiations. We match you manually based on your skills and preferences. Flexible schedule. Work async or with a small overlap with the team’s hours. No micromanagement, no screen trackers Direct work with clients, most of them with technical backg",
+      "budget": "",
+      "published": "2026-12-18T17:17:18",
+      "source": "Remotive",
+      "tags": [
+        ".Net",
+        "android",
+        "AWS",
+        "C++",
+        "fullstack",
+        "golang",
+        "ios",
+        "java"
+      ],
+      "id": "da6bf540a35d",
+      "lang": "en"
+    },
+    {
+      "title": "Relentlessly Curious Payments Operations Specialist",
+      "url": "https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220",
+      "description": "About Us We’re YNAB (“why-nab”), a fintech company with a mission: to help people get good at money so they never worry about money again . For over 20 years, YNAB has been changing lives—and people can’t stop telling their friends about it. Think: debt paid off, marriages strengthened, goals achieved, stress erased, and sleep finally restored. But don’t just take our word for it—dive into our vibrant communities on Facebook , Instagram , and Reddit (really!) or skim through our glowing app reviews . You’ll quickly see why people rave about YNAB and why we’re so passionate about creating somet",
+      "budget": "$75k - $95k",
+      "published": "2026-12-17T08:53:56",
+      "source": "Remotive",
+      "tags": [
+        "accounting",
+        "go",
+        "sql",
+        "teaching",
+        "AI/ML",
+        "documentation",
+        "bookkeeping",
+        "payroll"
+      ],
+      "id": "bdeb7f92be22",
+      "lang": "en"
+    },
+    {
+      "title": "Tech Lead Full-Stack Rails Engineer",
+      "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+      "description": "About Mitre Media Mitre Media is redefining FinTech with AI-driven tools that empower millions of investors. Our portfolio, including Dividend.com and MutualFunds.com, leverages LLMs to deliver novel data insights and visually rich user experiences. For over a decade, we’ve served individual investors, financial advisors, and top asset managers like BlackRock and Vanguard through our premium data, tools, and advertising solutions. Join our lean, entrepreneurial team to shape the future of AI-powered investing from your location ±3 hours from Eastern Time. Our users are deeply engaged, spending",
+      "budget": "$170k - $200k",
+      "published": "2026-12-14T20:34:41",
+      "source": "Remotive",
+      "tags": [
+        "api",
+        "CSS",
+        "docker",
+        "elasticsearch",
+        "fullstack",
+        "html",
+        "javascript",
+        "kubernetes"
+      ],
+      "id": "c94b774e64a3",
+      "lang": "en"
+    },
+    {
+      "title": "Remote Office Assistant",
+      "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+      "description": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, discretion, attention to detail, and a willingness to learn and grow within a fast-paced remote work environment. As an Office Assistant, you will help support daily administrative operations, assist with entry-level bookkeeping, organize client documents, support internal reporting, and help maintain accurate company reco",
+      "budget": "$35,3k- $52k",
+      "published": "2026-12-11T20:18:13",
+      "source": "Remotive",
+      "tags": [
+        "CSS",
+        "excel",
+        "frontend",
+        "git",
+        "html",
+        "illustrator",
+        "magento",
+        "photoshop"
+      ],
+      "id": "4d8f49855b16",
+      "lang": "en"
+    },
+    {
+      "title": "Customer Service Representative",
+      "url": "https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171",
+      "description": "Work From Home. Pick Your Schedule. Get Paid Weekly. Welcome to ShyftOff! Tired of traditional jobs that expect you to build your life around a fixed schedule? At ShyftOff, we believe work should fit into your life, not the other way around! We're changing the way customer service works by connecting independent professionals with exciting opportunities to support established businesses, all from the comfort of home. Whether you're looking to earn extra income, take greater control of your schedule, or explore a flexible remote opportunity, ShyftOff gives you the freedom to work differently. W",
+      "budget": "$14 - $20/hour",
+      "published": "2026-12-11T00:45:48",
+      "source": "Remotive",
+      "tags": [
+        "video",
+        "healthcare",
+        "retail",
+        "onboarding",
+        "financial services",
+        "insurance"
+      ],
+      "id": "2f1d86d6f670",
+      "lang": "en"
+    },
+    {
+      "title": "Inside Sales Contractor",
+      "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+      "description": "About Us We are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working remotely. We offer comprehensive training and continuous sales coaching to help you meet your financial goals. During our training period we offer a guaranteed training stipend while our trainees are acclimating to the position (*see weekly pay below). If you are a seasoned sales professional looking for the autonomy of a remote position combined with great compensation, we wa",
+      "budget": "OTE $25k - $35k",
+      "published": "2026-12-08T21:48:02",
+      "source": "Remotive",
+      "tags": [
+        "CRM",
+        "google sheets",
+        "financial services",
+        "Inside Sales"
+      ],
+      "id": "1684edc405d2",
+      "lang": "en"
+    },
+    {
+      "title": "Tier III Service Desk Engineer",
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+      "description": "Unió Digital is an Arizona-based managed service provider (MSP) delivering Managed IT Services, Low Voltage Cabling, Access Control, Video Surveillance, and Intrusion Services. We believe technology should be intuitive, not intimidating. We are looking for an experienced Tier 3 Service Desk Technician with exceptional problem-solving skills. You will serve as the escalation point within the team, resolving complex technical issues while also leading client onboarding and project initiatives. You are expected to be involved in direct end-user support when required. If you have a passion for ens",
+      "budget": "",
+      "published": "2026-12-07T01:10:52",
+      "source": "Remotive",
+      "tags": [
+        "azure",
+        "cisco",
+        "security",
+        "video",
+        "documentation",
+        "hardware",
+        "helpdesk",
+        "onboarding"
+      ],
+      "id": "6997d126f629",
+      "lang": "en"
+    },
+    {
+      "title": "US Remote Patient Care Advocate (Customer Service)",
+      "url": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168",
+      "description": "Job Title: Patient Care Advocate Job Location: Remote About Us: We are a dedicated team focused on improving access to affordable prescription medications for patients. By partnering with insurance companies, healthcare providers, and pharmacies, we work to reduce the financial burden of medications, ensuring that patients can access the treatments they need without excessive costs. Role Overview: As a key member of our team, you will help patients navigate our Prescription Payment Plan. This involves working closely with patients, insurance providers, healthcare professionals, and pharmacies ",
+      "budget": "$25k - $35k",
+      "published": "2026-12-05T15:00:35",
+      "source": "Remotive",
+      "tags": [
+        "healthcare",
+        "insurance"
+      ],
+      "id": "31aff4ed6763",
+      "lang": "en"
+    },
+    {
+      "title": "Freelance Writer",
+      "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+      "description": "Our organization is seeking content writers to create articles and blog posts on a variety of topics. The rate of pay is $20 per 100 words (this comes out to approximately $100 per article or $50 per hour). Some topics you may be asked to write about include the following (you can always turn down a topic if you do not feel comfortable writing about it, however if you have experience or expertise in a specific area, please let us know): Health & beauty Fitness Home Decor Fashion Sports Do it yourself Finance Legal Medical Family/Parenting Relationships Real Estate Restaurants Contracting (plum",
+      "budget": "$50-$75 /hour",
+      "published": "2026-12-04T16:53:08",
+      "source": "Remotive",
+      "tags": [
+        "REST"
+      ],
+      "id": "b477aa56e5f7",
+      "lang": "en"
+    },
+    {
+      "title": "Freelance Copywriter",
+      "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+      "description": "CT Marketing Agency is seeking skilled Freelance Copywriters to write high-quality, SEO-driven content for eCommerce and lead generation websites. This is a freelance, project-based writing role. The ideal candidate has excellent English writing skills, strong research ability, and experience writing content that follows detailed, client-specific guidelines. Projects commonly include category pages, product descriptions, blog posts, SEO landing pages, and website copy. About the Role Our client base is constantly evolving, and writers may create content across a wide range of industries, inclu",
+      "budget": "$20k -$35k",
+      "published": "2026-12-02T20:02:27",
+      "source": "Remotive",
+      "tags": [
+        "accounting",
+        "excel",
+        "research",
+        "data analysis",
+        "bookkeeping",
+        "google sheets",
+        "quickbooks",
+        "data entry"
+      ],
+      "id": "c4fe3c0ab417",
+      "lang": "en"
+    },
+    {
+      "title": "Full-Stack Developer",
+      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+      "description": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You’ll work closely with and report to our Senior AI & Design Lead to turn product requirements into robust, secure, and well-documented applications, as well as maintain existing ones. What you’ll do Build and maintain full-stack web applications using React and Next.js . Architect reliable, performant backends and APIs; familiarity with AWS (Lambda, ECS/Fargate, API Gateway, RDS",
+      "budget": "$3.5k–$5k/month",
+      "published": "2026-11-29T18:56:57",
+      "source": "Remotive",
+      "tags": [
+        "admin",
+        "api",
+        "AWS",
+        "backend",
+        "cloud",
+        "docker",
+        "frontend",
+        "fullstack"
+      ],
+      "id": "78cbebee66c3",
+      "lang": "en"
     }
   ]
 }

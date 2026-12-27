@@ -350,6 +350,27 @@ $("#btn-score-all").onclick = scoreAll;
 $("#chat-form").onsubmit = sendChat;
 $("#btn-poll").onclick = pollChat;
 
+/* ---------------- PWA: установка на телефон ---------------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () =>
+    navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const b = $("#btn-install");
+  if (b) b.hidden = false;
+});
+const installBtn = $("#btn-install");
+if (installBtn) installBtn.onclick = async () => {
+  if (!deferredPrompt) { toast("Меню браузера → «Установить приложение»"); return; }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.hidden = true;
+};
+
 /* ---------------- init ---------------- */
 async function refresh() {
   try {

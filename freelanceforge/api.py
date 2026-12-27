@@ -74,6 +74,11 @@ def index() -> FileResponse:
     return FileResponse(WEB_DIR / "index.html")
 
 
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    return FileResponse(WEB_DIR / "sw.js", media_type="application/javascript")
+
+
 # ---------------------------------------------------------------- API
 @app.get("/api/health")
 def health() -> dict:
@@ -334,13 +339,38 @@ def chat_send(payload: ChatIn) -> dict:
     )
     status = bridge.dispatch(body)
     if not bridge.configured:
-        db.execute(
-            "INSERT INTO messages (role, body, created_at, read) VALUES ('system', ?, ?, 1)",
-            ("Агент офлайн. Задайте OPENHANDS_BASE_URL=http://IP:порт и агент начнёт "
-             "отвечать. Пока любой агент может читать /api/agent/inbox и отвечать "
-             "через /api/agent/reply.", db.now()),
-        )
+        answer = _llm_chat_reply()
+        if answer:
+            db.execute(
+                "INSERT INTO messages (role, body, created_at, read) VALUES ('agent', ?, ?, 1)",
+                (answer, db.now()),
+            )
+        else:
+            db.execute(
+                "INSERT INTO messages (role, body, created_at, read) VALUES ('system', ?, ?, 1)",
+                ("Агент офлайн. Задайте LLM_BASE_URL (бесплатный Groq/OpenRouter) или "
+                 "OPENHANDS_BASE_URL=http://IP:порт — и агент начнёт отвечать. Пока любой "
+                 "агент может читать /api/agent/inbox и отвечать через /api/agent/reply.",
+                 db.now()),
+            )
     return {"id": mid, "bridge": status}
+
+
+def _llm_chat_reply() -> str | None:
+    """Ответ ассистента с учётом истории (память между сессиями)."""
+    if not llm.online:
+        return None
+    history = _chat(12)
+    msgs = [{"role": "system", "content": (
+        "Ты исполнитель AI-фриланс-студии FreelanceForge. Помни контекст диалога, "
+        "отвечай кратко и по делу, на языке пользователя. Предлагай план из 3 шагов "
+        "и при необходимости один уточняющий вопрос.")}]
+    for m in history:
+        if m["role"] == "user":
+            msgs.append({"role": "user", "content": m["body"]})
+        elif m["role"] == "agent":
+            msgs.append({"role": "assistant", "content": m["body"]})
+    return llm.chat(msgs, max_tokens=600)
 
 
 @app.post("/api/chat/poll")

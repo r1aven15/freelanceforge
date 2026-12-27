@@ -2,8 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FreelanceForge — AI-студия для фриланса</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#19e3b1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/static/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <link rel="icon" href="/static/icon-192.png" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -23,6 +30,7 @@
       <span id="llm-pill" class="pill pill-muted">LLM: проверка…</span>
       <button class="btn btn-ghost" id="btn-seed" title="Добавить демо-заказы">Демо</button>
       <button class="btn btn-ghost" id="btn-ingest" title="Собрать заказы из RSS">Собрать RSS</button>
+      <button class="btn btn-ghost" id="btn-install" hidden title="Установить на телефон">⬇ Установить</button>
       <button class="btn btn-accent" id="btn-autopilot" title="Полный цикл">⚡ Автопилот</button>
     </div>
   </header>

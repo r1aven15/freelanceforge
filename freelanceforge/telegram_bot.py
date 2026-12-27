@@ -105,15 +105,21 @@ def _run_autopilot(top_n: int = 5) -> dict:
 
 def _chat_reply(text: str) -> str:
     if llm.online:
-        ans = llm.chat(
-            [
-                {"role": "system", "content": (
-                    "Ты исполнитель AI-фриланс-студии. Отвечай кратко, по делу, на языке "
-                    "пользователя. Предложи план из 3 шагов и один уточняющий вопрос.")},
-                {"role": "user", "content": text},
-            ],
-            max_tokens=500,
-        )
+        rows = db.query(
+            "SELECT role, body FROM (SELECT * FROM messages ORDER BY id DESC LIMIT 12) "
+            "ORDER BY id ASC")
+        msgs = [{"role": "system", "content": (
+            "Ты исполнитель AI-фриланс-студии. Помни контекст диалога, отвечай кратко и "
+            "по делу, на языке пользователя. Предложи план из 3 шагов и один уточняющий "
+            "вопрос.")}]
+        for r in rows:
+            if r["role"] == "user":
+                msgs.append({"role": "user", "content": r["body"]})
+            elif r["role"] == "agent":
+                msgs.append({"role": "assistant", "content": r["body"]})
+        if not any(m["role"] == "user" for m in msgs[1:]):
+            msgs.append({"role": "user", "content": text})
+        ans = llm.chat(msgs, max_tokens=500)
         if ans:
             return ans
     return (

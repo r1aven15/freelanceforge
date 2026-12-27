@@ -150,11 +150,24 @@ python run.py skills                              # список 50 скилло
 
 ---
 
-## Telegram-уведомления (бесплатно)
+## Telegram-бот: управление с телефона (бесплатно)
 
-Токен от `@BotFather` + ваш `chat_id` в `.env` (`TELEGRAM_BOT_TOKEN`,
-`TELEGRAM_CHAT_ID`). Приходят итоги «Автопилота» и уведомления о готовых
-предложениях. Без токена всё тихо работает как обычно.
+Токен от `@BotFather` в `.env` (`TELEGRAM_BOT_TOKEN`). Запуск:
+
+```bash
+python run.py telegram
+```
+
+Отправьте боту **/start** — он запомнит ваш `chat_id`, и уведомления пойдут в
+этот чат. Команды: `/status`, `/jobs`, `/ingest`, `/autopilot`, `/proposals`,
+`/id`. Любой свободный текст уходит агенту в чат.
+
+**Телефон без компьютера (Android + Termux)** — пошагово в `docs/TERMUX.md`:
+`pip install -r requirements-lite.txt` (только httpx) и `python run.py telegram`.
+Веб-панель для телефона не обязательна.
+
+> Один бот — один процесс: Telegram разрешает лишь один `getUpdates`
+> одновременно. Не запускайте бота в двух местах сразу.
 
 ---
 
@@ -195,15 +208,16 @@ python run.py skills                              # список 50 скилло
 ```
 freelanceforge/      ядро: config, db, llm, ingestion, scoring, proposals,
                      delivery, agent_bridge (OpenHands), notify (Telegram),
-                     api, cli, seeds
+                     telegram_bot (бот с телефона), api, cli, seeds
 web/                 дашборд (index.html, app.js, styles.css) — включая чат
 prompts/             6 промтов пайплайна + мастер-промт
 skills/              50 скиллов (catalog.json + <name>/SKILL.md) + README
-docs/                HOW_IT_WORKS.md, OPENHANDS.md
+docs/                HOW_IT_WORKS.md, OPENHANDS.md, TERMUX.md
 scripts/             agent_worker.py — воркер чата по IP
 data/                SQLite и брифы проектов (создаётся в рантайме)
 run.py               точка входа CLI/сервера
-Dockerfile, docker-compose.yml, Makefile, requirements.txt, .env.example
+requirements.txt     полный набор; requirements-lite.txt — только для бота (Termux)
+Dockerfile, docker-compose.yml, Makefile, .env.example
 ```
 
 ---

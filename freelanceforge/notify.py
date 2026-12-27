@@ -1,7 +1,7 @@
-"""Telegram-уведомления (опционально, бесплатно через BotFather).
+"""Telegram-уведомления и бот-интерфейс (бесплатно через BotFather).
 
-Если TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID не заданы — все вызовы тихо
-игнорируются, приложение работает как обычно.
+chat_id берётся из .env (TELEGRAM_CHAT_ID) или запоминается автоматически,
+когда вы напишете боту /start. Без токена все вызовы тихо игнорируются.
 """
 
 from __future__ import annotations
@@ -12,18 +12,32 @@ from .config import settings
 from . import db
 
 
+def _chat_id() -> str:
+    return settings.telegram_chat_id or (db.get_setting("telegram_chat_id") or "")
+
+
 def configured() -> bool:
-    return bool(settings.telegram_bot_token and settings.telegram_chat_id)
+    return bool(settings.telegram_bot_token and _chat_id())
 
 
-def send(text: str) -> bool:
-    if not configured():
+def remember_chat(chat_id) -> None:
+    db.set_setting("telegram_chat_id", str(chat_id))
+
+
+def api(method: str) -> str:
+    return f"https://api.telegram.org/bot{settings.telegram_bot_token}/{method}"
+
+
+def send(text: str, chat_id=None) -> bool:
+    if not settings.telegram_bot_token:
+        return False
+    target = chat_id or _chat_id()
+    if not target:
         return False
     try:
-        url = f"https://api.telegram.org/bot{settings.telegram_bot_token}/sendMessage"
         with httpx.Client(timeout=15) as client:
-            r = client.post(url, json={
-                "chat_id": settings.telegram_chat_id,
+            r = client.post(api("sendMessage"), json={
+                "chat_id": target,
                 "text": text[:4000],
                 "parse_mode": "HTML",
                 "disable_web_page_preview": True,

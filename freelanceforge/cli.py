@@ -78,6 +78,11 @@ def cmd_autopilot(args) -> None:
     _print(autopilot(top_n=args.top))
 
 
+def cmd_telegram(args) -> None:
+    from .telegram_bot import run
+    run()
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="freelanceforge", description="AI-студия для фриланса")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -110,6 +115,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("autopilot", help="полный цикл: ingest→score→propose")
     s.add_argument("--top", type=int, default=5)
     s.set_defaults(func=cmd_autopilot)
+
+    s = sub.add_parser("telegram", help="запустить Telegram-бота (управление с телефона)")
+    s.set_defaults(func=cmd_telegram)
     return p
 
 

@@ -21,6 +21,7 @@ python run.py propose --min-score 45
 python run.py autopilot --top 5
 python run.py deliver <id>
 python run.py skills
+python run.py telegram                    # Telegram-бот (телефон/Termux)
 docker compose up --build
 python scripts/agent_worker.py --url http://127.0.0.1:12000   # воркер чата
 ```

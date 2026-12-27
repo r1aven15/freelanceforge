@@ -1,0 +1,3 @@
+# Лёгкий набор для телефона (Termux): только Telegram-бот.
+# Полная веб-панель требует ещё fastapi/uvicorn/pydantic — см. docs/TERMUX.md.
+httpx>=0.27

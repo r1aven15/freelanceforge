@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -10,21 +11,23 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import db, delivery, ingestion, proposals, scoring, seeds
+from . import db, delivery, ingestion, notify, proposals, scoring, seeds
+from .agent_bridge import bridge
 from .config import ROOT, settings
 from .llm import llm
 
 WEB_DIR = ROOT / "web"
 SKILLS_DIR = ROOT / "skills"
 
-app = FastAPI(title="FreelanceForge", version="1.0.0")
-
-
-@app.on_event("startup")
-def _startup() -> None:
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     db.init_db()
     if db.query_one("SELECT COUNT(*) AS c FROM jobs")["c"] == 0:
         seeds.seed_demo()
+    yield
+
+
+app = FastAPI(title="FreelanceForge", version="1.0.0", lifespan=lifespan)
 
 
 # ---------------------------------------------------------------- models
@@ -46,6 +49,14 @@ class AcceptIn(BaseModel):
 
 class StatusIn(BaseModel):
     status: str
+
+
+class ChatIn(BaseModel):
+    body: str
+
+
+class ReplyIn(BaseModel):
+    body: str
 
 
 # ---------------------------------------------------------------- helpers
@@ -147,6 +158,7 @@ def make_proposal(job_id: int, payload: ProposalIn) -> dict:
     )
     db.execute("UPDATE jobs SET status = 'proposal_sent' WHERE id = ?", (job_id,))
     db.log_event("proposal", f"Предложение для заказа #{job_id} готово", {"engine": prop["engine"]})
+    notify.notify_proposal(job, prop["price"])
     return {"id": pid, "job_id": job_id, **prop}
 
 
@@ -259,6 +271,12 @@ def autopilot(top_n: int = 5) -> dict:
         proposals_made += 1
     db.log_event("autopilot", f"Автопилот: собрано {ingest_stats['new_jobs']}, "
                  f"оценено {len(scored)}, предложений {proposals_made}")
+    notify.send(
+        "⚡ <b>Автопилот завершён</b>\n"
+        f"Собрано заказов: {ingest_stats['new_jobs']}\n"
+        f"Оценено: {len(scored)}\n"
+        f"Предложений: {proposals_made}"
+    )
     return {"ingest": ingest_stats, "scored": len(scored), "proposals": proposals_made}
 
 
@@ -289,6 +307,99 @@ def get_skill(name: str) -> dict:
         if f"name: {name}\n" in text:
             return {"name": name, "content": text}
     raise HTTPException(404, "skill not found")
+
+
+# ---------------------------------------------------------------- chat bridge
+def _chat(limit: int = 100) -> list[dict]:
+    rows = db.query(
+        "SELECT * FROM (SELECT * FROM messages ORDER BY id DESC LIMIT ?) ORDER BY id ASC",
+        (limit,),
+    )
+    return [dict(r) for r in rows]
+
+
+@app.get("/api/chat")
+def chat_list(limit: int = 100) -> list[dict]:
+    return _chat(limit)
+
+
+@app.post("/api/chat")
+def chat_send(payload: ChatIn) -> dict:
+    body = payload.body.strip()
+    if not body:
+        raise HTTPException(400, "empty message")
+    mid = db.execute(
+        "INSERT INTO messages (role, body, created_at, read) VALUES ('user', ?, ?, 0)",
+        (body, db.now()),
+    )
+    status = bridge.dispatch(body)
+    if not bridge.configured:
+        db.execute(
+            "INSERT INTO messages (role, body, created_at, read) VALUES ('system', ?, ?, 1)",
+            ("Агент офлайн. Задайте OPENHANDS_BASE_URL=http://IP:порт и агент начнёт "
+             "отвечать. Пока любой агент может читать /api/agent/inbox и отвечать "
+             "через /api/agent/reply.", db.now()),
+        )
+    return {"id": mid, "bridge": status}
+
+
+@app.post("/api/chat/poll")
+def chat_poll() -> dict:
+    texts = bridge.poll()
+    added = 0
+    for t in texts:
+        db.execute(
+            "INSERT INTO messages (role, body, created_at, read) VALUES ('agent', ?, ?, 1)",
+            (t, db.now()),
+        )
+        added += 1
+    return {"added": added}
+
+
+@app.get("/api/agent/inbox")
+def agent_inbox(since_id: int = 0, peek: bool = False) -> list[dict]:
+    """Новые сообщения пользователя для агента. По умолчанию помечает прочитанными."""
+    rows = db.query(
+        "SELECT * FROM messages WHERE role = 'user' AND id > ? ORDER BY id ASC",
+        (since_id,),
+    )
+    out = [dict(r) for r in rows]
+    if not peek and out:
+        db.execute(
+            f"UPDATE messages SET read = 1 WHERE role = 'user' AND id > ?", (since_id,)
+        )
+    return out
+
+
+@app.post("/api/agent/reply")
+def agent_reply(payload: ReplyIn) -> dict:
+    """Ответ агента в чат. Так OpenHands/внешний бот пишет сюда."""
+    body = payload.body.strip()
+    if not body:
+        raise HTTPException(400, "empty message")
+    mid = db.execute(
+        "INSERT INTO messages (role, body, created_at, read) VALUES ('agent', ?, ?, 1)",
+        (body, db.now()),
+    )
+    db.log_event("agent_reply", "Агент ответил в чат", {"len": len(body)})
+    return {"id": mid}
+
+
+@app.get("/api/agent/status")
+def agent_status() -> dict:
+    return {
+        "openhands_configured": bridge.configured,
+        "openhands_base_url": settings.openhands_base_url or None,
+        "conversation_id": bridge.conversation_id(),
+        "telegram_configured": notify.configured(),
+        "llm_online": llm.online,
+    }
+
+
+@app.post("/api/notify/test")
+def notify_test() -> dict:
+    ok = notify.send("✅ FreelanceForge: уведомления подключены.")
+    return {"ok": ok, "telegram_configured": notify.configured()}
 
 
 # статика для дашборда

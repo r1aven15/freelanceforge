@@ -79,8 +79,13 @@ class Settings:
     llm_model: str = _env("LLM_MODEL", "llama3.1")
 
     # OpenHands agent-server для автоматического выполнения задач.
+    # Указывайте IP:порт локального сервера, напр. http://192.168.1.50:3000
     openhands_base_url: str = _env("OPENHANDS_BASE_URL", "")
     openhands_api_key: str = _env("OPENHANDS_API_KEY", "")
+
+    # Telegram-уведомления (опционально, бесплатно через BotFather).
+    telegram_bot_token: str = _env("TELEGRAM_BOT_TOKEN", "")
+    telegram_chat_id: str = _env("TELEGRAM_CHAT_ID", "")
 
     profile: Profile = field(default_factory=Profile)
 

@@ -22,6 +22,7 @@ python run.py autopilot --top 5
 python run.py deliver <id>
 python run.py skills
 docker compose up --build
+python scripts/agent_worker.py --url http://127.0.0.1:12000   # воркер чата
 ```
 
 ## Тесты
@@ -40,8 +41,12 @@ docker compose up --build
 - `freelanceforge/scoring.py` — оценка 0–100 + красные флаги + цена.
 - `freelanceforge/proposals.py` — генерация cover letter (LLM/шаблон).
 - `freelanceforge/delivery.py` — `SKILL_MAP`, `build_brief`, отправка в OpenHands.
-- `freelanceforge/api.py` — REST + раздача `web/`.
+- `freelanceforge/api.py` — REST + раздача `web/` (включая `/api/chat`, `/api/agent/*`).
+- `freelanceforge/agent_bridge.py` — мост к OpenHands по IP (dispatch/poll), чат.
+- `freelanceforge/notify.py` — Telegram (no-op без токена).
+- `scripts/agent_worker.py` — внешний агент: читает `/api/agent/inbox`, пишет `/api/agent/reply`.
 - `skills/catalog.json` — 50 скиллов (источник правды для UI и `/api/skills`).
+- `docs/HOW_IT_WORKS.md`, `docs/OPENHANDS.md` — как работает и как подключить по IP.
 
 ## Важно
 - Не добавлять авто-отправку откликов на площадки (нарушает ToS). Только подготовка.

@@ -35,6 +35,7 @@
       <button class="tab" data-tab="proposals">Предложения</button>
       <button class="tab" data-tab="projects">Проекты</button>
       <button class="tab" data-tab="skills">Скиллы</button>
+      <button class="tab" data-tab="chat">Чат с агентом</button>
       <button class="tab" data-tab="events">Журнал</button>
     </nav>
 
@@ -70,6 +71,21 @@
         <span class="muted" id="skills-count"></span>
       </div>
       <div class="skills-grid" id="skills-list"></div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="panel view hidden" id="view-chat">
+      <div class="chat-status" id="chat-status"></div>
+      <div class="chat-box" id="chat-messages"></div>
+      <form class="chat-input" id="chat-form">
+        <input name="body" placeholder="Напишите агенту… (что сделать, что уточнить)" autocomplete="off" required />
+        <button class="btn btn-accent" type="submit">Отправить</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-poll" title="Забрать ответы из OpenHands">↻ Ответы</button>
+      </form>
+      <p class="muted" style="margin-top:10px">
+        Любой агент может читать <code>/api/agent/inbox</code> и отвечать через
+        <code>/api/agent/reply</code> — так он «видит» этот чат и пишет сюда.
+      </p>
     </section>
 
     <!-- EVENTS -->

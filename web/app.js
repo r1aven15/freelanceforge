@@ -234,6 +234,41 @@ async function loadEvents() {
     </div>`).join("");
 }
 
+/* ---------------- chat ---------------- */
+async function loadChat() {
+  const [msgs, status] = await Promise.all([api("/api/chat"), api("/api/agent/status")]);
+  renderChatStatus(status);
+  const box = $("#chat-messages");
+  box.innerHTML = msgs.map(chatBubble).join("") ||
+    `<div class="empty">Пока пусто. Напишите первое сообщение агенту.</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+function chatBubble(m) {
+  const cls = m.role === "user" ? "msg-user" : m.role === "agent" ? "msg-agent" : "msg-system";
+  const t = (m.created_at || "").replace("T", " ").slice(0, 16);
+  return `<div class="msg ${cls}">${esc(m.body)}<span class="msg-time">${esc(t)}</span></div>`;
+}
+function renderChatStatus(s) {
+  const dot = (on) => `<span class="dot ${on ? "dot-on" : "dot-off"}"></span>`;
+  $("#chat-status").innerHTML =
+    `<span>${dot(s.openhands_configured)} OpenHands: ${s.openhands_configured ? esc(s.openhands_base_url) : "не подключён (офлайн)"}</span>` +
+    `<span>${dot(s.telegram_configured)} Telegram: ${s.telegram_configured ? "вкл" : "выкл"}</span>` +
+    `<span>${dot(s.llm_online)} LLM: ${s.llm_online ? "онлайн" : "эвристики"}</span>`;
+}
+async function sendChat(e) {
+  e.preventDefault();
+  const f = e.target;
+  const body = f.body.value.trim();
+  if (!body) return;
+  f.body.value = "";
+  try { await api("/api/chat", { method: "POST", body: JSON.stringify({ body }) }); await loadChat(); }
+  catch (err) { toast(err.message, false); }
+}
+async function pollChat() {
+  try { const r = await api("/api/chat/poll", { method: "POST" }); toast(`Новых ответов: ${r.added}`); await loadChat(); }
+  catch (e) { toast(e.message, false); }
+}
+
 /* ---------------- modal ---------------- */
 function openModal(title, bodyHtml, actions = []) {
   $("#modal-title").textContent = title;
@@ -293,6 +328,7 @@ $$(".tab").forEach((t) => t.onclick = () => {
   t.classList.add("active");
   $$(".view").forEach((v) => v.classList.add("hidden"));
   $("#view-" + t.dataset.tab).classList.remove("hidden");
+  if (t.dataset.tab === "chat") loadChat();
 });
 
 /* ---------------- forms ---------------- */
@@ -311,6 +347,8 @@ $("#btn-autopilot").onclick = runAutopilot;
 $("#btn-ingest").onclick = runIngest;
 $("#btn-seed").onclick = runSeed;
 $("#btn-score-all").onclick = scoreAll;
+$("#chat-form").onsubmit = sendChat;
+$("#btn-poll").onclick = pollChat;
 
 /* ---------------- init ---------------- */
 async function refresh() {

@@ -25,6 +25,10 @@
 Плюс **50 скиллов** из набора «ТОП-50 скиллов для ИИ-агентов» — в `skills/`,
 каждый в формате skill-SDK.
 
+**Как всё устроено по шагам** — `docs/HOW_IT_WORKS.md` (что происходит после
+кнопки «В работу»). **Подключение OpenHands по IP, чат с агентом, Telegram** —
+`docs/OPENHANDS.md`.
+
 ---
 
 ## Быстрый старт (2 минуты, бесплатно)
@@ -111,8 +115,46 @@ python run.py skills                              # список 50 скилло
 | POST | `/api/autopilot` | полный цикл |
 | GET | `/api/skills` | каталог скиллов |
 | GET | `/api/events` | журнал |
+| GET/POST | `/api/chat` | чат с агентом |
+| GET | `/api/agent/inbox` | агент читает новые сообщения пользователя |
+| POST | `/api/agent/reply` | агент пишет в чат |
+| GET | `/api/agent/status` | статус мостов (OpenHands/Telegram/LLM) |
+| POST | `/api/notify/test` | тест Telegram |
 
 Полная интерактивная документация — `/docs` (Swagger).
+
+---
+
+## Чат с агентом и OpenHands по IP
+
+В панели есть вкладка **«Чат с агентом»**. Она двусторонняя: вы пишете — агент
+читает и отвечает. Механика — через API (`/api/agent/inbox` и `/api/agent/reply`),
+поэтому подходит **любой** агент, а не только конкретная модель.
+
+Два бесплатных способа подключить исполнителя по IP (без платных облаков):
+
+1. **Готовый воркер** (работает сразу):
+   ```bash
+   python scripts/agent_worker.py --url http://<IP-панели>:12000 --interval 3
+   ```
+   Он читает входящие и отвечает (через локальную LLM, если задан `LLM_BASE_URL`).
+
+2. **OpenHands agent-server**: поднимите локально и укажите в `.env`
+   ```env
+   OPENHANDS_BASE_URL=http://192.168.1.50:3000
+   ```
+   Сообщения из чата уйдут агенту, ответы подтянутся кнопкой «↻ Ответы»;
+   брифы проектов тоже отправляются агенту автоматически.
+
+Подробно: `docs/OPENHANDS.md`.
+
+---
+
+## Telegram-уведомления (бесплатно)
+
+Токен от `@BotFather` + ваш `chat_id` в `.env` (`TELEGRAM_BOT_TOKEN`,
+`TELEGRAM_CHAT_ID`). Приходят итоги «Автопилота» и уведомления о готовых
+предложениях. Без токена всё тихо работает как обычно.
 
 ---
 
@@ -151,10 +193,14 @@ python run.py skills                              # список 50 скилло
 ## Структура проекта
 
 ```
-freelanceforge/      ядро (config, db, llm, ingestion, scoring, proposals, delivery, api, cli, seeds)
-web/                 дашборд (index.html, app.js, styles.css)
+freelanceforge/      ядро: config, db, llm, ingestion, scoring, proposals,
+                     delivery, agent_bridge (OpenHands), notify (Telegram),
+                     api, cli, seeds
+web/                 дашборд (index.html, app.js, styles.css) — включая чат
 prompts/             6 промтов пайплайна + мастер-промт
 skills/              50 скиллов (catalog.json + <name>/SKILL.md) + README
+docs/                HOW_IT_WORKS.md, OPENHANDS.md
+scripts/             agent_worker.py — воркер чата по IP
 data/                SQLite и брифы проектов (создаётся в рантайме)
 run.py               точка входа CLI/сервера
 Dockerfile, docker-compose.yml, Makefile, requirements.txt, .env.example
@@ -164,8 +210,10 @@ Dockerfile, docker-compose.yml, Makefile, requirements.txt, .env.example
 
 ## Дальше можно добавить
 
-- Каналы уведомлений (Telegram/email) о новых «горячих» заказах.
-- Коннектор к OpenHands agent-server для авто-выполнения (см. `delivery.py`).
+- ✅ Telegram-уведомления — сделано (`notify.py`).
+- ✅ Коннектор к OpenHands по IP + чат с агентом — сделано (`agent_bridge.py`,
+  `docs/OPENHANDS.md`).
 - Учёт времени и генерация инвойсов (PDF).
 - A/B тесты текстов предложений и статистика конверсии.
 - Мультипрофиль: несколько «студий» под разные ниши.
+- Email-уведомления и планировщик (cron) для авто-запуска «Автопилота».

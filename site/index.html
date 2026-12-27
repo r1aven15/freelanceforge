@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <title>FreelanceForge — AI-студия</title>
+  <title>FreelanceForge — рабочее место фрилансера</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#19e3b1" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div class="aurora"></div>
@@ -22,14 +22,11 @@
       </span>
       <div>
         <div class="brand-name">FreelanceForge</div>
-        <div class="brand-sub">AI-студия · работает в браузере</div>
+        <div class="brand-sub">рабочее место · без ключей и сервера</div>
       </div>
     </div>
     <div class="topbar-right">
-      <span id="llm-pill" class="pill pill-muted">LLM: офлайн</span>
-      <button class="btn btn-ghost" id="btn-seed" title="Добавить демо-заказы">Демо</button>
       <button class="btn btn-ghost" id="btn-install" hidden title="Установить на телефон">⬇ Установить</button>
-      <button class="btn btn-ghost" id="btn-settings" title="Настройки LLM">⚙</button>
     </div>
   </header>
 
@@ -38,23 +35,23 @@
 
     <nav class="tabs" id="tabs">
       <button class="tab active" data-tab="jobs">Заказы</button>
-      <button class="tab" data-tab="proposals">Предложения</button>
+      <button class="tab" data-tab="proposals">Отклики</button>
+      <button class="tab" data-tab="sources">Где искать</button>
       <button class="tab" data-tab="skills">Скиллы</button>
-      <button class="tab" data-tab="chat">Чат с агентом</button>
     </nav>
 
     <!-- JOBS -->
     <section class="panel view" id="view-jobs">
       <div class="quick">
         <textarea id="quick-text" class="search" style="width:100%;min-height:92px;resize:vertical"
-          placeholder="Вставь сообщение клиента или опиши заказ — агент проанализирует и напишет ответ…"></textarea>
+          placeholder="Вставь сюда реальный заказ с площадки (текст целиком)…"></textarea>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <button class="btn btn-accent" id="btn-analyze" type="button">🤖 Проанализировать и ответить</button>
-          <span class="muted" id="quick-hint">нужен бесплатный ключ в ⚙</span>
+          <button class="btn btn-accent" id="btn-analyze" type="button">➕ Добавить и проанализировать</button>
+          <span class="muted">анализ локальный, без ключей</span>
         </div>
       </div>
       <form class="add-job" id="add-job-form">
-        <input name="title" placeholder="Новый заказ: заголовок" required />
+        <input name="title" placeholder="Заголовок (если вставляешь вручную)" required />
         <input name="budget" placeholder="Бюджет (напр. 500 USD)" />
         <input name="description" placeholder="Описание задачи…" class="grow" />
         <button class="btn btn-accent" type="submit">+ Добавить</button>
@@ -67,6 +64,12 @@
       <div class="cards" id="proposals-list"></div>
     </section>
 
+    <!-- SOURCES -->
+    <section class="panel view hidden" id="view-sources">
+      <p class="muted">Открой площадку, скопируй заказ и вставь на вкладке «Заказы» — приложение разберёт его и подготовит отклик.</p>
+      <div class="cards" id="sources-list"></div>
+    </section>
+
     <!-- SKILLS -->
     <section class="panel view hidden" id="view-skills">
       <div class="toolbar">
@@ -74,20 +77,6 @@
         <span class="muted" id="skills-count"></span>
       </div>
       <div class="skills-grid" id="skills-list"></div>
-    </section>
-
-    <!-- CHAT -->
-    <section class="panel view hidden" id="view-chat">
-      <div class="chat-status" id="chat-status"></div>
-      <div class="chat-box" id="chat-messages"></div>
-      <form class="chat-input" id="chat-form">
-        <input name="body" placeholder="Напишите агенту…" autocomplete="off" required />
-        <button class="btn btn-accent" type="submit">Отправить</button>
-      </form>
-      <p class="muted" style="margin-top:10px">
-        История хранится в этом браузере и продолжается между сессиями.
-        Для умных ответов нажми <b>⚙</b> и вставь бесплатный ключ (OpenRouter/Groq).
-      </p>
     </section>
   </main>
 
@@ -104,6 +93,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

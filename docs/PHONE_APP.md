@@ -45,7 +45,8 @@
 
 ### Лента реальных заказов (автосбор)
 Вкладка **«Лента»** обновляется сама раз в 2 часа силами GitHub Actions
-(`scripts/fetch_jobs.py`): Freelancehunt, Freelancer.com, We Work Remotely,
+(`scripts/fetch_jobs.py`): Freelancehunt, Freelance.ua, Freelancer.com,
+We Work Remotely, Himalayas, Jobicy, NoDesk, HN Who is hiring, WordPress Jobs,
 RemoteOK, Remotive. Фильтр **Все / Русские / English** — русские идут первыми.
 Жми **➕ В работу** — заказ попадёт в «Заказы» с анализом. Сервер не нужен.
 

@@ -53,7 +53,8 @@
 
 Раз в 2 часа GitHub Actions (`.github/workflows/pages.yml`) запускает
 `scripts/fetch_jobs.py`, собирает заказы из открытых лент (Freelancehunt,
-Freelancer.com, We Work Remotely, RemoteOK, Remotive) в `site/jobs.json` и
+Freelance.ua, Freelancer.com, We Work Remotely, Himalayas, Jobicy, NoDesk,
+HN Who is hiring, WordPress Jobs, RemoteOK, Remotive) в `site/jobs.json` и
 публикует сайт. Вкладка **«Лента»** показывает их с рейтингом: **➕ В работу**
 берёт заказ, **📋 Агенту** копирует задание для чата, **Открыть** ведёт на
 площадку. Фильтр **Все / Русские / English**: русские идут первыми, затем

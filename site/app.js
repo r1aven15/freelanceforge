@@ -293,10 +293,11 @@ function renderProposals() {
 /* ---------------- лента (автосбор через GitHub Actions) ---------------- */
 let feed = { updated: null, items: [] };
 let feedLang = "all";
+let feedLimit = 40;
 
 function detectLang(text) {
   const t = String(text || "");
-  const cyr = (t.match(/[а-яё]/gi) || []).length;
+  const cyr = (t.match(/[а-яёіїєґ]/gi) || []).length;
   const lat = (t.match(/[a-z]/gi) || []).length;
   if (!cyr && !lat) return "other";
   return cyr >= (cyr + lat) * 0.25 ? "ru" : "en";
@@ -316,6 +317,7 @@ async function loadFeed(force) {
       return { ...it, lang: it.lang || detectLang(`${it.title} ${it.description}`), scoreDetail: d, score: d.score, verdict: d.verdict };
     });
     feed.updated = data.updated || null;
+    feedLimit = 40;
     renderFeed();
   } catch (e) {
     if (meta) meta.textContent = "Лента не собрана. Запусти Actions → pages → Run workflow.";
@@ -343,7 +345,11 @@ function renderFeed() {
     list.innerHTML = `<div class="empty">Ничего не найдено.</div>`;
     return;
   }
-  list.innerHTML = items.map((it) => {
+  const shown = items.slice(0, feedLimit);
+  const more = items.length > shown.length
+    ? `<div style="text-align:center;margin-top:12px"><button class="btn btn-ghost" data-act="more">Показать ещё (${items.length - shown.length})</button></div>`
+    : "";
+  list.innerHTML = shown.map((it) => {
     const chips = (it.tags || []).slice(0, 6).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
     const inWork = state.jobs.some((j) => j.url && j.url === it.url);
     return `<div class="card">
@@ -362,7 +368,7 @@ function renderFeed() {
         <a class="btn btn-ghost btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener">Открыть</a>
       </div>
     </div>`;
-  }).join("");
+  }).join("") + more;
 }
 
 const SOURCES = [
@@ -471,6 +477,7 @@ $("#btn-feed-refresh").onclick = () => loadFeed(true);
 $("#feed-lang-filter").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-lang]"); if (!b) return;
   feedLang = b.dataset.lang;
+  feedLimit = 40;
   $$("#feed-lang-filter button").forEach((x) => {
     const on = x.dataset.lang === feedLang;
     x.classList.toggle("btn-accent", on);
@@ -478,9 +485,10 @@ $("#feed-lang-filter").addEventListener("click", (e) => {
   });
   renderFeed();
 });
-$("#feed-search").addEventListener("input", renderFeed);
+$("#feed-search").addEventListener("input", () => { feedLimit = 40; renderFeed(); });
 $("#feed-list").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-act]"); if (!b) return;
+  if (b.dataset.act === "more") { feedLimit += 40; renderFeed(); return; }
   const it = feed.items.find((x) => x.id === b.dataset.id);
   if (!it) return;
   if (b.dataset.act === "take") {
@@ -494,7 +502,7 @@ $("#feed-list").addEventListener("click", (e) => {
 
 /* PWA */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=7").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=8").catch(() => {}));
 }
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {

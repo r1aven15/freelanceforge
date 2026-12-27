@@ -11,6 +11,7 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,11 +22,17 @@ UA = ("Mozilla/5.0 (compatible; FreelanceForgeBot/1.0; "
 
 FEEDS = [
     {"name": "Freelancehunt", "url": "https://freelancehunt.com/projects.rss", "type": "rss", "limit": 50},
-    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "type": "rss", "limit": 25},
-    {"name": "We Work Remotely", "url": "https://weworkremotely.com/remote-jobs.rss", "type": "rss", "limit": 40},
-    {"name": "WWR Programming", "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss", "type": "rss", "limit": 20},
-    {"name": "RemoteOK", "url": "https://remoteok.com/api", "type": "remoteok", "limit": 40},
-    {"name": "Remotive", "url": "https://remotive.com/api/remote-jobs", "type": "remotive", "limit": 20},
+    {"name": "Freelance.ua", "url": "https://freelance.ua/orders/rss", "type": "rss", "limit": 30},
+    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "type": "rss", "limit": 20},
+    {"name": "Freelancer Design", "url": "https://www.freelancer.com/rss/job_Website-Design.xml", "type": "rss", "limit": 15},
+    {"name": "We Work Remotely", "url": "https://weworkremotely.com/remote-jobs.rss", "type": "rss", "limit": 30},
+    {"name": "Himalayas", "url": "https://himalayas.app/jobs/rss", "type": "rss", "limit": 15},
+    {"name": "Jobicy", "url": "https://jobicy.com/?feed=job_feed", "type": "rss", "limit": 15},
+    {"name": "NoDesk", "url": "https://nodesk.co/remote-jobs/index.xml", "type": "rss", "limit": 8},
+    {"name": "HN Who is hiring", "url": "https://hnrss.org/whoishiring/jobs", "type": "rss", "limit": 12},
+    {"name": "WordPress Jobs", "url": "https://jobs.wordpress.net/feed/", "type": "rss", "limit": 8},
+    {"name": "RemoteOK", "url": "https://remoteok.com/api", "type": "remoteok", "limit": 20},
+    {"name": "Remotive", "url": "https://remotive.com/api/remote-jobs", "type": "remotive", "limit": 12},
 ]
 
 
@@ -55,17 +62,31 @@ def extract_budget(text):
 
 def detect_lang(text):
     t = text or ""
-    cyr = len(re.findall(r"[а-яё]", t, re.I))
+    cyr = len(re.findall(r"[а-яёіїєґ]", t, re.I))
     lat = len(re.findall(r"[a-z]", t, re.I))
     if cyr == 0 and lat == 0:
         return "other"
     return "ru" if cyr >= (cyr + lat) * 0.25 else "en"
 
 
+def norm_url(u):
+    s = urlsplit(u)
+    q = [(k, v) for k, v in parse_qsl(s.query) if not k.startswith("utm_")]
+    return urlunsplit((s.scheme, s.netloc, s.path, urlencode(q), ""))
+
+
+def sanitize_xml(raw):
+    """Терпим к «сырым» & и управляющим символам (встречается у freelance.ua)."""
+    s = raw.decode("utf-8", "ignore") if isinstance(raw, bytes) else raw
+    s = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", s)
+    s = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", s)
+    return s.encode("utf-8")
+
+
 def parse_rss(raw, src):
     out = []
     try:
-        root = ET.fromstring(raw)
+        root = ET.fromstring(sanitize_xml(raw))
     except Exception as e:  # noqa: BLE001
         print(f"[{src['name']}] xml error: {e}")
         return out
@@ -149,7 +170,7 @@ def main():
             parsed = parsed[: src.get("limit", 100)]
             print(f"[{src['name']}] {len(parsed)} items")
             for it in parsed:
-                key = it["url"].split("?")[0]
+                key = norm_url(it["url"])
                 if key in seen:
                     continue
                 seen.add(key)
@@ -164,7 +185,7 @@ def main():
         print("Ничего не собрано — оставляю прежний jobs.json")
         return 0
 
-    items = items[:220]
+    items = items[:240]
     payload = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(items),

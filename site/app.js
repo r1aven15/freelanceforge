@@ -1,6 +1,4 @@
-/* FreelanceForge — рабочее место фрилансера (без ключей и сервера).
-   «Мозг» — внешний чат с агентом: приложение готовит задание, принимает ответ
-   и отправляет клиенту. Всё остальное считается локально. */
+/* FreelanceForge — ядро (без ключей и сервера): правила, оценка, отклик, задания ИИ. */
 "use strict";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -9,514 +7,285 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const nowISO = () => new Date().toISOString();
+const DAY = 86400000;
 
-const LS_STATE = "ff_work_v1";
-let state = { jobs: [], proposals: [] };
+/* ---------------- хранилище ---------------- */
+const LS_STATE = "ff_work_v2";
+const LS_OLD = "ff_work_v1";
+const DEFAULT_PROFILE = {
+  name: "Владимир",
+  city: "Красноярск",
+  rate: 15,
+  email: "vsend15@mail.ru",
+  portfolio: "https://r1aven15.github.io/portfolio/",
+  kwork: "",
+  skills: "сайты и лендинги, Telegram-боты, парсинг, автоматизация, тексты, таблицы, Excel",
+  about: "Самоучка, программирую с детства. Не профи, но хорошо разбираюсь в компьютерах и понимаю бизнес. Готов к любым задачам.",
+};
+let state = { jobs: [], proposals: [], profile: { ...DEFAULT_PROFILE } };
+
+const STATUSES = {
+  new: "Новый", ready: "Отклик готов", sent: "Отправлен", replied: "Ждём ответ",
+  won: "Заказ мой", done: "Сделано", paid: "Оплачено", lost: "Отказ",
+};
+const statusLabel = (s) => STATUSES[s] || s || "Новый";
+const isOpen = (j) => !["paid", "lost"].includes(j.status);
+const isWaiting = (j) => ["sent", "replied"].includes(j.status);
+const needsReminder = (j) => isWaiting(j) && j.sentAt && (Date.now() - new Date(j.sentAt).getTime()) > 2 * DAY;
 
 function load() {
-  try { state = JSON.parse(localStorage.getItem(LS_STATE)) || state; } catch (e) { /* ignore */ }
+  try {
+    const raw = localStorage.getItem(LS_STATE);
+    if (raw) state = JSON.parse(raw);
+    else {
+      const old = localStorage.getItem(LS_OLD);
+      if (old) {
+        const o = JSON.parse(old);
+        state.jobs = (o.jobs || []).map((j) => ({
+          id: j.id || uid(), title: j.title || "Заказ", description: j.description || "",
+          budget: j.budget || "", url: j.url || "", source: j.source || "", createdAt: j.createdAt || nowISO(),
+        }));
+        state.proposals = o.proposals || [];
+      }
+    }
+  } catch (e) { /* ignore */ }
   state.jobs = state.jobs || [];
   state.proposals = state.proposals || [];
-  state.jobs.forEach((j) => {
-    j.scoreDetail = scoreJob(j);
-    j.score = j.scoreDetail.score;
-    j.verdict = j.scoreDetail.verdict;
-  });
+  state.profile = { ...DEFAULT_PROFILE, ...(state.profile || {}) };
+  state.jobs.forEach((j) => rescore(j));
 }
-function save() { localStorage.setItem(LS_STATE, JSON.stringify(state)); }
+function save() { try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) { toast("Не удалось сохранить"); } }
+function rescore(j) { j.scoreDetail = scoreJob(j); j.score = j.scoreDetail.score; j.verdict = j.scoreDetail.verdict; }
 
-/* ---------------- оценка и анализ (локально) ---------------- */
+/* ---------------- правила: стоп-темы, тематики, валюта ---------------- */
+const RATES = { USD: 1, EUR: 1.08, GBP: 1.27, RUB: 0.011, UAH: 0.024, KZT: 0.002, BYN: 0.30, INR: 0.012, PLN: 0.25, CZK: 0.043, CAD: 0.73, AUD: 0.66 };
+const STOP = [
+  ["видео, монтаж, озвучка", ["видеомонтаж", "видео монтаж", "монтаж видео", "видеоролик", "видео для", "снять видео", "reels", "тикток", "tiktok", "shorts", "ютуб", "youtube", "озвучк", "диктор", "субтитр", "нарезчик", "twitch", "видеомонтажёр", "видеомонтажер", "рілсмейкер", "монтажер", "монтажёр", "аниматор", "аніматор", "adobe animate", "motion designer", "моушн", "съёмк", "съемк"]],
+  ["реклама и таргетинг", ["таргет", "meta ads", "facebook ads", "google ads", "директ-менеджер", "директ менеджер", "директолог", "рекламн", "smm", "продвижен", "привлечение трафика", "лидогенерат", "лидогенерац", "контекстная реклама", "adwords"]],
+  ["1С, бухгалтерия, юристы", ["1с", "бухгалтер", "налогов", "юридич", "юрист", "кадров", "отчетност", "отчётност", "аудит приказа", "флп ", "фоп ", "нотариус", "наследственн", "пожарной сигнализац", "строительн", "подписать раздел", "опрос", "иллюстратор", "мебел", "шкаф", "кроват", "металлическ", "теплового насос", "evco"]],
+  ["офлайн или личное присутствие", ["одесс", "гафер", "студийного света", "в офисе", "наш офис", "офлайн", "личное присутствие", "с проживанием", "бортів", "борта човна"]],
+  ["серая зона (отзывы, накрутка, ссылки)", ["отзыв на гугл", "гугл-отзыв", "гугл отзыв", "отзывы на гугл", "накрутк", "крауд", "посилання", "проставить ссылки", "размещение 20", "размещение ссылок", "написание отзывов", "отзывы для", "репутац", "відгук", "управління репутацією"]],
+  ["менеджеры, продюсеры, HR", ["менеджер по", "продюсер", "рекрутер", "кадровую стратег", "менеджер по общению", "продюсера", "креативного партнера"]],
+  ["чертежи, CAD и 3D", ["autocad", "solidworks", "компас-3d", "3d-моделирован", "3d моделирован", "3d-модели", "чертеж", "чертёж", "силового набора", "фотокниг"]],
+];
+const CATS = [
+  ["сайты и лендинги", ["лендинг", "landing", "сайт", "website", "веб", "wordpress", "woocommerce", "tilda", "тильда", "верстк", "html", "css", "webflow", "shopify", "frontend", "react", "vue", "joomla", "opencart", "интернет-магазин", "веб-сайт"]],
+  ["боты и Telegram", ["бот", "telegram", "телеграм", "bot", "чат-бот", "чатбот", "whatsapp", "mini app", "mini-app", "мини-приложен"]],
+  ["автоматизация, парсинг, таблицы", ["автоматизац", "automation", "парсинг", "парсер", "scraping", "parser", "скрипт", "script", "n8n", "zapier", "make.com", "интеграц", "інтеграц", "integration", "api", "выгрузк", "excel", "google sheets", "таблиц", "дашборд", "dashboard", "свести", "no-code", "nocode", "платформ", "данные", "даних"]],
+  ["тексты, SEO, документы", ["текст", "копирайт", "copywriting", "seo", "статья", "статт", "article", "контент", "content", "редакт", "документ", "презентац", "presentation", "описание товар"]],
+  ["дизайн и логотипы", ["дизайн", "design", "figma", "логотип", "logo", "брендинг", "баннер", "banner", "ui/ux"]],
+  ["ИИ и нейросети", ["ии-агент", "ai-агент", "нейросет", "gpt", "chatgpt", "llm", "искусственн", "ai ", "штучний інтелект", "искусственный интеллект"]],
+];
 const KW = {
   python: 8, fastapi: 9, django: 6, flask: 5, javascript: 6, typescript: 6, react: 7,
   vue: 6, node: 6, html: 4, css: 4, "верстк": 5, landing: 6, "лендинг": 6, "сайт": 4, web: 4,
   telegram: 8, "телеграм": 8, "бот": 6, bot: 6, automation: 8, "автоматизац": 8,
   scraping: 8, "парсинг": 8, parser: 6, excel: 6, "таблиц": 4, "sheets": 5,
-  data: 5, "аналитик": 6, ai: 6, "ии": 5, gpt: 5, chatgpt: 5, llm: 6,
+  data: 5, "аналитик": 6, ai: 6, gpt: 5, chatgpt: 5, llm: 6,
   api: 5, "интеграц": 5, design: 5, "дизайн": 5, figma: 5, ui: 4, ux: 4,
   seo: 5, copywriting: 5, "копирайт": 5, "текст": 4, presentation: 4, "презентац": 4,
   pdf: 3, docx: 3, word: 3, script: 4, "скрипт": 4,
 };
 const FLAGS = ["бесплатн", "тестовое", "портфолио", "доля в проект", "equity",
   "за отзыв", "без оплаты", "free test", "unpaid", "no budget", "бюджет обсуждается"];
-
 const BOUND = "[^a-zа-яё0-9]";
-function kwHit(text, k) {
-  if (k.length <= 3) {
-    return new RegExp(`(^|${BOUND})${k}(${BOUND}|$)`, "i").test(text);
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function wordHit(text, w) {
+  if (w.length <= 4 && /^[a-zа-яё0-9]/i.test(w)) {
+    let pat = `(^|${BOUND})${escRe(w)}`;
+    if (w.length <= 3 && w !== "бот" && w !== "веб") pat += `(${BOUND}|$)`;
+    return new RegExp(pat, "i").test(text);
   }
-  return text.includes(k);
+  return text.includes(w);
 }
-function anyHit(text, words) { return words.some((w) => kwHit(text, w)); }
+const anyWord = (text, words) => words.some((w) => wordHit(text, w));
+const stopHits = (text) => STOP.filter(([, words]) => anyWord(text, words)).map(([label]) => label);
+const detectCats = (text) => CATS.filter(([, words]) => anyWord(text, words)).map(([label]) => label);
 
 function parseBudget(s) {
-  if (!s) return null;
-  const m = String(s).match(/(\d[\d\s.,]*)/);
-  if (!m) return null;
-  const v = parseFloat(m[1].replace(/[\s,]/g, ""));
-  return isNaN(v) ? null : v;
+  const raw = String(s == null ? "" : s).trim();
+  if (!raw) return null;
+  const found = raw.match(/\d[\d\s\u00a0.,]*/g) || [];
+  const vals = [];
+  for (let n of found) {
+    n = n.replace(/\u00a0/g, " ").trim().replace(/[.,]+$/, "");
+    if (/^\d{1,3}([ .,]\d{3})+$/.test(n)) n = n.replace(/[ .,]/g, "");
+    else if (n.includes(",") && !n.includes(".")) n = n.replace(",", ".");
+    const v = parseFloat(n);
+    if (!isNaN(v)) vals.push(v);
+  }
+  if (!vals.length) return null;
+  const amount = Math.max(...vals);
+  const low = raw.toLowerCase();
+  const curs = [["UAH", /грн|uah|₴/], ["RUB", /руб|rub|₽/], ["USD", /usd|\$|долл/], ["EUR", /eur|€|евро/],
+    ["GBP", /gbp|£|фунт/], ["KZT", /kzt|₸|тенге/], ["BYN", /byn/], ["INR", /inr|₹/], ["PLN", /pln|zł|zl(?=\s|$)/], ["CZK", /czk|kč/], ["CAD", /cad|c\$/], ["AUD", /aud|a\$/]];
+  let cur = "USD";
+  for (const [c, re] of curs) if (re.test(low)) { cur = c; break; }
+  const usd = amount * (RATES[cur] || 1);
+  return { amount, currency: cur, usd: Math.round(usd * 100) / 100 };
+}
+const fmtUsd = (v) => (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
+function budgetLine(job) {
+  const b = parseBudget(job.budget) || parseBudget((job.description || "").slice(0, 1200));
+  if (!job.budget && !b) return "бюджет не указан";
+  if (!b) return job.budget;
+  return `${job.budget || b.amount + " " + b.currency} (≈ $${fmtUsd(b.usd)})`;
 }
 
+/* ---------------- оценка ---------------- */
 function scoreJob(job) {
   const text = `${job.title || ""} ${job.description || ""} ${job.budget || ""}`.toLowerCase();
+  const stops = stopHits(text);
+  const cats = detectCats(text);
   let pts = 50;
   const hits = [];
-  for (const [k, w] of Object.entries(KW)) if (kwHit(text, k)) { pts += w; hits.push(k); }
+  for (const [k, w] of Object.entries(KW)) if (wordHit(text, k)) { pts += w; hits.push(k); }
+  if (cats.length) pts += 8;
   pts = Math.min(pts, 95);
-  const num = parseBudget(job.budget);
-  if (num == null) pts -= 3;
-  else if (num >= 1000) pts += 8;
-  else if (num >= 300) pts += 5;
-  else if (num >= 100) pts += 2;
-  else pts -= 5;
+  const b = parseBudget(job.budget) || parseBudget((job.description || "").slice(0, 1200));
+  const minUsd = 30;
+  if (!b) pts -= 3;
+  else if (b.usd >= minUsd * 3) pts += 10;
+  else if (b.usd >= minUsd) pts += 4;
+  else pts -= 15;
   const flags = FLAGS.filter((f) => text.includes(f));
-  pts -= flags.length * 18;
+  pts -= flags.length * 15;
+  if (stops.length) pts = Math.min(pts, 25);
   pts = Math.max(5, Math.min(99, Math.round(pts)));
-  const verdict = pts >= 70 ? "hot" : pts >= 45 ? "ok" : "low";
-  return { score: pts, verdict, hits: [...new Set(hits)].slice(0, 8), flags };
+  const verdict = stops.length ? "stop" : pts >= 70 ? "hot" : pts >= 45 ? "ok" : "low";
+  return { score: pts, verdict, hits: [...new Set(hits)].slice(0, 8), flags, stops, cats, budget: b };
 }
 
 function estimate(job) {
   const t = `${job.title || ""} ${job.description || ""}`.toLowerCase();
-  const num = parseBudget(job.budget);
-  const isWeb = anyHit(t, ["лендинг", "landing", "сайт", "web", "website", "веб"]);
-  const isBot = anyHit(t, ["бот", "telegram", "телеграм", "bot", "whatsapp"]);
-  const isParse = anyHit(t, ["парсинг", "scraping", "автоматизац"]);
-  const isAI = anyHit(t, ["ai", "gpt", "ии", "llm", "chatgpt"]);
-  const isDesign = anyHit(t, ["дизайн", "design", "figma"]);
-  const isPres = anyHit(t, ["презентац", "presentation"]);
+  const p = state.profile;
+  const b = parseBudget(job.budget) || parseBudget((job.description || "").slice(0, 1200));
+  const isWeb = anyWord(t, ["лендинг", "landing", "сайт", "web", "website", "веб", "wordpress", "tilda"]);
+  const isBot = anyWord(t, ["бот", "telegram", "телеграм", "bot", "whatsapp"]);
+  const isParse = anyWord(t, ["парсинг", "парсер", "scraping", "автоматизац", "automation", "excel", "таблиц"]);
+  const isAI = anyWord(t, ["ai", "gpt", "ии", "llm", "chatgpt", "нейросет"]);
+  const isDesign = anyWord(t, ["дизайн", "design", "figma", "логотип", "logo"]);
+  const isTexts = anyWord(t, ["текст", "статья", "seo", "копирайт", "copywriting"]);
 
   let price;
-  if (num) price = job.budget;
-  else {
+  if (b) {
+    const cheapUsd = (Number(p.rate) || 15) * 2.5;
+    const cheap = cheapUsd / (RATES[b.currency] || 1);
+    const high = Math.max(b.amount * 0.95, cheap);
+    const low = Math.min(Math.max(b.amount * 0.7, cheap), high);
+    price = low >= high ? `от ${Math.round(low)} ${b.currency}` : `${Math.round(low)}–${Math.round(high)} ${b.currency}`;
+  } else {
     let base = 80;
     if (isWeb) base = 300;
     if (isBot) base = 200;
     if (isParse) base = 150;
     if (isAI) base = 400;
     if (isDesign) base = 120;
-    if (isPres) base = 80;
-    price = `${base}–${base * 2} USD`;
+    if (isTexts) base = 80;
+    price = `от ${base} USD (оценка)`;
   }
   let days = 5;
-  if (anyHit(t, ["срочно", "asap"])) days = 2;
-  if (isAI || anyHit(t, ["интеграц"])) days = Math.max(days, 10);
+  if (anyWord(t, ["срочно", "asap"])) days = 2;
+  if (isAI || anyWord(t, ["интеграц"])) days = Math.max(days, 10);
   if (isWeb) days = Math.max(days, 7);
   const timeline = `${Math.max(2, days - 2)}–${days + 3} дней`;
 
-  const risks = [...new Set(FLAGS.filter((f) => t.includes(f)))];
-  if (!num) risks.push("бюджет не указан");
-  if (anyHit(t, ["срочно", "asap"])) risks.push("сжатые сроки");
-  if (anyHit(t, ["дёшево", "дешево", "cheap"])) risks.push("просят дёшево");
+  const flags = FLAGS.filter((f) => t.includes(f));
+  const risks = [...new Set([...flags, ...stopHits(t).map((s) => "стоп-тема: " + s)])];
+  if (!b) risks.push("бюджет не указан");
+  if (anyWord(t, ["срочно", "asap"])) risks.push("сжатые сроки");
+  if (anyWord(t, ["дёшево", "дешево", "cheap"])) risks.push("просят дёшево");
 
   const q = [];
-  if (isDesign) q.push("Есть ли макет в Figma?");
+  if (isDesign) q.push("Есть ли макет в Figma или примеры, что нравится?");
   if (isBot) q.push("Какая платформа и нужна ли оплата в боте?");
   if (isParse) q.push("Какие сайты и как часто собирать данные?");
   if (isAI) q.push("Есть ли база знаний и какой объём запросов?");
-  if (anyHit(t, ["excel", "таблиц", "sheets"])) q.push("Какие поля и формат выгрузки нужны?");
-  q.push("Какие критерии готовности и дедлайн?");
-  return { price, timeline, risks, questions: q.slice(0, 4) };
+  if (isWeb) q.push("Есть ли тексты, дизайн и хостинг для сайта?");
+  q.push("Какие критерии готовности и какой срок?");
+  return { price, timeline, risks, questions: q.slice(0, 4), budget: b };
 }
 
 /* ---------------- отклик ---------------- */
-const isRu = (t) => /[а-яё]/i.test(t || "");
+const isRu = (t) => /[а-яёіїєґ]/i.test(t || "");
 function generateProposal(job) {
+  const p = state.profile;
   const ru = isRu(`${job.title} ${job.description}`);
-  const price = job.budget || (ru ? "по договорённости" : "to be discussed");
-  const hits = (job.scoreDetail && job.scoreDetail.hits) || [];
-  const focus = hits.length ? (ru ? `Ключевое: ${hits.join(", ")}.` : `Focus: ${hits.join(", ")}.`) : "";
-  if (ru) {
-    return `Здравствуйте!\n\nГотов взяться за «${job.title}». ${focus}\n\nПлан:\n1) Уточню детали и критерии готовности.\n2) Сделаю первую версию и покажу.\n3) Доведу по правкам и сдам с инструкцией.\n\nСрок: 3–5 дней. Стоимость: ${price}.\n\nГотов начать сегодня — напишите, пришлю уточняющие вопросы.`;
-  }
-  return `Hi! I can take "${job.title}". ${focus}\n\nPlan:\n1) Clarify details and acceptance criteria.\n2) Deliver a first version for review.\n3) Refine and hand off with docs.\n\nTimeline: 3–5 days. Price: ${price}.\n\nReady to start today — happy to send a few clarifying questions.`;
-}
-
-function agentPrompt(job) {
-  return `Заказ с фриланс-площадки. Проанализируй и напиши готовый отклик клиенту.\n\nЗаголовок: ${job.title}\nБюджет: ${job.budget || "—"}\nОписание:\n${job.description || "—"}\n\nДай: 1) анализ и риски, 2) цену и срок, 3) готовый отклик клиенту на его языке.`;
-}
-
-/* ---------------- действия ---------------- */
-function addJob(data) {
-  const job = { id: uid(), title: data.title, description: data.description || "",
-    budget: data.budget || "", createdAt: nowISO() };
-  job.scoreDetail = scoreJob(job);
-  job.score = job.scoreDetail.score;
-  job.verdict = job.scoreDetail.verdict;
-  state.jobs.unshift(job);
-  save(); renderJobs(); renderStats();
-  return job;
-}
-
-function addFromText(text) {
-  const lines = text.split(/\n+/).map((s) => s.trim()).filter(Boolean);
-  const title = (lines[0] || "Заказ").slice(0, 90);
-  const m = text.match(/(\$|€|₽|usd|eur|руб|rub)\s?\d[\d\s.,]*|\d[\d\s.,]*\s?(\$|€|₽|usd|eur|руб|rub)/i);
-  const budget = m ? m[0].replace(/\s+/g, " ").trim() : "";
-  const job = addJob({ title, budget, description: text });
-  $("#quick-text").value = "";
-  toast("Заказ добавлен и оценён");
-  openAnalysis(job);
-}
-
-function deleteJob(id) {
-  state.jobs = state.jobs.filter((j) => j.id !== id);
-  state.proposals = state.proposals.filter((p) => p.jobId !== id);
-  save(); renderJobs(); renderProposals(); renderStats();
-}
-
-function saveProposal(job, body) {
-  state.proposals.unshift({ id: uid(), jobId: job ? job.id : null,
-    title: job ? job.title : "Заказ", price: job ? (job.budget || "—") : "—",
-    body, createdAt: nowISO() });
-  save(); renderProposals(); renderStats();
-  toast("Отклик сохранён");
-}
-
-/* ---------------- модалки ---------------- */
-function openAnalysis(job) {
-  const d = job.scoreDetail || scoreJob(job);
   const a = estimate(job);
-  const tmpl = generateProposal(job);
-  openModal("Анализ заказа", `
-    <div class="card-meta">Рейтинг: <b>${d.score}/100</b> · ${verdictRu(d.verdict)}</div>
-    <p><b>Цена:</b> ${esc(a.price)} &nbsp;·&nbsp; <b>Срок:</b> ${esc(a.timeline)}</p>
-    ${a.risks.length ? `<p><b>Риски:</b> ${a.risks.map(esc).join(", ")}</p>` : ""}
-    <p><b>Уточнить у клиента:</b></p>
-    <ul>${a.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
-    <p><b>Шаблон отклика:</b></p>
-    <div class="proposal-body">${esc(tmpl)}</div>
-  `, `<button class="btn btn-accent" id="an-agent">📋 Задание для агента</button>
-      <button class="btn btn-ghost" id="an-tmpl">✍ Сохранить шаблон</button>`);
-  $("#an-agent").onclick = () => copyText(agentPrompt(job), "Задание скопировано — вставь в чат с агентом");
-  $("#an-tmpl").onclick = () => { saveProposal(job, tmpl); closeModal(); showTab("proposals"); };
-}
+  const links = [p.portfolio && `Портфолио: ${p.portfolio}`, p.kwork && `Kwork: ${p.kwork}`].filter(Boolean).join("\n");
+  const sig = `${p.name}${p.city ? ", " + p.city : ""}${p.email ? "\n" + p.email : ""}`;
+  if (ru) {
+    return `Здравствуйте! Готов взяться за «${job.title}».
 
-function openReply(job) {
-  openModal("Вставить ответ агента", `
-    <p class="muted">Скопируй задание, отправь агенту в чат, а его ответ вставь сюда.</p>
-    <textarea id="agent-reply" class="search" style="width:100%;min-height:160px;resize:vertical"
-      placeholder="Вставь сюда готовый отклик от агента…"></textarea>
-  `, `<button class="btn btn-accent" id="reply-save">Сохранить отклик</button>`);
-  $("#reply-save").onclick = () => {
-    const body = $("#agent-reply").value.trim();
-    if (!body) { toast("Пусто"); return; }
-    saveProposal(job, body); closeModal(); showTab("proposals");
-  };
-}
+Как сделаю:
+1) Уточню детали и критерии готовности, зафиксируем объём и цену.
+2) Сделаю первую версию и покажу — правки по ходу.
+3) Сдам с короткой инструкцией.
 
-function openHandoff(p) {
-  openModal("Сдать работу", `
-    <p class="muted">Что сделано и ссылка на результат — уйдёт клиенту.</p>
-    <textarea id="ho-text" class="search" style="width:100%;min-height:130px;resize:vertical"
-      placeholder="Готово: …\nСсылка: …"></textarea>
-  `, `<button class="btn btn-accent" id="ho-send">📤 Отправить клиенту</button>`);
-  $("#ho-send").onclick = () => {
-    const t = $("#ho-text").value.trim() || "Работа готова, отправляю результат.";
-    shareText(`Здравствуйте! Работа по «${p.title}» готова.\n\n${t}`);
-  };
-}
+Цена: ${a.price}. Срок: ${a.timeline}.
+${links ? links + "\n" : ""}
+Подскажите, какой результат для вас главный в первую очередь?
 
-/* ---------------- буфер/поделиться ---------------- */
-async function copyText(text, msg) {
-  try { await navigator.clipboard.writeText(text); toast(msg || "Скопировано"); }
-  catch (e) { toast("Не удалось скопировать"); }
-}
-async function shareText(text) {
-  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { /* отмена */ } }
-  copyText(text, "Скопировано — вставь клиенту");
-}
-
-/* ---------------- рендер ---------------- */
-function scoreClass(v) { return v === "hot" ? "score-hi" : v === "ok" ? "score-mid" : "score-lo"; }
-function verdictRu(v) { return v === "hot" ? "брать" : v === "ok" ? "можно" : "риск"; }
-
-function renderStats() {
-  $("#stats").innerHTML = `
-    <div class="stat"><div class="stat-val">${state.jobs.length}</div><div class="stat-lbl">заказов</div></div>
-    <div class="stat"><div class="stat-val">${state.proposals.length}</div><div class="stat-lbl">откликов</div></div>
-    <div class="stat"><div class="stat-val">50</div><div class="stat-lbl">скиллов</div></div>`;
-}
-
-function renderJobs() {
-  const list = $("#jobs-list");
-  if (!state.jobs.length) {
-    list.innerHTML = `<div class="empty">Вставь реальный заказ в поле сверху и нажми «Добавить и проанализировать».</div>`;
-    return;
+${sig}`;
   }
-  const sorted = [...state.jobs].sort((a, b) => (b.score || 0) - (a.score || 0));
-  list.innerHTML = sorted.map((j) => {
-    const d = j.scoreDetail || scoreJob(j);
-    const chips = d.hits.slice(0, 5).map((h) => `<span class="chip">${esc(h)}</span>`).join("") +
-      d.flags.map((f) => `<span class="chip chip-flag">⚠ ${esc(f)}</span>`).join("");
-    return `<div class="card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">${esc(j.title)}</div>
-          <div class="card-meta">${j.budget ? esc(j.budget) : "бюджет не указан"}</div>
-        </div>
-        <div class="score ${scoreClass(d.verdict)}">${d.score}<br><small>${verdictRu(d.verdict)}</small></div>
-      </div>
-      ${j.description ? `<div class="card-desc">${esc(j.description.slice(0, 400))}</div>` : ""}
-      ${chips ? `<div class="chips">${chips}</div>` : ""}
-      <div class="card-actions">
-        <button class="btn btn-accent btn-sm" data-act="an" data-id="${j.id}">🤖 Анализ</button>
-        <button class="btn btn-ghost btn-sm" data-act="agent" data-id="${j.id}">📋 Агенту</button>
-        <button class="btn btn-ghost btn-sm" data-act="reply" data-id="${j.id}">📥 Ответ</button>
-        <button class="btn btn-ghost btn-sm" data-act="send" data-id="${j.id}">📤 Отправить</button>
-        <button class="btn btn-danger btn-sm" data-act="del" data-id="${j.id}">Удалить</button>
-      </div>
-    </div>`;
-  }).join("");
+  return `Hi! I can take "${job.title}".
+
+How I'll deliver:
+1) Confirm the details and acceptance criteria; agree on scope and price.
+2) Build a first working version and share it for review.
+3) Refine and hand off with a short guide.
+
+Price: ${a.price}. Timeline: ${a.timeline}.
+${links ? links + "\n" : ""}
+What is the most important outcome for you?
+
+${p.name}${p.city ? ", " + p.city : ""}${p.email ? "\n" + p.email : ""}`;
 }
 
-function renderProposals() {
-  const list = $("#proposals-list");
-  if (!state.proposals.length) {
-    list.innerHTML = `<div class="empty">Откликов пока нет. Сгенерируй шаблон или вставь ответ агента.</div>`;
-    return;
-  }
-  list.innerHTML = state.proposals.map((p) => `<div class="card">
-    <div class="card-head">
-      <div class="card-title">${esc(p.title)}</div>
-      <div class="card-meta">${esc(p.price)}</div>
-    </div>
-    <div class="proposal-body">${esc(p.body)}</div>
-    <div class="card-actions">
-      <button class="btn btn-accent btn-sm" data-act="send" data-id="${p.id}">📤 Отправить клиенту</button>
-      <button class="btn btn-ghost btn-sm" data-act="handoff" data-id="${p.id}">🚀 Сдать работу</button>
-      <button class="btn btn-ghost btn-sm" data-act="copy" data-id="${p.id}">Копировать</button>
-      <button class="btn btn-danger btn-sm" data-act="del" data-id="${p.id}">Удалить</button>
-    </div>
-  </div>`).join("");
+/* ---------------- задания для ИИ-исполнителя (Freebuff) ---------------- */
+function taskHeader(job) {
+  const p = state.profile;
+  const b = parseBudget(job.budget) || parseBudget((job.description || "").slice(0, 1200));
+  const budget = job.budget ? `${job.budget}${b ? ` (≈ $${fmtUsd(b.usd)})` : ""}` : (b ? `${b.amount} ${b.currency} (≈ $${fmtUsd(b.usd)})` : "не указан");
+  return `Заказ с фриланс-площадки${job.source ? " «" + job.source + "»" : ""}.
+Ссылка: ${job.url || "—"}
+Заголовок: ${job.title}
+Бюджет: ${budget}
+Опубликован: ${job.postedAt || job.createdAt || "—"}
+
+Описание заказа (полный текст):
+${(job.description || "—").trim()}
+
+Исполнитель: ${p.name}, ${p.city}. ${p.about}
+Навыки: ${p.skills}
+Портфолио: ${p.portfolio}${p.kwork ? "\nKwork: " + p.kwork : ""}
+Ставка: ${p.rate} $/час`;
 }
 
-/* ---------------- лента (автосбор через GitHub Actions) ---------------- */
-let feed = { updated: null, items: [] };
-let feedLang = "all";
-let feedLimit = 40;
+function proposalPrompt(job) {
+  return `${taskHeader(job)}
 
-function detectLang(text) {
-  const t = String(text || "");
-  const cyr = (t.match(/[а-яёіїєґ]/gi) || []).length;
-  const lat = (t.match(/[a-z]/gi) || []).length;
-  if (!cyr && !lat) return "other";
-  return cyr >= (cyr + lat) * 0.25 ? "ru" : "en";
-}
-function langRank(l) { return l === "ru" ? 0 : l === "en" ? 1 : 2; }
-function langBadge(l) { return l === "ru" ? "RU" : l === "en" ? "EN" : "··"; }
+Что нужно от тебя:
+1. Коротко разбери заказ: подходит ли он, какие риски, что уточнить у клиента.
+2. Напиши готовый отклик клиенту на языке заказа. Требования: 5–8 строк, без воды и лести; первая строка — по сути задачи; затем 2–3 пункта «как сделаю»; цена и срок; один вопрос клиенту; ссылка на портфолио. Не выдумывай опыт и кейсы, которых нет.
+3. Отдельным блоком дай 3 вопроса клиенту, если данных мало.
 
-async function loadFeed(force) {
-  const meta = $("#feed-meta");
-  if (meta) meta.textContent = "Загрузка ленты…";
-  try {
-    const res = await fetch(`./jobs.json${force ? "?t=" + Date.now() : ""}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    feed.items = (data.items || []).map((it) => {
-      const d = scoreJob(it);
-      return { ...it, lang: it.lang || detectLang(`${it.title} ${it.description}`), scoreDetail: d, score: d.score, verdict: d.verdict };
-    });
-    feed.updated = data.updated || null;
-    feedLimit = 40;
-    renderFeed();
-  } catch (e) {
-    if (meta) meta.textContent = "Лента не собрана. Запусти Actions → pages → Run workflow.";
-    const list = $("#feed-list");
-    if (list) list.innerHTML = `<div class="empty">Лента появится после первого запуска GitHub Actions (или подожди пару минут).</div>`;
-  }
+Отклик должен быть готов к копированию и отправке.`;
 }
 
-function renderFeed() {
-  const meta = $("#feed-meta");
-  const ruN = feed.items.filter((x) => x.lang === "ru").length;
-  const enN = feed.items.filter((x) => x.lang === "en").length;
-  if (meta) {
-    const when = feed.updated ? new Date(feed.updated).toLocaleString() : "—";
-    meta.textContent = `Обновлено: ${when} · ${feed.items.length} заказов · RU ${ruN} / EN ${enN}`;
-  }
-  const q = (($("#feed-search") && $("#feed-search").value) || "").toLowerCase();
-  const items = feed.items
-    .filter((it) => feedLang === "all" || it.lang === feedLang)
-    .filter((it) => !q || (it.title + " " + it.description + " " + (it.tags || []).join(" ") + " " + it.source).toLowerCase().includes(q))
-    .sort((a, b) => langRank(a.lang) - langRank(b.lang) || b.score - a.score);
-  const list = $("#feed-list");
-  if (!list) return;
-  if (!items.length) {
-    list.innerHTML = `<div class="empty">Ничего не найдено.</div>`;
-    return;
-  }
-  const shown = items.slice(0, feedLimit);
-  const more = items.length > shown.length
-    ? `<div style="text-align:center;margin-top:12px"><button class="btn btn-ghost" data-act="more">Показать ещё (${items.length - shown.length})</button></div>`
-    : "";
-  list.innerHTML = shown.map((it) => {
-    const chips = (it.tags || []).slice(0, 6).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
-    const inWork = state.jobs.some((j) => j.url && j.url === it.url);
-    return `<div class="card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">${esc(it.title)}</div>
-          <div class="card-meta"><span class="badge">${esc(it.source)}</span> · <span class="badge">${langBadge(it.lang)}</span>${it.budget ? " · " + esc(it.budget) : ""}</div>
-        </div>
-        <div class="score ${scoreClass(it.verdict)}">${it.score}<br><small>${verdictRu(it.verdict)}</small></div>
-      </div>
-      ${it.description ? `<div class="card-desc">${esc(it.description.slice(0, 320))}</div>` : ""}
-      ${chips ? `<div class="chips">${chips}</div>` : ""}
-      <div class="card-actions">
-        <button class="btn btn-accent btn-sm" data-act="take" data-id="${it.id}">${inWork ? "✓ В работе" : "➕ В работу"}</button>
-        <button class="btn btn-ghost btn-sm" data-act="agent" data-id="${it.id}">📋 Агенту</button>
-        <a class="btn btn-ghost btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener">Открыть</a>
-      </div>
-    </div>`;
-  }).join("") + more;
+function workPrompt(job) {
+  return `${taskHeader(job)}
+
+Клиент согласился, заказ мой. Сделай работу полностью и подготовь сдачу:
+1. Разбери задачу и риски, если данных не хватает — напиши, что уточнить.
+2. Сделай результат целиком: код, сайт, бот, парсер, текст, таблица, документ — что нужно по заказу.
+3. Проверь результат по критериям задачи.
+4. Дай: готовые файлы (или ссылку), короткую инструкцию для клиента и готовый текст сообщения при сдаче.`;
 }
 
-const SOURCES = [
-  { name: "Freelancehunt", url: "https://freelancehunt.com/projects", note: "RU/UA, много цифровых задач" },
-  { name: "Kwork", url: "https://kwork.ru/projects", note: "RU, заказы на кворки" },
-  { name: "FL.ru", url: "https://www.fl.ru/projects/", note: "RU, классика фриланса" },
-  { name: "Habr Freelance", url: "https://freelance.habr.com/tasks", note: "RU, IT-задачи" },
-  { name: "Upwork", url: "https://www.upwork.com/nx/find-work/", note: "EN, мировые заказы" },
-  { name: "We Work Remotely", url: "https://weworkremotely.com/", note: "EN, удалёнка/IT" },
-];
-function renderSources() {
-  $("#sources-list").innerHTML = SOURCES.map((s) => `<div class="card">
-    <div class="card-head">
-      <div>
-        <div class="card-title">${esc(s.name)}</div>
-        <div class="card-meta">${esc(s.note)}</div>
-      </div>
-    </div>
-    <div class="card-actions">
-      <a class="btn btn-accent btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">Открыть</a>
-    </div>
-  </div>`).join("");
+function followUpPrompt(job) {
+  return `Заказ: «${job.title}» (${job.url || "ссылка не указана"}).
+Я отправил отклик ${job.sentAt ? new Date(job.sentAt).toLocaleDateString("ru-RU") : "ранее"}, ответа пока нет.
+Напиши короткое вежливое напоминание клиенту (2–4 строки) на языке заказа: напомни о себе, задай один полезный вопрос по задаче, без давления. Подпиши: ${state.profile.name}.`;
 }
-
-let catalog = [];
-async function loadCatalog() {
-  try { catalog = await (await fetch("./catalog.json")).json(); } catch (e) { catalog = []; }
-  renderSkills();
-}
-function renderSkills() {
-  const q = ($("#skill-search").value || "").toLowerCase();
-  const items = catalog.filter((c) =>
-    !q || (c.name + " " + c.category + " " + c.description).toLowerCase().includes(q));
-  $("#skills-count").textContent = `${items.length} из ${catalog.length}`;
-  $("#skills-list").innerHTML = items.map((c) => `<div class="skill">
-    <div class="skill-num">${c.id}</div>
-    <div>
-      <div class="skill-name">${esc(c.name)}</div>
-      <div class="skill-cat">${esc(c.category)}</div>
-      <div class="skill-desc">${esc(c.description)}</div>
-    </div>
-  </div>`).join("");
-}
-
-/* ---------------- UI ---------------- */
-function showTab(name) {
-  $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
-  $$(".view").forEach((v) => v.classList.toggle("hidden", v.id !== `view-${name}`));
-}
-function toast(msg) {
-  const t = $("#toast");
-  t.textContent = msg; t.classList.remove("hidden");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), 2200);
-}
-function openModal(title, bodyHtml, footHtml) {
-  $("#modal-title").textContent = title;
-  $("#modal-body").innerHTML = bodyHtml;
-  $("#modal-foot").innerHTML = footHtml || "";
-  $("#modal").classList.remove("hidden");
-}
-function closeModal() { $("#modal").classList.add("hidden"); }
-
-/* ---------------- события ---------------- */
-$("#btn-analyze").onclick = () => {
-  const text = $("#quick-text").value.trim();
-  if (!text) { toast("Вставь заказ"); return; }
-  addFromText(text);
-};
-$("#add-job-form").onsubmit = (e) => {
-  e.preventDefault();
-  const f = e.target;
-  addJob({ title: f.title.value.trim(), budget: f.budget.value.trim(), description: f.description.value.trim() });
-  f.reset();
-};
-$("#modal-close").onclick = closeModal;
-$("#tabs").addEventListener("click", (e) => {
-  const t = e.target.closest(".tab"); if (t) showTab(t.dataset.tab);
-});
-$("#jobs-list").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const j = state.jobs.find((x) => x.id === b.dataset.id);
-  if (!j) return;
-  if (b.dataset.act === "an") openAnalysis(j);
-  if (b.dataset.act === "agent") copyText(agentPrompt(j), "Задание скопировано — вставь в чат с агентом");
-  if (b.dataset.act === "reply") openReply(j);
-  if (b.dataset.act === "send") {
-    const p = state.proposals.find((x) => x.jobId === j.id);
-    shareText(p ? p.body : generateProposal(j));
-  }
-  if (b.dataset.act === "del") deleteJob(j.id);
-});
-$("#proposals-list").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const p = state.proposals.find((x) => x.id === b.dataset.id);
-  if (!p) return;
-  if (b.dataset.act === "send") shareText(p.body);
-  if (b.dataset.act === "handoff") openHandoff(p);
-  if (b.dataset.act === "copy") copyText(p.body);
-  if (b.dataset.act === "del") {
-    state.proposals = state.proposals.filter((x) => x.id !== b.dataset.id);
-    save(); renderProposals(); renderStats();
-  }
-});
-$("#skill-search").addEventListener("input", renderSkills);
-$("#btn-feed-refresh").onclick = () => loadFeed(true);
-$("#feed-lang-filter").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-lang]"); if (!b) return;
-  feedLang = b.dataset.lang;
-  feedLimit = 40;
-  $$("#feed-lang-filter button").forEach((x) => {
-    const on = x.dataset.lang === feedLang;
-    x.classList.toggle("btn-accent", on);
-    x.classList.toggle("btn-ghost", !on);
-  });
-  renderFeed();
-});
-$("#feed-search").addEventListener("input", () => { feedLimit = 40; renderFeed(); });
-$("#feed-list").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  if (b.dataset.act === "more") { feedLimit += 40; renderFeed(); return; }
-  const it = feed.items.find((x) => x.id === b.dataset.id);
-  if (!it) return;
-  if (b.dataset.act === "take") {
-    if (state.jobs.some((j) => j.url === it.url)) { toast("Уже в работе"); return; }
-    const job = addJob({ title: it.title, budget: it.budget, description: it.description });
-    job.url = it.url; save();
-    renderFeed(); openAnalysis(job); showTab("jobs");
-  }
-  if (b.dataset.act === "agent") copyText(agentPrompt(it), "Задание скопировано — вставь в чат с агентом");
-});
-
-/* PWA */
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=8").catch(() => {}));
-}
-let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault(); deferredPrompt = e;
-  const b = $("#btn-install"); if (b) b.hidden = false;
-});
-$("#btn-install").onclick = async () => {
-  if (!deferredPrompt) { toast("Меню браузера → «Установить приложение»"); return; }
-  deferredPrompt.prompt(); await deferredPrompt.userChoice;
-  deferredPrompt = null; $("#btn-install").hidden = true;
-};
-
-/* init */
-load();
-renderStats(); renderJobs(); renderProposals(); renderSources();
-loadCatalog();
-loadFeed();

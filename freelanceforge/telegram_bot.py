@@ -11,13 +11,11 @@ Long-polling, без вебхуков и белого IP. Запуск:
 
 from __future__ import annotations
 
-import json
 import time
 
 import httpx
 
-from . import db, ingestion, notify, proposals, scoring, seeds
-from .agent_bridge import bridge
+from . import autopilot, db, ingestion, notify
 from .config import settings
 from .llm import llm
 
@@ -52,16 +50,15 @@ def _stats_text() -> str:
     jobs = n("SELECT COUNT(*) FROM jobs")
     props = n("SELECT COUNT(*) FROM proposals")
     proj = n("SELECT COUNT(*) FROM projects")
-    done = n("SELECT COUNT(*) FROM projects WHERE status = 'done'")
+    done = n("SELECT COUNT(*) FROM projects WHERE status IN ('done','paid','delivered')")
     llm_state = "онлайн" if llm.online else "эвристики"
-    oh_state = "подключён" if bridge.configured else "офлайн"
     return (
         f"📊 Заказы: {jobs}\n"
         f"✍ Предложения: {props}\n"
         f"📁 Проекты: {proj}\n"
         f"✅ Завершено: {done}\n"
         f"🧠 LLM: {llm_state}\n"
-        f"🔌 OpenHands: {oh_state}"
+        "🤖 Исполнитель: чат Freebuff (кнопка «Задание»)"
     )
 
 
@@ -73,34 +70,6 @@ def _top_jobs_text(limit: int = 5) -> str:
         f"• {r['title'][:60]} — ⭐{round(r['score'] or 0)}/100, {r['budget'] or '—'}"
         for r in rows
     )
-
-
-def _run_autopilot(top_n: int = 5) -> dict:
-    """Сбор → оценка → предложения без FastAPI (лёгкий путь для Termux)."""
-    st = ingestion.ingest()
-    new_rows = db.query("SELECT * FROM jobs WHERE status = 'new'")
-    for row in new_rows:
-        job = db.row_to_dict(row)
-        d = scoring.score_job(job)
-        db.execute(
-            "UPDATE jobs SET score = ?, score_json = ?, status = 'scored' WHERE id = ?",
-            (d["score"], json.dumps(d, ensure_ascii=False), job["id"]),
-        )
-    cand = db.query(
-        "SELECT * FROM jobs WHERE status = 'scored' AND score >= 45 "
-        "ORDER BY score DESC LIMIT ?", (top_n,))
-    made = 0
-    for row in cand:
-        job = db.row_to_dict(row)
-        p = proposals.generate_proposal(job)
-        db.execute(
-            "INSERT INTO proposals (job_id, body, price, tone, status, created_at) "
-            "VALUES (?,?,?,?,?,?)",
-            (job["id"], p["body"], p["price"], p["tone"], "draft", db.now()),
-        )
-        db.execute("UPDATE jobs SET status = 'proposal_sent' WHERE id = ?", (job["id"],))
-        made += 1
-    return {"new_jobs": st.get("new_jobs", 0), "scored": len(new_rows), "proposals": made}
 
 
 def _chat_reply(text: str) -> str:
@@ -158,7 +127,7 @@ def handle(message: dict) -> None:
     elif cmd == "/autopilot":
         _reply(chat_id, "⚡ Запускаю автопилот…")
         try:
-            res = _run_autopilot(top_n=5)
+            res = autopilot.run(top_n=5)
             _reply(chat_id, (
                 f"Автопилот готов:\nсобрано {res['new_jobs']}, "
                 f"оценено {res['scored']}, предложений {res['proposals']}."))

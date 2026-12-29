@@ -1,30 +1,30 @@
 """Сбор заказов: RSS-ленты фриланс-площадок + ручное добавление.
 
-RSS — бесплатный и легальный способ получать свежие заказы без API-ключей и
-без нарушения правил площадок. Если лента недоступна — просто пропускаем её.
+Только разовые заказы (gigs): Freelancehunt, Freelance.ua, Freelancer.com.
+Свежие (до 4 дней) и без стоп-тем. Если лента недоступна — пропускаем её.
 """
 
 from __future__ import annotations
 
+import hashlib
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
 import httpx
 
-from . import db
+from . import db, rules
 
-# Публичные RSS-ленты. Список можно менять в настройках/через .env.
+# Публичные RSS-ленты с разовыми заказами.
 FEEDS: list[dict] = [
-    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "category": "all"},
-    {"name": "Freelancehunt", "url": "https://freelancehunt.com/rss", "category": "all"},
-    {"name": "FL.ru", "url": "https://www.fl.ru/rss/all.xml", "category": "ru"},
-    {"name": "Habr Career", "url": "https://career.habr.com/vacancies/rss?type=all", "category": "ru"},
-    {"name": "WeWorkRemotely", "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss", "category": "dev"},
-    {"name": "RemoteOK", "url": "https://remoteok.com/remote-jobs.rss", "category": "dev"},
+    {"name": "Freelancehunt", "url": "https://freelancehunt.com/projects.rss", "category": "ru"},
+    {"name": "Freelance.ua", "url": "https://freelance.ua/orders/rss", "category": "ru"},
+    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "category": "en"},
 ]
 
-_UA = {"User-Agent": "FreelanceForge/1.0 (+self-hosted freelance automation)"}
+MAX_AGE_DAYS = 4.0
+_UA = {"User-Agent": "Mozilla/5.0 (compatible; FreelanceForgeBot/1.0; "
+                     "+https://github.com/r1aven15/freelanceforge)"}
 
 
 def _strip_html(text: str) -> str:
@@ -34,11 +34,10 @@ def _strip_html(text: str) -> str:
 
 
 def _extract_budget(text: str) -> str:
-    m = re.search(r"(?:budget|бюджет|price|цена)[^.\n]{0,40}?([\$€₽]?\s?\d[\d,.\s]*\s?(?:USD|EUR|RUB|₽|\$|€|k)?)", text, re.I)
-    if m:
-        return m.group(0)[:60].strip()
-    m2 = re.search(r"([\$€₽]\s?\d[\d,.\s]*|\d[\d,.\s]*\s?(?:USD|EUR|RUB|₽))", text)
-    return m2.group(0).strip() if m2 else ""
+    m = re.search(
+        r"([$€£₽₹₴]\s?\d[\d\s.,]*|\d[\d\s.,]*\s?(?:USD|EUR|GBP|RUB|UAH|KZT|BYN|PLN|CZK|CAD|AUD|руб|грн|₸|₴|zł|zl))",
+        text, re.I)
+    return m.group(0).strip() if m else ""
 
 
 def _parse_feed(content: bytes) -> list[dict]:
@@ -48,15 +47,13 @@ def _parse_feed(content: bytes) -> list[dict]:
 
         parsed = feedparser.parse(content)
         for e in parsed.entries:
-            entries.append(
-                {
-                    "title": e.get("title", ""),
-                    "link": e.get("link", ""),
-                    "summary": e.get("summary", "") or e.get("description", ""),
-                    "published": e.get("published", "") or e.get("updated", ""),
-                    "id": e.get("id", ""),
-                }
-            )
+            entries.append({
+                "title": e.get("title", ""),
+                "link": e.get("link", ""),
+                "summary": e.get("summary", "") or e.get("description", ""),
+                "published": e.get("published", "") or e.get("updated", ""),
+                "id": e.get("id", ""),
+            })
         if entries:
             return entries
     except Exception:  # noqa: BLE001
@@ -67,30 +64,29 @@ def _parse_feed(content: bytes) -> list[dict]:
         root = ET.fromstring(content)
     except ET.ParseError:
         return entries
-    ns = {"atom": "http://www.w3.org/2005/Atom"}
     for item in root.iter():
         tag = item.tag.split("}")[-1]
         if tag not in ("item", "entry"):
             continue
+
         def _find(name: str) -> str:
             for child in item:
                 if child.tag.split("}")[-1] == name:
                     return (child.text or "").strip()
             return ""
+
         link = _find("link")
         if not link:
             for child in item:
                 if child.tag.split("}")[-1] == "link":
                     link = child.attrib.get("href", "")
-        entries.append(
-            {
-                "title": _find("title"),
-                "link": link,
-                "summary": _find("description") or _find("summary") or _find("content"),
-                "published": _find("pubDate") or _find("published") or _find("updated"),
-                "id": _find("guid") or _find("id") or link,
-            }
-        )
+        entries.append({
+            "title": _find("title"),
+            "link": link,
+            "summary": _find("description") or _find("summary") or _find("content"),
+            "published": _find("pubDate") or _find("published") or _find("updated"),
+            "id": _find("guid") or _find("id") or link,
+        })
     return entries
 
 
@@ -105,8 +101,8 @@ def _normalize(entry: dict, source: str, category: str) -> dict | None:
         "external_id": (entry.get("id") or url)[:200],
         "url": url,
         "title": title[:300],
-        "description": desc[:5000],
-        "budget": _extract_budget(desc),
+        "description": desc[:4000],
+        "budget": _extract_budget(f"{title} {desc}"),
         "category": category,
         "posted_at": (entry.get("published") or "")[:40],
         "raw": str(entry)[:4000],
@@ -114,7 +110,7 @@ def _normalize(entry: dict, source: str, category: str) -> dict | None:
 
 
 def insert_job(job: dict) -> bool:
-    """True, если вакансия новая."""
+    """True, если заказ новый."""
     if not job.get("url"):
         return False
     try:
@@ -134,7 +130,8 @@ def insert_job(job: dict) -> bool:
 
 def ingest(feeds: list[dict] | None = None) -> dict:
     feeds = feeds if feeds is not None else FEEDS
-    stats = {"feeds": 0, "ok": 0, "failed": 0, "new_jobs": 0, "errors": []}
+    stats = {"feeds": 0, "ok": 0, "failed": 0, "skipped_stop": 0, "skipped_old": 0,
+             "new_jobs": 0, "errors": []}
     with httpx.Client(timeout=25, headers=_UA, follow_redirects=True) as client:
         for feed in feeds:
             stats["feeds"] += 1
@@ -145,7 +142,17 @@ def ingest(feeds: list[dict] | None = None) -> dict:
                 new = 0
                 for e in entries:
                     job = _normalize(e, feed["name"], feed.get("category", "all"))
-                    if job and insert_job(job):
+                    if not job:
+                        continue
+                    text = f"{job['title']} {job['description']}"
+                    age = rules.age_days(job["posted_at"])
+                    if age is not None and age > MAX_AGE_DAYS:
+                        stats["skipped_old"] += 1
+                        continue
+                    if rules.stop_hits(text):
+                        stats["skipped_stop"] += 1
+                        continue
+                    if insert_job(job):
                         new += 1
                 stats["ok"] += 1
                 stats["new_jobs"] += new
@@ -160,9 +167,10 @@ def ingest(feeds: list[dict] | None = None) -> dict:
 
 def add_manual(title: str, description: str = "", budget: str = "", url: str = "",
                source: str = "manual") -> dict | None:
-    url = url.strip() or f"manual://{db.now()}/{abs(hash(title)) % 10**8}"
+    title = title.strip()
+    url = url.strip() or f"manual://{hashlib.sha1(title.encode('utf-8')).hexdigest()[:16]}"
     job = {
-        "source": source, "external_id": url, "url": url, "title": title.strip(),
+        "source": source, "external_id": url, "url": url, "title": title,
         "description": description.strip(), "budget": budget.strip(),
         "category": "manual", "posted_at": db.now(), "raw": "",
     }

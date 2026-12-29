@@ -1,0 +1,13 @@
+{
+  "appId": "ru.freelanceforge.app",
+  "appName": "Forge",
+  "webDir": "site",
+  "server": {
+    "url": "https://r1aven15.github.io/freelanceforge/",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

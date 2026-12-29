@@ -67,6 +67,7 @@ function openAnalysis(job) {
   const a = estimate(job);
   rescore(job);
   const tmpl = generateProposal(job);
+  const needTr = isForeign(job) || !isRu(`${job.title || ""} ${job.description || ""}`);
   const shortDesc = (job.description || "").trim().length < 180;
   const flagsHtml = [
     ...d.cats.map((c) => `<span class="chip chip-cat">${esc(c)}</span>`),
@@ -82,8 +83,9 @@ function openAnalysis(job) {
     ${a.risks.length ? `<p><b>Риски:</b> ${a.risks.map(esc).join(", ")}</p>` : ""}
     <p><b>Уточнить у клиента:</b></p>
     <ul>${a.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
-    <p><b>Полный текст заказа:</b></p>
+    <p style="margin-top:12px"><b>Полный текст заказа:</b> ${needTr ? `<button class="btn btn-ghost btn-sm" id="an-translate">🌐 Перевести на русский</button>` : ""}</p>
     <div class="proposal-body" style="max-height:260px;overflow:auto">${esc(job.description || "Описание не указано.")}</div>
+    ${needTr ? `<div class="proposal-body hidden" id="an-tr" style="margin-top:6px;border-left:3px solid var(--accent);padding-left:8px"></div>` : ""}
     ${shortDesc ? `
       <p style="margin-top:12px"><b>Текст на площадке короткий.</b> Открой заказ по ссылке, скопируй описание целиком и вставь сюда — так ИИ точнее разберёт задачу:</p>
       <textarea id="an-fulltext" class="search" style="width:100%;min-height:90px;resize:vertical" placeholder="Вставь сюда полный текст заказа с площадки…"></textarea>
@@ -103,6 +105,28 @@ function openAnalysis(job) {
   $("#an-notessave").onclick = () => {
     job.notes = $("#an-notes").value.trim(); save(); renderJobs();
     toast("Заметка сохранена");
+  };
+  const trBtn = $("#an-translate");
+  if (trBtn) trBtn.onclick = async () => {
+    const out = $("#an-tr");
+    if (job.trRu) {
+      job.trRu = ""; out.classList.add("hidden"); out.textContent = "";
+      trBtn.textContent = "🌐 Перевести на русский";
+      save();
+      return;
+    }
+    trBtn.disabled = true; trBtn.textContent = "Перевожу…";
+    try {
+      const txt = `${job.title ? job.title + "\n\n" : ""}${job.description || ""}`;
+      job.trRu = await translateToRu(txt);
+      save();
+      out.textContent = job.trRu; out.classList.remove("hidden");
+      trBtn.textContent = "🌐 Скрыть перевод";
+    } catch (err) {
+      trBtn.textContent = "🌐 Перевести на русский";
+      toast("Не удалось перевести. Проверь интернет.");
+    }
+    trBtn.disabled = false;
   };
   const fullSave = $("#an-fullsave");
   if (fullSave) fullSave.onclick = () => {

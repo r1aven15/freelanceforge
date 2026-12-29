@@ -96,6 +96,7 @@ function renderProposals() {
 /* ---------------- лента (автосбор через GitHub Actions) ---------------- */
 let feed = { updated: null, items: [] };
 let feedLang = "all";
+let feedRegion = "all";
 let feedSuitable = true;
 let feedLimit = 40;
 
@@ -108,7 +109,8 @@ async function loadFeed(force) {
     const data = await res.json();
     feed.items = (data.items || []).map((it) => {
       const d = scoreJob(it);
-      return { ...it, lang: it.lang || (isRu(`${it.title} ${it.description}`) ? "ru" : "en"), scoreDetail: d, score: d.score, verdict: d.verdict };
+      const region = it.region || (isForeign(it) ? "foreign" : "ru");
+      return { ...it, region, lang: it.lang || (isRu(`${it.title} ${it.description}`) ? "ru" : "en"), scoreDetail: d, score: d.score, verdict: d.verdict };
     });
     feed.updated = data.updated || null;
     feedLimit = 40;
@@ -123,25 +125,26 @@ async function loadFeed(force) {
 function feedVisible() {
   const q = (($("#feed-search") && $("#feed-search").value) || "").toLowerCase().trim();
   return feed.items
+    .filter((it) => feedRegion === "all" || (it.region || (isForeign(it) ? "foreign" : "ru")) === feedRegion)
     .filter((it) => feedLang === "all" || it.lang === feedLang)
     .filter((it) => !feedSuitable || (it.score >= 45 && it.verdict !== "stop"))
     .filter((it) => !q || (it.title + " " + it.description + " " + (it.cats || []).join(" ") + " " + it.source).toLowerCase().includes(q))
-    .sort((a, b) => (a.lang === "ru" ? 0 : 1) - (b.lang === "ru" ? 0 : 1) || b.score - a.score);
+    .sort((a, b) => (a.region === "ru" ? 0 : 1) - (b.region === "ru" ? 0 : 1) || b.score - a.score);
 }
 
 function renderFeed() {
   const meta = $("#feed-meta");
-  const ruN = feed.items.filter((x) => x.lang === "ru").length;
-  const enN = feed.items.filter((x) => x.lang === "en").length;
+  const ruN = feed.items.filter((x) => (x.region || (isForeign(x) ? "foreign" : "ru")) === "ru").length;
+  const forN = feed.items.length - ruN;
   if (meta) {
     const when = feed.updated ? new Date(feed.updated).toLocaleString("ru-RU") : "—";
-    meta.textContent = `Обновлено: ${when} · ${feed.items.length} заказов · RU ${ruN} / EN ${enN}`;
+    meta.textContent = `Обновлено: ${when} · ${feed.items.length} заказов · 🇷🇺 русские сайты ${ruN} / 🌍 зарубежные ${forN}`;
   }
   const items = feedVisible();
   const list = $("#feed-list");
   if (!list) return;
   if (!items.length) {
-    list.innerHTML = `<div class="empty">Подходящих заказов нет. Нажми «Все» или сними «Только подходящие».</div>`;
+    list.innerHTML = `<div class="empty">Подходящих заказов нет. Нажми «Все сайты» или сними «Только подходящие».</div>`;
     return;
   }
   const shown = items.slice(0, feedLimit);
@@ -153,14 +156,16 @@ function renderFeed() {
     const chips = (d.cats || []).map((c) => `<span class="chip chip-cat">${esc(c)}</span>`).join("") +
       (it.tags || []).slice(0, 3).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
     const inWork = state.jobs.some((j) => j.url && j.url === it.url);
+    const foreign = (it.region || (isForeign(it) ? "foreign" : "ru")) === "foreign";
     return `<div class="card">
       <div class="card-head">
         <div>
           <div class="card-title">${esc(it.title)}</div>
-          <div class="card-meta"><span class="badge badge-new">${esc(it.source)}</span> · <span class="badge badge-scored">${it.lang === "ru" ? "RU" : it.lang === "en" ? "EN" : "··"}</span>${it.budget ? " · " + esc(budgetLine(it)) : ""}</div>
+          <div class="card-meta"><span class="badge badge-new">${esc(it.source)}</span> · <span class="badge badge-scored">${foreign ? "🌍 зарубеж" : "🇷🇺 RU"}</span>${it.budget ? " · " + esc(budgetLine(it)) : ""}</div>
         </div>
         <div class="score ${scoreClass(it.verdict)}">${it.score}<br><small>${verdictRu(it.verdict)}</small></div>
       </div>
+      ${foreign ? `<div class="card-desc" style="color:#f5a623">🌍 Зарубежная площадка: английский язык, вывести деньги сложнее (комиссия, Payoneer/PayPal).</div>` : ""}
       ${it.description ? `<div class="card-desc">${esc(shortText(it.description, 300))}</div>` : ""}
       ${chips ? `<div class="chips">${chips}</div>` : ""}
       <div class="card-actions">
@@ -173,15 +178,16 @@ function renderFeed() {
 }
 
 const SOURCES = [
-  { name: "Kwork", url: "https://kwork.ru/projects", note: "RU, много разовых заказов; отклик в один клик — главный источник для старта" },
-  { name: "Freelancehunt", url: "https://freelancehunt.com/projects", note: "RU/UA, цифровые задачи (лента собирает его сама)" },
-  { name: "FL.ru", url: "https://www.fl.ru/projects/", note: "RU, классика фриланса" },
-  { name: "Telegram-чаты с заказами", url: "https://t.me/s/freelance_zakazy", note: "RU, быстрые мелкие задачи; вставь текст заказа на вкладке «Заказы»" },
-  { name: "Freelancer.com", url: "https://www.freelancer.com/jobs/", note: "EN, мировые заказы (лента собирает его сама)" },
-  { name: "Upwork", url: "https://www.upwork.com/nx/find-work/", note: "EN, мировые заказы" },
+  { group: "ru", name: "Kwork", url: "https://kwork.ru/projects", note: "много разовых заказов; отклик в один клик — главный источник для старта" },
+  { group: "ru", name: "Freelancehunt", url: "https://freelancehunt.com/projects", note: "цифровые задачи (лента собирает его сама)" },
+  { group: "ru", name: "Freelance.ua", url: "https://freelance.ua/orders/", note: "цифровые задачи (лента собирает его сама)" },
+  { group: "ru", name: "FL.ru", url: "https://www.fl.ru/projects/", note: "классика русского фриланса" },
+  { group: "ru", name: "Telegram-чаты с заказами", url: "https://t.me/s/freelance_zakazy", note: "быстрые мелкие задачи; вставь текст заказа на вкладке «Заказы»" },
+  { group: "foreign", name: "Freelancer.com", url: "https://www.freelancer.com/jobs/", note: "мировые заказы, английский (лента собирает его сама)" },
+  { group: "foreign", name: "Upwork", url: "https://www.upwork.com/nx/find-work/", note: "мировые заказы, английский" },
 ];
 function renderSources() {
-  $("#sources-list").innerHTML = SOURCES.map((s) => `<div class="card">
+  const card = (s) => `<div class="card">
     <div class="card-head">
       <div>
         <div class="card-title">${esc(s.name)}</div>
@@ -189,9 +195,18 @@ function renderSources() {
       </div>
     </div>
     <div class="card-actions">
-      <a class="btn btn-accent btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">Открыть</a>
+      <a class="btn btn-${s.group === "ru" ? "accent" : "ghost"} btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">Открыть</a>
     </div>
-  </div>`).join("");
+  </div>`;
+  const ru = SOURCES.filter((s) => s.group === "ru").map(card).join("");
+  const fo = SOURCES.filter((s) => s.group === "foreign").map(card).join("");
+  $("#sources-list").innerHTML = `
+    <h3 style="margin:6px 0">🇷🇺 Русские площадки</h3>
+    <p class="muted">Оплата в рублях и гривнах, переписка по-русски — начинать лучше здесь.</p>
+    <div class="cards">${ru}</div>
+    <h3 style="margin:18px 0 6px">🌍 Зарубежные площадки</h3>
+    <p class="muted">Сложнее: переписка на английском, комиссия площадки и вывод денег через Payoneer или PayPal. Берите, только если заказ крупный.</p>
+    <div class="cards">${fo}</div>`;
 }
 
 let catalog = [];
@@ -341,6 +356,17 @@ $("#feed-lang-filter").addEventListener("click", (e) => {
   });
   renderFeed();
 });
+$("#feed-region-filter").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-region]"); if (!b) return;
+  feedRegion = b.dataset.region;
+  feedLimit = 40;
+  $$("#feed-region-filter button").forEach((x) => {
+    const on = x.dataset.region === feedRegion;
+    x.classList.toggle("btn-accent", on);
+    x.classList.toggle("btn-ghost", !on);
+  });
+  renderFeed();
+});
 $("#feed-suitable").addEventListener("click", () => {
   feedSuitable = !feedSuitable;
   $("#feed-suitable").classList.toggle("btn-accent", feedSuitable);
@@ -358,7 +384,7 @@ $("#feed-list").addEventListener("click", (e) => {
     const existing = state.jobs.find((j) => j.url && j.url === it.url);
     if (existing) { toast("Уже в работе"); openAnalysis(existing); showTab("jobs"); return; }
     const job = addJob({ title: it.title, budget: it.budget, description: it.description, url: it.url,
-      source: it.source, postedAt: it.published }, false);
+      source: it.source, region: it.region || "", postedAt: it.published }, false);
     renderFeed(); renderJobs(); renderStats();
     openAnalysis(job); showTab("jobs");
     toast("Заказ в «Заказах» — проверь полный текст");
@@ -375,9 +401,48 @@ $("#data-import").addEventListener("change", (e) => {
   e.target.value = "";
 });
 
+/* Обновление приложения: кнопка «🔄 Обновить» и проверка новой версии */
+let updateAvailable = null;
+async function checkUpdate(manual) {
+  const btn = $("#btn-update");
+  try {
+    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const v = await res.json();
+    const seen = localStorage.getItem("ff_build_seen");
+    if (seen && v.build && seen !== v.build) {
+      updateAvailable = v.build;
+      if (btn) { btn.classList.remove("btn-ghost"); btn.classList.add("btn-accent"); btn.textContent = "🔄 Есть обновление"; }
+      if (manual) await applyUpdate(v.build);
+      return;
+    }
+    if (!seen && v.build) localStorage.setItem("ff_build_seen", v.build);
+    $("#app-ver") && ($("#app-ver").textContent = "Версия приложения: " + (v.build || "—") + (v.date ? " от " + new Date(v.date).toLocaleString("ru-RU") : ""));
+    if (manual) toast("Обновлений нет — установлена последняя версия");
+  } catch (e) {
+    if (manual) toast("Не удалось проверить обновления. Проверь интернет.");
+  }
+}
+async function applyUpdate(build) {
+  toast("Обновляю приложение…");
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+    if (window.caches) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+  } catch (e) { /* всё равно перезагружаем */ }
+  if (build) localStorage.setItem("ff_build_seen", build);
+  location.href = location.pathname + "?v=" + Date.now();
+}
+$("#btn-update").onclick = () => { checkUpdate(true); };
+
 /* PWA */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=9").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=10").catch(() => {}));
 }
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -395,3 +460,5 @@ load();
 renderAll(); renderSources();
 loadCatalog();
 loadFeed();
+checkUpdate(false);
+setInterval(() => { if (document.visibilityState === "visible") checkUpdate(false); }, 30 * 60 * 1000);

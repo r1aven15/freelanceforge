@@ -57,8 +57,8 @@ class Profile:
             if s.strip()
         ]
     )
-    min_budget: float = float(_env("FFORGE_MIN_BUDGET", "80") or 80)
-    hourly_rate: float = float(_env("FFORGE_HOURLY_RATE", "35") or 35)
+    min_budget: float = float(_env("FFORGE_MIN_BUDGET", "30") or 30)
+    hourly_rate: float = float(_env("FFORGE_HOURLY_RATE", "15") or 15)
     currency: str = _env("FFORGE_CURRENCY", "USD")
     languages: list[str] = field(
         default_factory=lambda: [
@@ -70,19 +70,17 @@ class Profile:
 @dataclass
 class Settings:
     db_path: Path = Path(_env("FFORGE_DB", str(ROOT / "data" / "forge.db")))
-    host: str = _env("FFORGE_HOST", "0.0.0.0")
+    # По умолчанию слушаем только свой компьютер. Для Docker/хостинга — 0.0.0.0.
+    host: str = _env("FFORGE_HOST", "127.0.0.1")
     # PORT читается хостингами (Render/Fly); FFORGE_PORT — для локального запуска.
     port: int = int(_env("FFORGE_PORT", _env("PORT", "12000")) or 12000)
+    # Если задан — все /api/* требуют заголовок X-API-Token или ?token=...
+    api_token: str = _env("FFORGE_API_TOKEN", "")
 
     # LLM (OpenAI-совместимый). Пусто => офлайн-эвристики.
     llm_base_url: str = _env("LLM_BASE_URL", "")
     llm_api_key: str = _env("LLM_API_KEY", "ollama")
     llm_model: str = _env("LLM_MODEL", "llama3.1")
-
-    # OpenHands agent-server для автоматического выполнения задач.
-    # Указывайте IP:порт локального сервера, напр. http://192.168.1.50:3000
-    openhands_base_url: str = _env("OPENHANDS_BASE_URL", "")
-    openhands_api_key: str = _env("OPENHANDS_API_KEY", "")
 
     # Telegram-уведомления (опционально, бесплатно через BotFather).
     telegram_bot_token: str = _env("TELEGRAM_BOT_TOKEN", "")

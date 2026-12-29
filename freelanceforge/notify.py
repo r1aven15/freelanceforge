@@ -6,6 +6,8 @@ chat_id берётся из .env (TELEGRAM_CHAT_ID) или запоминает�
 
 from __future__ import annotations
 
+from html import escape
+
 import httpx
 
 from .config import settings
@@ -52,14 +54,14 @@ def send(text: str, chat_id=None) -> bool:
 def notify_new_job(job: dict) -> None:
     send(
         "🆕 <b>Новый заказ</b>\n"
-        f"{job.get('title','')}\n"
-        f"💰 {job.get('budget') or '—'} · ⭐ {round(job.get('score', 0))}/100\n"
-        f"{job.get('url','')}"
+        f"{escape(str(job.get('title','')))}\n"
+        f"💰 {escape(str(job.get('budget') or '—'))} · ⭐ {round(job.get('score', 0))}/100\n"
+        f"{escape(str(job.get('url','')))}"
     )
 
 
 def notify_proposal(job: dict, price: str) -> None:
     send(
         "✍ <b>Предложение готово</b>\n"
-        f"{job.get('title','')}\n💰 {price}\nОткрой панель, чтобы отправить."
+        f"{escape(str(job.get('title','')))}\n💰 {escape(str(price))}\nОткрой панель, чтобы отправить."
     )

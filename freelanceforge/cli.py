@@ -74,8 +74,8 @@ def cmd_skills(args) -> None:
 
 
 def cmd_autopilot(args) -> None:
-    from .api import autopilot
-    _print(autopilot(top_n=args.top))
+    from . import autopilot
+    _print(autopilot.run(top_n=args.top))
 
 
 def cmd_telegram(args) -> None:

@@ -11,6 +11,23 @@ function statusBadge(j) {
   return `<span class="badge ${cls}">${esc(statusLabel(j.status))}</span>`;
 }
 
+/* Перевод зарубежных заказов на русский (кнопка есть у заказа с не-русским текстом) */
+function needTranslate(job) {
+  return isForeign(job) || !isRu(`${job.title || ""} ${job.description || ""}`);
+}
+async function toggleJobTranslate(job, btn) {
+  if (job.trRu) { job.trRu = ""; save(); renderJobs(); return; }
+  btn.disabled = true; btn.textContent = "Перевожу…";
+  try {
+    job.trRu = await translateToRu(`${job.title || ""}\n\n${job.description || ""}`);
+    save(); renderJobs(); renderStats();
+    toast("Текст переведён");
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "🌐 Перевести";
+    toast("Не удалось перевести. Проверь интернет.");
+  }
+}
+
 function renderStats() {
   const open = state.jobs.filter(isOpen).length;
   const waiting = state.jobs.filter(isWaiting).length;
@@ -44,6 +61,7 @@ function renderJobs() {
       ? `<button class="btn btn-accent btn-sm" data-act="work" data-id="${j.id}">🚀 Сделать (Freebuff)</button>` : "";
     const remindBtn = needsReminder(j)
       ? `<button class="btn btn-ghost btn-sm" data-act="remind" data-id="${j.id}">⏰ Напомнить</button>` : "";
+    const needTr = needTranslate(j);
     return `<div class="card">
       <div class="card-head">
         <div>
@@ -57,6 +75,7 @@ function renderJobs() {
         <div class="score ${scoreClass(d.verdict)}">${d.score}<br><small>${verdictRu(d.verdict)}</small></div>
       </div>
       ${desc ? `<div class="card-desc">${esc(shortText(desc, 320))}</div>` : ""}
+      ${j.trRu ? `<div class="card-desc" style="border-left:3px solid var(--accent);padding-left:8px"><b>Перевод:</b> ${esc(j.trRu)}</div>` : ""}
       ${chips ? `<div class="chips">${chips}</div>` : ""}
       ${j.notes ? `<div class="muted" style="margin-top:8px">📝 ${esc(shortText(j.notes, 140))}</div>` : ""}
       <div class="card-actions" style="align-items:center">
@@ -65,6 +84,7 @@ function renderJobs() {
         <button class="btn btn-ghost btn-sm" data-act="agent" data-id="${j.id}">📋 Задание</button>
         <button class="btn btn-ghost btn-sm" data-act="reply" data-id="${j.id}">📥 Ответ</button>
         <button class="btn btn-ghost btn-sm" data-act="send" data-id="${j.id}">📤 Отправить</button>
+        ${needTr ? `<button class="btn btn-ghost btn-sm" data-act="tr" data-id="${j.id}">${j.trRu ? "🌐 Скрыть перевод" : "🌐 Перевести"}</button>` : ""}
         ${workBtn}${remindBtn}
         <button class="btn btn-danger btn-sm" data-act="del" data-id="${j.id}">✕</button>
       </div>
@@ -157,6 +177,7 @@ function renderFeed() {
       (it.tags || []).slice(0, 3).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
     const inWork = state.jobs.some((j) => j.url && j.url === it.url);
     const foreign = (it.region || (isForeign(it) ? "foreign" : "ru")) === "foreign";
+    const needTr = needTranslate(it);
     return `<div class="card">
       <div class="card-head">
         <div>
@@ -167,10 +188,12 @@ function renderFeed() {
       </div>
       ${foreign ? `<div class="card-desc" style="color:#f5a623">🌍 Зарубежная площадка: английский язык, вывести деньги сложнее (комиссия, Payoneer/PayPal).</div>` : ""}
       ${it.description ? `<div class="card-desc">${esc(shortText(it.description, 300))}</div>` : ""}
+      ${it.trRu ? `<div class="card-desc" style="border-left:3px solid var(--accent);padding-left:8px"><b>Перевод:</b> ${esc(shortText(it.trRu, 900))}</div>` : ""}
       ${chips ? `<div class="chips">${chips}</div>` : ""}
       <div class="card-actions">
         <button class="btn btn-accent btn-sm" data-act="take" data-id="${it.id}">${inWork ? "✓ В работе" : "➕ В работу"}</button>
         <button class="btn btn-ghost btn-sm" data-act="agent" data-id="${it.id}">📋 Задание</button>
+        ${needTr ? `<button class="btn btn-ghost btn-sm" data-act="tr" data-id="${it.id}">${it.trRu ? "🌐 Скрыть перевод" : "🌐 Перевести"}</button>` : ""}
         <a class="btn btn-ghost btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener">Открыть</a>
       </div>
     </div>`;
@@ -320,6 +343,7 @@ $("#jobs-list").addEventListener("click", (e) => {
   if (act === "reply") openReply(j);
   if (act === "send") sendProposal(j);
   if (act === "del") deleteJob(j.id);
+  if (act === "tr") toggleJobTranslate(j, b);
 });
 $("#jobs-list").addEventListener("change", (e) => {
   const s = e.target.closest("select[data-act='status']"); if (!s) return;
@@ -380,6 +404,14 @@ $("#feed-list").addEventListener("click", (e) => {
   if (b.dataset.act === "more") { feedLimit += 40; renderFeed(); return; }
   const it = feed.items.find((x) => x.id === b.dataset.id);
   if (!it) return;
+  if (b.dataset.act === "tr") {
+    if (it.trRu) { delete it.trRu; renderFeed(); return; }
+    b.disabled = true; b.textContent = "Перевожу…";
+    translateToRu(`${it.title || ""}\n\n${it.description || ""}`)
+      .then((txt) => { it.trRu = txt; renderFeed(); toast("Текст переведён"); })
+      .catch(() => { b.disabled = false; b.textContent = "🌐 Перевести"; toast("Не удалось перевести. Проверь интернет."); });
+    return;
+  }
   if (b.dataset.act === "take") {
     const existing = state.jobs.find((j) => j.url && j.url === it.url);
     if (existing) { toast("Уже в работе"); openAnalysis(existing); showTab("jobs"); return; }

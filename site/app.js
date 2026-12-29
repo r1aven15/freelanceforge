@@ -243,6 +243,20 @@ What is the most important outcome for you?
 ${p.name}${p.city ? ", " + p.city : ""}${p.email ? "\n" + p.email : ""}`;
 }
 
+/* ---------------- русские и зарубежные площадки ---------------- */
+const RU_SOURCES = ["Freelancehunt", "Freelance.ua", "Kwork", "FL.ru"];
+const FOREIGN_SOURCES = ["Freelancer", "Upwork"];
+const FOREIGN_NOTE = "Зарубежная площадка: переписка на английском, а деньги вывести сложнее — комиссия площадки и платёжные системы вроде Payoneer или PayPal. Учитывай это в цене и сроке.";
+function isForeign(job) {
+  if (!job) return false;
+  if (job.region === "foreign") return true;
+  if (job.region === "ru") return false;
+  const s = String(job.source || "").toLowerCase();
+  if (!s) return false;
+  if (RU_SOURCES.some((x) => s.includes(x.toLowerCase()))) return false;
+  return FOREIGN_SOURCES.some((x) => s.includes(x.toLowerCase()));
+}
+
 /* ---------------- задания для ИИ-исполнителя (Freebuff) ---------------- */
 function taskHeader(job) {
   const p = state.profile;
@@ -252,7 +266,7 @@ function taskHeader(job) {
 Ссылка: ${job.url || "—"}
 Заголовок: ${job.title}
 Бюджет: ${budget}
-Опубликован: ${job.postedAt || job.createdAt || "—"}
+Опубликован: ${job.postedAt || job.createdAt || "—"}${isForeign(job) ? "\nПлощадка: зарубежная (английский язык, вывод денег сложнее: комиссия и Payoneer/PayPal)" : ""}
 
 Описание заказа (полный текст):
 ${(job.description || "—").trim()}

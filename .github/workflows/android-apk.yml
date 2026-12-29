@@ -10,7 +10,7 @@ on:
       - '.github/workflows/android-apk.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -44,3 +44,13 @@ jobs:
           name: freelanceforge-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Опубликовать Forge.apk в релиз (постоянная ссылка для телефона)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view apk-latest -R "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create apk-latest -R "${{ github.repository }}" \
+              -t "Forge APK — приложение для Android" \
+              -n "Оболочка FreelanceForge для Android. Открывает живой сайт https://r1aven15.github.io/freelanceforge/ и обновляется кнопкой «Обновить» — пересобирать APK не нужно. Файл: Forge.apk."
+          gh release upload apk-latest android/app/build/outputs/apk/debug/app-debug.apk#Forge.apk -R "${{ github.repository }}" --clobber

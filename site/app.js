@@ -257,6 +257,48 @@ function isForeign(job) {
   return FOREIGN_SOURCES.some((x) => s.includes(x.toLowerCase()));
 }
 
+/* ---------------- перевод зарубежных заказов на русский ---------------- */
+const trCache = {};
+async function trRequest(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+async function translateChunk(text) {
+  try {
+    const data = await trRequest("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ru&dt=t&q=" + encodeURIComponent(text));
+    const out = (data[0] || []).map((x) => x[0] || "").join("");
+    if (out.trim()) return out;
+    throw new Error("empty");
+  } catch (e) {
+    const data = await trRequest("https://api.mymemory.translated.net/get?langpair=en|ru&q=" + encodeURIComponent(text.slice(0, 500)));
+    const out = data && data.responseData && data.responseData.translatedText;
+    if (!out) throw e;
+    return out;
+  }
+}
+async function translateToRu(text) {
+  const src = String(text || "").trim();
+  if (!src) return "";
+  const key = src.slice(0, 1500);
+  if (trCache[key]) return trCache[key];
+  const chunks = [];
+  let rest = src;
+  while (rest.length > 1500) {
+    let cut = rest.lastIndexOf("\n", 1500);
+    if (cut < 600) cut = rest.lastIndexOf(" ", 1500);
+    if (cut < 600) cut = 1500;
+    chunks.push(rest.slice(0, cut));
+    rest = rest.slice(cut);
+  }
+  if (rest) chunks.push(rest);
+  const parts = [];
+  for (const c of chunks) parts.push(await translateChunk(c));
+  const out = parts.join("").replace(/\n{3,}/g, "\n\n").trim();
+  trCache[key] = out;
+  return out;
+}
+
 /* ---------------- задания для ИИ-исполнителя (Freebuff) ---------------- */
 function taskHeader(job) {
   const p = state.profile;
@@ -299,7 +341,5 @@ function workPrompt(job) {
 }
 
 function followUpPrompt(job) {
-  return `Заказ: «${job.title}» (${job.url || "ссылка не указана"}).
-Я отправил отклик ${job.sentAt ? new Date(job.sentAt).toLocaleDateString("ru-RU") : "ранее"}, ответа пока нет.
-Напиши короткое вежливое напоминание клиенту (2–4 строки) на языке заказа: напомни о себе, задай один полезный вопрос по задаче, без давления. Подпиши: ${state.profile.name}.`;
+  return `Заказ: «${job.title}» (${job.url || "ссылка не указана"}).\nЯ отправил отклик ${job.sentAt ? new Date(job.sentAt).toLocaleDateString("ru-RU") : "ранее"}, ответа пока нет.\nНапиши короткое вежливое напоминание клиенту (2–4 строки) на языке заказа: напомни о себе, задай один полезный вопрос по задаче, без давления. Подпиши: ${state.profile.name}.`;
 }

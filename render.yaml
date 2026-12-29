@@ -1,5 +1,5 @@
-# Render Blueprint — бесплатный постоянный хостинг панели FreelanceForge.
-# Подключите репозиторий в Render, и каждая правка в GitHub будет обновлять ссылку.
+# Render Blueprint — бесплатный хостинг серверной части FreelanceForge.
+# Основной интерфейс (site/) живёт на GitHub Pages и в Render не нуждается.
 services:
   - type: web
     name: freelanceforge
@@ -13,6 +13,8 @@ services:
       - key: PYTHON_VERSION
         value: "3.12.6"
       # Заполняются в панели Render (секреты), можно оставить пустыми.
+      - key: FFORGE_API_TOKEN
+        sync: false
       - key: TELEGRAM_BOT_TOKEN
         sync: false
       - key: TELEGRAM_CHAT_ID
@@ -22,8 +24,4 @@ services:
       - key: LLM_API_KEY
         sync: false
       - key: LLM_MODEL
-        sync: false
-      - key: OPENHANDS_BASE_URL
-        sync: false
-      - key: OPENHANDS_API_KEY
         sync: false

@@ -341,5 +341,7 @@ function workPrompt(job) {
 }
 
 function followUpPrompt(job) {
-  return `Заказ: «${job.title}» (${job.url || "ссылка не указана"}).\nЯ отправил отклик ${job.sentAt ? new Date(job.sentAt).toLocaleDateString("ru-RU") : "ранее"}, ответа пока нет.\nНапиши короткое вежливое напоминание клиенту (2–4 строки) на языке заказа: напомни о себе, задай один полезный вопрос по задаче, без давления. Подпиши: ${state.profile.name}.`;
+  return `Заказ: «${job.title}» (${job.url || "ссылка не указана"}).
+Я отправил отклик ${job.sentAt ? new Date(job.sentAt).toLocaleDateString("ru-RU") : "ранее"}, ответа пока нет.
+Напиши короткое вежливое напоминание клиенту (2–4 строки) на языке заказа: напомни о себе, задай один полезный вопрос по задаче, без давления. Подпиши: ${state.profile.name}.`;
 }

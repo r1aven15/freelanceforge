@@ -1,23 +1,29 @@
-"""FastAPI-приложение и REST API FreelanceForge."""
+"""FastAPI-приложение и REST API FreelanceForge.
+
+Статика — та же, что на GitHub Pages (`site/`). Сервер нужен только для
+серверных функций: RSS-сбор, SQLite, Telegram-бот, чат с LLM. Исполнение
+заказов — внешний ИИ-агент (задание копируется из приложения).
+"""
 
 from __future__ import annotations
 
 import json
 from contextlib import asynccontextmanager
-from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from starlette.middleware.base import BaseHTTPMiddleware
 
+from . import autopilot as autopilot_mod
 from . import db, delivery, ingestion, notify, proposals, scoring, seeds
-from .agent_bridge import bridge
 from .config import ROOT, settings
 from .llm import llm
 
-WEB_DIR = ROOT / "web"
+SITE_DIR = ROOT / "site"
 SKILLS_DIR = ROOT / "skills"
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -27,7 +33,23 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="FreelanceForge", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="FreelanceForge", version="2.0.0", lifespan=lifespan)
+
+
+class _TokenGuard(BaseHTTPMiddleware):
+    """Если задан FFORGE_API_TOKEN — закрывает /api/* (кроме /api/health)."""
+
+    async def dispatch(self, request: Request, call_next):
+        token = settings.api_token
+        path = request.url.path
+        if token and path.startswith("/api/") and path != "/api/health":
+            given = request.headers.get("x-api-token") or request.query_params.get("token", "")
+            if given != token:
+                return JSONResponse({"detail": "unauthorized"}, status_code=401)
+        return await call_next(request)
+
+
+app.add_middleware(_TokenGuard)
 
 
 # ---------------------------------------------------------------- models
@@ -68,15 +90,22 @@ def _jobs(where: str = "", params: tuple = (), limit: int = 200) -> list[dict]:
     return [db.row_to_dict(r) for r in db.query(sql, params + (limit,))]
 
 
+def _save_score(job_id: int, detail: dict) -> None:
+    db.execute(
+        "UPDATE jobs SET score = ?, score_json = ?, status = 'scored' WHERE id = ?",
+        (detail["score"], json.dumps(detail, ensure_ascii=False), job_id),
+    )
+
+
 # ---------------------------------------------------------------- pages
 @app.get("/")
 def index() -> FileResponse:
-    return FileResponse(WEB_DIR / "index.html")
+    return FileResponse(SITE_DIR / "index.html")
 
 
 @app.get("/sw.js")
 def service_worker() -> FileResponse:
-    return FileResponse(WEB_DIR / "sw.js", media_type="application/javascript")
+    return FileResponse(SITE_DIR / "sw.js", media_type="application/javascript")
 
 
 # ---------------------------------------------------------------- API
@@ -102,18 +131,16 @@ def profile() -> dict:
 
 @app.get("/api/stats")
 def stats() -> dict:
-    jobs = db.query("SELECT status, COUNT(*) c, AVG(score) s FROM jobs GROUP BY status")
+    jobs = db.query("SELECT status, COUNT(*) c FROM jobs GROUP BY status")
     by_status = {r["status"]: r["c"] for r in jobs}
-    total_jobs = sum(by_status.values())
-    proposals_total = db.query_one("SELECT COUNT(*) c FROM proposals")["c"]
     projects = db.query("SELECT status, COUNT(*) c FROM projects GROUP BY status")
     proj_by_status = {r["status"]: r["c"] for r in projects}
-    revenue = db.query_one("SELECT COUNT(*) c FROM projects WHERE status IN ('delivered','paid')")
+    paid = db.query_one("SELECT COUNT(*) c FROM projects WHERE status IN ('delivered','paid')")
     return {
-        "jobs": {"total": total_jobs, "by_status": by_status},
-        "proposals": {"total": proposals_total},
+        "jobs": {"total": sum(by_status.values()), "by_status": by_status},
+        "proposals": {"total": db.query_one("SELECT COUNT(*) c FROM proposals")["c"]},
         "projects": {"total": sum(proj_by_status.values()), "by_status": proj_by_status,
-                     "completed": revenue["c"] if revenue else 0},
+                     "completed": paid["c"] if paid else 0},
         "llm_online": llm.online,
     }
 
@@ -140,12 +167,23 @@ def score_one(job_id: int) -> dict:
         raise HTTPException(404, "not found")
     job = db.row_to_dict(row)
     detail = scoring.score_job(job)
-    db.execute(
-        "UPDATE jobs SET score = ?, score_json = ?, status = 'scored' WHERE id = ?",
-        (detail["score"], json.dumps(detail, ensure_ascii=False), job_id),
-    )
+    _save_score(job_id, detail)
     db.log_event("score", f"Заказ #{job_id} оценён: {detail['score']}/100", detail)
     return {"job_id": job_id, **detail}
+
+
+def _create_proposal(job: dict, tone: str = "professional") -> dict:
+    if not job.get("score_detail"):
+        job["score_detail"] = scoring.score_job(job)
+    prop = proposals.generate_proposal(job, tone=tone)
+    pid = db.execute(
+        "INSERT INTO proposals (job_id, body, price, tone, status, created_at) VALUES (?,?,?,?,?,?)",
+        (job["id"], prop["body"], prop["price"], prop["tone"], "draft", db.now()),
+    )
+    db.execute("UPDATE jobs SET status = 'proposal_sent' WHERE id = ?", (job["id"],))
+    db.log_event("proposal", f"Предложение для заказа #{job['id']} готово", {"engine": prop["engine"]})
+    notify.notify_proposal(job, prop["price"])
+    return {"id": pid, "job_id": job["id"], **prop}
 
 
 @app.post("/api/jobs/{job_id}/proposal")
@@ -153,18 +191,7 @@ def make_proposal(job_id: int, payload: ProposalIn) -> dict:
     row = db.query_one("SELECT * FROM jobs WHERE id = ?", (job_id,))
     if not row:
         raise HTTPException(404, "not found")
-    job = db.row_to_dict(row)
-    if not job.get("score_detail"):
-        job["score_detail"] = scoring.score_job(job)
-    prop = proposals.generate_proposal(job, tone=payload.tone)
-    pid = db.execute(
-        "INSERT INTO proposals (job_id, body, price, tone, status, created_at) VALUES (?,?,?,?,?,?)",
-        (job_id, prop["body"], prop["price"], prop["tone"], "draft", db.now()),
-    )
-    db.execute("UPDATE jobs SET status = 'proposal_sent' WHERE id = ?", (job_id,))
-    db.log_event("proposal", f"Предложение для заказа #{job_id} готово", {"engine": prop["engine"]})
-    notify.notify_proposal(job, prop["price"])
-    return {"id": pid, "job_id": job_id, **prop}
+    return _create_proposal(db.row_to_dict(row), tone=payload.tone)
 
 
 @app.post("/api/jobs/{job_id}/status")
@@ -250,39 +277,14 @@ def run_seed() -> dict:
 @app.post("/api/autopilot")
 def autopilot(top_n: int = 5) -> dict:
     """Один клик: собрать заказы → оценить новые → предложения по лучшим."""
-    ingest_stats = ingestion.ingest()
-    new_jobs = [db.row_to_dict(r) for r in db.query("SELECT * FROM jobs WHERE status = 'new'")]
-    scored = []
-    for job in new_jobs:
-        detail = scoring.score_job(job)
-        db.execute(
-            "UPDATE jobs SET score = ?, score_json = ?, status = 'scored' WHERE id = ?",
-            (detail["score"], json.dumps(detail, ensure_ascii=False), job["id"]),
-        )
-        scored.append((detail["score"], job["id"]))
-    scored.sort(reverse=True)
-    proposals_made = 0
-    for score, jid in scored[:top_n]:
-        if score < 45:
-            continue
-        row = db.query_one("SELECT * FROM jobs WHERE id = ?", (jid,))
-        job = db.row_to_dict(row)
-        prop = proposals.generate_proposal(job)
-        db.execute(
-            "INSERT INTO proposals (job_id, body, price, tone, status, created_at) VALUES (?,?,?,?,?,?)",
-            (jid, prop["body"], prop["price"], prop["tone"], "draft", db.now()),
-        )
-        db.execute("UPDATE jobs SET status = 'proposal_sent' WHERE id = ?", (jid,))
-        proposals_made += 1
-    db.log_event("autopilot", f"Автопилот: собрано {ingest_stats['new_jobs']}, "
-                 f"оценено {len(scored)}, предложений {proposals_made}")
+    res = autopilot_mod.run(top_n=top_n)
     notify.send(
         "⚡ <b>Автопилот завершён</b>\n"
-        f"Собрано заказов: {ingest_stats['new_jobs']}\n"
-        f"Оценено: {len(scored)}\n"
-        f"Предложений: {proposals_made}"
+        f"Собрано заказов: {res['new_jobs']}\n"
+        f"Оценено: {res['scored']}\n"
+        f"Предложений: {res['proposals']}"
     )
-    return {"ingest": ingest_stats, "scored": len(scored), "proposals": proposals_made}
+    return res
 
 
 @app.get("/api/events")
@@ -314,7 +316,7 @@ def get_skill(name: str) -> dict:
     raise HTTPException(404, "skill not found")
 
 
-# ---------------------------------------------------------------- chat bridge
+# ---------------------------------------------------------------- chat
 def _chat(limit: int = 100) -> list[dict]:
     rows = db.query(
         "SELECT * FROM (SELECT * FROM messages ORDER BY id DESC LIMIT ?) ORDER BY id ASC",
@@ -337,23 +339,19 @@ def chat_send(payload: ChatIn) -> dict:
         "INSERT INTO messages (role, body, created_at, read) VALUES ('user', ?, ?, 0)",
         (body, db.now()),
     )
-    status = bridge.dispatch(body)
-    if not bridge.configured:
-        answer = _llm_chat_reply()
-        if answer:
-            db.execute(
-                "INSERT INTO messages (role, body, created_at, read) VALUES ('agent', ?, ?, 1)",
-                (answer, db.now()),
-            )
-        else:
-            db.execute(
-                "INSERT INTO messages (role, body, created_at, read) VALUES ('system', ?, ?, 1)",
-                ("Агент офлайн. Задайте LLM_BASE_URL (бесплатный Groq/OpenRouter) или "
-                 "OPENHANDS_BASE_URL=http://IP:порт — и агент начнёт отвечать. Пока любой "
-                 "агент может читать /api/agent/inbox и отвечать через /api/agent/reply.",
-                 db.now()),
-            )
-    return {"id": mid, "bridge": status}
+    answer = _llm_chat_reply()
+    if answer:
+        db.execute(
+            "INSERT INTO messages (role, body, created_at, read) VALUES ('agent', ?, ?, 1)",
+            (answer, db.now()),
+        )
+    else:
+        db.execute(
+            "INSERT INTO messages (role, body, created_at, read) VALUES ('system', ?, ?, 1)",
+            ("LLM не подключена. Основной исполнитель — чат Freebuff: нажмите «Задание» "
+             "в карточке заказа и вставьте текст в чат. Или задайте LLM_BASE_URL.", db.now()),
+        )
+    return {"id": mid, "mode": "llm" if answer else "offline"}
 
 
 def _llm_chat_reply() -> str | None:
@@ -373,37 +371,22 @@ def _llm_chat_reply() -> str | None:
     return llm.chat(msgs, max_tokens=600)
 
 
-@app.post("/api/chat/poll")
-def chat_poll() -> dict:
-    texts = bridge.poll()
-    added = 0
-    for t in texts:
-        db.execute(
-            "INSERT INTO messages (role, body, created_at, read) VALUES ('agent', ?, ?, 1)",
-            (t, db.now()),
-        )
-        added += 1
-    return {"added": added}
-
-
 @app.get("/api/agent/inbox")
 def agent_inbox(since_id: int = 0, peek: bool = False) -> list[dict]:
-    """Новые сообщения пользователя для агента. По умолчанию помечает прочитанными."""
+    """Новые сообщения пользователя для внешнего агента. Помечает прочитанными."""
     rows = db.query(
         "SELECT * FROM messages WHERE role = 'user' AND id > ? ORDER BY id ASC",
         (since_id,),
     )
     out = [dict(r) for r in rows]
     if not peek and out:
-        db.execute(
-            f"UPDATE messages SET read = 1 WHERE role = 'user' AND id > ?", (since_id,)
-        )
+        db.execute("UPDATE messages SET read = 1 WHERE role = 'user' AND id > ?", (since_id,))
     return out
 
 
 @app.post("/api/agent/reply")
 def agent_reply(payload: ReplyIn) -> dict:
-    """Ответ агента в чат. Так OpenHands/внешний бот пишет сюда."""
+    """Ответ внешнего агента в чат (scripts/agent_worker.py или любой бот)."""
     body = payload.body.strip()
     if not body:
         raise HTTPException(400, "empty message")
@@ -418,11 +401,9 @@ def agent_reply(payload: ReplyIn) -> dict:
 @app.get("/api/agent/status")
 def agent_status() -> dict:
     return {
-        "openhands_configured": bridge.configured,
-        "openhands_base_url": settings.openhands_base_url or None,
-        "conversation_id": bridge.conversation_id(),
         "telegram_configured": notify.configured(),
         "llm_online": llm.online,
+        "auth_enabled": bool(settings.api_token),
     }
 
 
@@ -432,5 +413,5 @@ def notify_test() -> dict:
     return {"ok": ok, "telegram_configured": notify.configured()}
 
 
-# статика для дашборда
-app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
+# статика: тот же интерфейс, что и на GitHub Pages
+app.mount("/static", StaticFiles(directory=str(SITE_DIR)), name="static")

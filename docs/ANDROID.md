@@ -7,19 +7,22 @@ https://r1aven15.github.io/freelanceforge/. Оно не хранит свою к
 
 ## Скачать и установить
 
-1. Откройте на телефоне страницу релизов:
-   https://github.com/r1aven15/freelanceforge/releases
-2. Скачайте `Forge.apk` из последнего релиза.
+Прямая ссылка на файл (~3,9 МБ):
+https://github.com/r1aven15/freelanceforge/releases/download/apk-latest/app-debug.apk
+
+1. Откройте ссылку в Chrome на телефоне.
+2. Скачайте `app-debug.apk` (или скачайте "Forge", если имя уже поменялось).
 3. Разрешите установку из неизвестного источника и поставьте.
 
 В приложении есть кнопка **🔄 Обновить** (вверху): она проверяет новую версию
-сайта (`version.json`), чистит кэш и перезагружает приложение.
+сайта (`version.json`), чистит кэш и перезагружает приложение. В разделе
+«Профиль» внизу показана версия сборки.
 
 ## Как собрать заново
 
 GitHub → вкладка **Actions** → **Android APK** → **Run workflow**.
-Через 5–10 минут в последнем запуске внизу появится артефакт
-`freelanceforge-debug-apk` (внутри `app-debug.apk`).
+Через 5–10 минут workflow сам перезапишет файл в релизе `apk-latest`
+(и положит apk в артефакт `freelanceforge-debug-apk`).
 
 Файлы сборки: `capacitor.config.json`, `package.json`,
 `.github/workflows/android-apk.yml`.

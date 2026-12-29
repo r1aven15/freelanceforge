@@ -1,13 +1,9 @@
-"""Передача задачи в исполнение: собираем бриф для OpenHands-агента.
+"""Передача задачи в исполнение: собираем задание для ИИ-исполнителя.
 
-Два режима:
-  * offline  — формируем подробный markdown-бриф и стартовый каркас репозитория,
-               кладём в data/deliverables/<project-id>/ — дальше его отдаёт агент.
-  * openhands — если задан OPENHANDS_BASE_URL, отправляем задачу в agent-server
-               и сохраняем идентификатор запуска.
-
-Промпт-бриф — это и есть «промт», который вы просили: он превращает заказ в
-пошаговую задачу для агента с критериями готовности и набором нужных скиллов.
+Исполнитель — внешний ИИ-агент (например, чат Freebuff): человек копирует
+задание из приложения, агент делает работу. Режим offline: собираем
+подробный markdown-бриф с полным текстом заказа, критериями готовности и
+набором нужных скиллов и кладём в data/deliverables/<project-id>/.
 """
 
 from __future__ import annotations
@@ -15,9 +11,7 @@ from __future__ import annotations
 import json
 import re
 
-import httpx
-
-from .config import ROOT, settings
+from .config import ROOT
 from . import db
 
 DELIVER_DIR = ROOT / "data" / "deliverables"
@@ -93,8 +87,9 @@ def build_brief(project: dict, job: dict | None) -> str:
         f"**Клиент:** {project.get('client') or '—'}",
         f"**Цена:** {project.get('price') or '—'}",
         f"**Источник заказа:** {job.get('url','—')}",
+        f"**Бюджет заказчика:** {job.get('budget') or '—'}",
         "",
-        "## Что нужно сделать",
+        "## Что нужно сделать (полный текст заказа)",
         desc,
         "",
         "## План работы (по этапам)",
@@ -152,27 +147,9 @@ def deliver(project_id: int) -> dict:
         "Откройте `BRIEF.md` — это задание для ИИ-агента.\n",
         encoding="utf-8",
     )
-
-    result = {"ok": True, "brief_path": str(out_dir / "BRIEF.md"), "mode": "offline"}
-    if settings.openhands_base_url:
-        try:
-            with httpx.Client(timeout=60) as client:
-                r = client.post(
-                    settings.openhands_base_url.rstrip("/") + "/api/conversations",
-                    headers={"Authorization": f"Bearer {settings.openhands_api_key}"},
-                    json={"initial_user_msg": brief},
-                )
-                r.raise_for_status()
-                result["mode"] = "openhands"
-                result["conversation"] = r.json()
-        except Exception as exc:  # noqa: BLE001
-            result["mode"] = "offline"
-            result["dispatch_error"] = str(exc)[:200]
-
     db.execute(
         "UPDATE projects SET deliverable_path = ?, status = 'in_progress' WHERE id = ?",
         (str(out_dir), project_id),
     )
-    db.log_event("deliver", f"Проект #{project_id}: бриф собран ({result['mode']})",
-                 {"path": str(out_dir)})
-    return result
+    db.log_event("deliver", f"Проект #{project_id}: бриф собран", {"path": str(out_dir)})
+    return {"ok": True, "brief_path": str(out_dir / "BRIEF.md"), "mode": "offline", "brief": brief}

@@ -28,11 +28,13 @@ MAX_AGE_DAYS = 4.0
 
 # Только площадки с разовыми заказами. Постоянные вакансии (WWR, HN, RemoteOK
 # и т.п.) убраны — это не заказы.
+# region: "ru" — русские площадки (оплата в рублях/гривнах, проще вывести);
+#         "foreign" — зарубежные (английский, комиссия и Payoneer/PayPal).
 FEEDS = [
-    {"name": "Freelancehunt", "url": "https://freelancehunt.com/projects.rss", "limit": 50},
-    {"name": "Freelance.ua", "url": "https://freelance.ua/orders/rss", "limit": 30},
-    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "limit": 20},
-    {"name": "Freelancer Design", "url": "https://www.freelancer.com/rss/job_Website-Design.xml", "limit": 15},
+    {"name": "Freelancehunt", "url": "https://freelancehunt.com/projects.rss", "limit": 50, "region": "ru"},
+    {"name": "Freelance.ua", "url": "https://freelance.ua/orders/rss", "limit": 30, "region": "ru"},
+    {"name": "Freelancer.com", "url": "https://www.freelancer.com/rss.xml", "limit": 20, "region": "foreign"},
+    {"name": "Freelancer Design", "url": "https://www.freelancer.com/rss/job_Website-Design.xml", "limit": 15, "region": "foreign"},
 ]
 
 MAX_DESC = 4000
@@ -133,6 +135,7 @@ def main():
                 it["id"] = hashlib.sha1(it["url"].encode()).hexdigest()[:12]
                 it["lang"] = detect_lang(text)
                 it["cats"] = rules.detect_cats(text)
+                it["region"] = src.get("region", "ru")
                 items.append(it)
                 kept += 1
             print(f"[{src['name']}] {len(parsed)} parsed, {kept} kept")
@@ -144,7 +147,8 @@ def main():
         print("Ни один источник не ответил — оставляю прежний jobs.json")
         return 0
 
-    items.sort(key=lambda x: (0 if x["lang"] == "ru" else 1, x.get("published", "")), reverse=False)
+    # Русские площадки идут первыми: с ними проще работать и выводить деньги.
+    items.sort(key=lambda x: (0 if x.get("region") == "ru" else 1, 0 if x["lang"] == "ru" else 1))
     items = items[:240]
     payload = {
         "updated": now.isoformat(timespec="seconds"),

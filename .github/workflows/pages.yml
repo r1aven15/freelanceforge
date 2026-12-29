@@ -27,6 +27,10 @@ jobs:
       - name: Собрать реальные заказы из лент
         continue-on-error: true
         run: python scripts/fetch_jobs.py
+      - name: Записать версию сборки (для кнопки «Обновить»)
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          printf '{"build":"%s","date":"%s"}' "$SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

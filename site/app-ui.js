@@ -6,7 +6,7 @@ function addJob(data, open) {
   const job = {
     id: uid(), title: data.title, description: data.description || "",
     budget: data.budget || "", url: data.url || "", source: data.source || "вручную",
-    postedAt: data.postedAt || "", createdAt: nowISO(), status: "new", notes: "", history: [],
+    region: data.region || "", postedAt: data.postedAt || "", createdAt: nowISO(), status: "new", notes: "", history: [],
   };
   rescore(job);
   state.jobs.unshift(job);
@@ -76,6 +76,7 @@ function openAnalysis(job) {
   openModal(`Анализ: ${job.title.slice(0, 60)}`, `
     <div class="card-meta">Рейтинг: <b>${d.score}/100</b> · ${verdictRu(d.verdict)}
       ${job.source ? ` · ${esc(job.source)}` : ""}${job.url ? ` · <a href="${esc(job.url)}" target="_blank" rel="noopener" style="color:var(--accent)">открыть заказ</a>` : ""}</div>
+    ${isForeign(job) ? `<p class="muted" style="border-left:3px solid #f5a623;padding-left:8px">🌍 ${esc(FOREIGN_NOTE)}</p>` : ""}
     ${flagsHtml ? `<div class="chips">${flagsHtml}</div>` : ""}
     <p><b>Бюджет:</b> ${esc(budgetLine(job))}<br><b>Моя цена:</b> ${esc(a.price)} &nbsp;·&nbsp; <b>Срок:</b> ${esc(a.timeline)}</p>
     ${a.risks.length ? `<p><b>Риски:</b> ${a.risks.map(esc).join(", ")}</p>` : ""}

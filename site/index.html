@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="icon" href="./icon-192.png" />
   <link rel="stylesheet" href="./styles.css?v=3" />
-  <link rel="stylesheet" href="./v2.css?v=1" />
+  <link rel="stylesheet" href="./v2.css?v=2" />
 </head>
 <body>
   <div class="aurora"></div>
@@ -27,6 +27,7 @@
       </div>
     </div>
     <div class="topbar-right">
+      <button class="btn btn-ghost" id="btn-update" title="Проверить и установить новую версию приложения">🔄 Обновить</button>
       <button class="btn btn-ghost" id="btn-install" hidden title="Установить на телефон">⬇ Установить</button>
     </div>
   </header>
@@ -68,11 +69,16 @@
         <span class="muted" id="feed-meta">Загрузка ленты…</span>
         <button class="btn btn-ghost btn-sm" id="btn-feed-refresh">↻ Обновить</button>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <span id="feed-region-filter" class="filter-row">
+          <button class="btn btn-accent btn-sm" data-region="all">Все сайты</button>
+          <button class="btn btn-ghost btn-sm" data-region="ru">🇷🇺 Русские</button>
+          <button class="btn btn-ghost btn-sm" data-region="foreign">🌍 Зарубежные</button>
+        </span>
         <span id="feed-lang-filter" class="filter-row">
-          <button class="btn btn-accent btn-sm" data-lang="all">Все</button>
-          <button class="btn btn-ghost btn-sm" data-lang="ru">🇷🇺 Русские</button>
-          <button class="btn btn-ghost btn-sm" data-lang="en">🇬🇧 English</button>
+          <button class="btn btn-accent btn-sm" data-lang="all">Любой язык</button>
+          <button class="btn btn-ghost btn-sm" data-lang="ru">RU</button>
+          <button class="btn btn-ghost btn-sm" data-lang="en">EN</button>
         </span>
         <button class="btn btn-accent btn-sm" id="feed-suitable" title="Скрыть заказы, которые нам не подходят">✓ Только подходящие</button>
       </div>
@@ -106,6 +112,7 @@
           <label class="btn btn-ghost" style="cursor:pointer">⬆ Импорт<input type="file" id="data-import" accept=".json,application/json" hidden /></label>
         </div>
         <p class="muted" id="pf-hint" style="margin-top:10px"></p>
+        <p class="muted" id="app-ver" style="margin-top:6px"></p>
       </div>
     </section>
 
@@ -138,8 +145,8 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./app.js?v=9"></script>
-  <script src="./app-ui.js?v=1"></script>
-  <script src="./app-views.js?v=1"></script>
+  <script src="./app.js?v=10"></script>
+  <script src="./app-ui.js?v=2"></script>
+  <script src="./app-views.js?v=2"></script>
 </body>
 </html>
